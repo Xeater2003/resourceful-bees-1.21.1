@@ -1,6 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.util.containers;
 
-import earth.terrarium.botarium.common.item.SerializableContainer;
+import com.teamresourceful.resourcefulbees.common.transfer.SerializableContainer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;

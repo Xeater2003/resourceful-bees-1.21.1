@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.ItemInteractionResult;
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.tiers.BeehiveTier;
 import com.teamresourceful.resourcefulbees.common.blockentities.TieredBeehiveBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BeeHolderBlock;
@@ -14,8 +17,8 @@ import com.teamresourceful.resourcefulbees.common.lib.constants.translations.Ite
 import com.teamresourceful.resourcefulbees.common.modcompat.base.ModCompatHelper;
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
 import it.unimi.dsi.fastutil.ints.IntDoublePair;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -105,7 +108,11 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, handIn, hit));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
         ItemStack itemstack = player.getItemInHand(handIn);
 
         if (state.getValue(HONEY_LEVEL) >= 5) {
@@ -202,7 +209,7 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
         builder.add(HONEY_LEVEL, FACING);
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(Component.translatable(BeehiveTranslations.MAX_BEES, tier.maxBees()).withStyle(ChatFormatting.GOLD));
@@ -268,8 +275,8 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
 
     @Override
     public void appendShiftTooltip(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
-        if (stack.hasTag()) {
-            CompoundTag stackTag = stack.getTag();
+        if (ItemTag.has(stack)) {
+            CompoundTag stackTag = ItemTag.get(stack);
             if (stackTag != null && !stackTag.isEmpty() && stackTag.contains(NBTConstants.NBT_BLOCK_ENTITY_TAG)) {
                 CompoundTag blockEntityTag = stackTag.getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG);
                 createBeesTooltip(components, blockEntityTag);

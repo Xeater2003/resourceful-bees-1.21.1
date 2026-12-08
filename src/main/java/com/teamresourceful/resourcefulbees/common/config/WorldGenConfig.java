@@ -1,11 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.*;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "worldgen", translation = "World Generation")
-@WebInfo(icon = "mountain-snow")
+
+@Category("worldgen")
+@ConfigInfo(icon = "mountain-snow", title = "World Generation")
 public final class WorldGenConfig {
 
     @ConfigEntry(
@@ -27,10 +27,10 @@ public final class WorldGenConfig {
         translation = "Hive Max Bees"
     )
     @Comment("Maximum number of bees in the base tier hive.")
-    @IntRange(min = 1, max = 4)
+    @ConfigOption.Range(min = 1, max = 4)
     public static int hiveMaxBees = 4;
 
-    @ConfigSeparator(translation = "Nest Generation Chances")
+    @ConfigOption.Separator("Nest Generation Chances")
     @ConfigEntry(
         id = "overworldNestGenerationChance",
         type = EntryType.INTEGER,
@@ -42,7 +42,7 @@ public final class WorldGenConfig {
         A higher value means the nest is less likely to spawn.
         """
     )
-    @IntRange(min = 4, max = 100)
+    @ConfigOption.Range(min = 4, max = 100)
     public static int overworldNestGenerationChance = 48;
 
     @ConfigEntry(
@@ -56,7 +56,7 @@ public final class WorldGenConfig {
         A higher value means the nest is less likely to spawn.
         """
     )
-    @IntRange(min = 4, max = 100)
+    @ConfigOption.Range(min = 4, max = 100)
     public static int netherNestGenerationChance = 8;
 
     @ConfigEntry(
@@ -70,7 +70,7 @@ public final class WorldGenConfig {
         A higher value means the nest is less likely to spawn.
         """
     )
-    @IntRange(min = 4, max = 100)
+    @ConfigOption.Range(min = 4, max = 100)
     public static int endNestGenerationChance = 32;
 
 

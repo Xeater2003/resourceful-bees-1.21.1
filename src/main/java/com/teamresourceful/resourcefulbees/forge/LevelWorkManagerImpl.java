@@ -1,7 +1,7 @@
 package com.teamresourceful.resourcefulbees.forge;
 
 import com.teamresourceful.resourcefulbees.platform.common.workers.LevelWorker;
-import net.minecraftforge.common.WorldWorkerManager;
+import net.neoforged.neoforge.common.WorldWorkerManager;
 
 public class LevelWorkManagerImpl {
     public static void addWork(LevelWorker worker) {

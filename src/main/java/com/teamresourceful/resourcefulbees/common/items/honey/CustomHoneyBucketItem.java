@@ -4,17 +4,17 @@ import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.data.honey.fluid.HoneyFluidData;
 import com.teamresourceful.resourcefulbees.common.items.base.Tradeable;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
-import earth.terrarium.botarium.common.registry.fluid.FluidBucketItem;
-import earth.terrarium.botarium.common.registry.fluid.FluidData;
+import net.minecraft.world.item.BucketItem;
+import com.teamresourceful.resourcefulbees.common.fluids.FluidData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-public class CustomHoneyBucketItem extends FluidBucketItem implements Tradeable, ColoredObject {
+public class CustomHoneyBucketItem extends BucketItem implements Tradeable, ColoredObject {
 
     private final HoneyFluidData data;
 
     public CustomHoneyBucketItem(FluidData data, HoneyFluidData honeyData) {
-        super(data, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
+        super(data.still(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
         this.data = honeyData;
     }
 

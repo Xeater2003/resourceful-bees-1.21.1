@@ -1,5 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.blockentities.base.SelectableFluidContainerHandler;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.WrappedBlockFluidContainer;
+
+import net.minecraft.core.HolderLookup;
 
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.CentrifugeBlock;
@@ -74,14 +80,14 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
 
     //region NBT
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         tag.putInt(NBTConstants.ROTATIONS, rotations);
     }
 
     @Override
-    public void load(@NotNull CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
         rotations = tag.getInt(NBTConstants.ROTATIONS);
     }
 

@@ -13,15 +13,15 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.Optional;
 
 @GameTestHolder(ModConstants.MOD_ID)
 public class BreederTest {
 
-    private static final ResourceLocation TEST_ID = new ResourceLocation(ModConstants.MOD_ID, "breeder_test");
+    private static final ResourceLocation TEST_ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "breeder_test");
     private static final BreederRecipe.BreederPair PAIR = new BreederRecipe.BreederPair(Ingredient.of(Items.STICK), Optional.empty(), 1, Ingredient.of(Items.DIAMOND), Optional.empty());
     private static final BreederRecipe RECIPE = new BreederRecipe(TEST_ID, PAIR, PAIR, Optional.empty(), new WeightedCollection<>(), 1200);
     private static final JsonObject JSON_RECIPE = GsonHelpers.parseJson("""

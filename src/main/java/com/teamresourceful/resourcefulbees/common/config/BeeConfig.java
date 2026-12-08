@@ -1,14 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.Category;
-import com.teamresourceful.resourcefulconfig.common.annotations.Comment;
-import com.teamresourceful.resourcefulconfig.common.annotations.ConfigEntry;
-import com.teamresourceful.resourcefulconfig.common.annotations.IntRange;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "bee", translation = "Bee")
-@WebInfo(icon = "bee")
+
+@Category("bee")
+@ConfigInfo(icon = "bee", title = "Bee")
 public final class BeeConfig {
 
     @ConfigEntry(
@@ -71,7 +68,7 @@ public final class BeeConfig {
             translation = "Bee Aura Range"
     )
     @Comment("The default radius that all bees will use for their auras.")
-    @IntRange(min = 3, max = 20)
+    @ConfigOption.Range(min = 3, max = 20)
     public static int defaultAuraRange = 10;
 
     @ConfigEntry(
@@ -85,7 +82,7 @@ public final class BeeConfig {
         Set this to a higher value to improve performance
         """
     )
-    @IntRange(min = 5, max = 15)
+    @ConfigOption.Range(min = 5, max = 15)
     public static int auraFrequency = 6;
 
 

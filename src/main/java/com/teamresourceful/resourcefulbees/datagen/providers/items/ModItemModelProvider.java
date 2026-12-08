@@ -4,8 +4,8 @@ import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefulbees.datagen.bases.BaseItemModelProvider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class ModItemModelProvider extends BaseItemModelProvider {
 
@@ -33,6 +33,6 @@ public class ModItemModelProvider extends BaseItemModelProvider {
         var flower = ModItems.GOLD_FLOWER_ITEM.getId();
         getBuilder(flower.toString())
                 .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                .texture("layer0", new ResourceLocation(flower.getNamespace(), "block/" + flower.getPath()));
+                .texture("layer0", ResourceLocation.fromNamespaceAndPath(flower.getNamespace(), "block/" + flower.getPath()));
     }
 }

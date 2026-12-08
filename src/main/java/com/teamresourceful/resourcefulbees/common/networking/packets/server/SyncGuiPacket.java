@@ -51,7 +51,7 @@ public record SyncGuiPacket(BlockPos pos, @NotNull CompoundTag tag) implements P
 
 
 
-    /*public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "sync_gui");
+    /*public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "sync_gui");
     public static final Handler HANDLER = new Handler();
 
     public SyncGuiPacket(SyncableGUI syncedBlockEntity) {

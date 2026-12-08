@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.api.compat.CustomBee;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BasicContainer;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
@@ -38,15 +39,15 @@ public class FakeFlowerBlockEntity extends GUISyncedBlockEntity implements Insta
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         tag.put(NBTConstants.SYNC_DATA, getSyncData());
         tag.put(NBTConstants.NBT_INVENTORY, serializeContainer());
     }
 
     @Override
-    public void load(@NotNull CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
         deserializeContainer(tag.getCompound(NBTConstants.NBT_INVENTORY));
         readSyncData(tag.getCompound(NBTConstants.SYNC_DATA));
     }

@@ -1,19 +1,17 @@
 package com.teamresourceful.resourcefulbees.platform.common.util;
 
 import com.teamresourceful.resourcefullib.common.exceptions.NotImplementedException;
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import com.teamresourceful.resourcefulbees.forge.PathUtilsImpl;
 
 import java.nio.file.Path;
 
 public class PathUtils {
 
-    @ExpectPlatform
     public static Path getConfigPath() {
-        throw new NotImplementedException();
+        return PathUtilsImpl.getConfigPath();
     }
 
-    @ExpectPlatform
     public static Path getModPath(String modid) {
-        throw new NotImplementedException();
+        return PathUtilsImpl.getModPath(modid);
     }
 }

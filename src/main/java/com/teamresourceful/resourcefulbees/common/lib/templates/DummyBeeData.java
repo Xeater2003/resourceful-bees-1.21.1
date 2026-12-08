@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.lib.templates;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.ResourcefulBeesAPI;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCombatData;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCoreData;
@@ -44,7 +45,7 @@ public final class DummyBeeData {
         ItemStack bucket = Items.BUCKET.getDefaultInstance();
         CompoundTag nbt = new CompoundTag();
         nbt.putString("this_is", "an_nbt_tag");
-        bucket.setTag(nbt);
+        ItemTag.set(bucket, nbt);
         return bucket;
     }
 
@@ -60,7 +61,7 @@ public final class DummyBeeData {
             )
     );
 
-    private static final BeeLayerTexture MISSING_LAYER = API.layerTexture(new ResourceLocation(ModConstants.MOD_ID, "textures/entity/missing_texture.png"), new ResourceLocation(ModConstants.MOD_ID, "textures/entity/missing_texture.png"));
+    private static final BeeLayerTexture MISSING_LAYER = API.layerTexture(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/entity/missing_texture.png"), ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/entity/missing_texture.png"));
 
     private static final BeeRenderData RENDER_DATA = API.render(
             Set.of(
@@ -105,7 +106,7 @@ public final class DummyBeeData {
 
     private static final BeeMutationData MUTATION_DATA = API.mutation(
             5,
-            new ResourceLocation(ModConstants.MOD_ID, "mutations/template")
+            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "mutations/template")
     );
 
     private static final BeeTraitData TRAIT_DATA = API.trait(BeeConfig.defaultAuraRange, Set.of());

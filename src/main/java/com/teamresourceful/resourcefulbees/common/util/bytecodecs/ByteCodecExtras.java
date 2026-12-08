@@ -3,7 +3,7 @@ package com.teamresourceful.resourcefulbees.common.util.bytecodecs;
 import com.teamresourceful.bytecodecs.base.ByteCodec;
 import com.teamresourceful.bytecodecs.base.object.ObjectByteCodec;
 import com.teamresourceful.resourcefullib.common.bytecodecs.ExtraByteCodecs;
-import earth.terrarium.botarium.common.fluid.base.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class ByteCodecExtras {

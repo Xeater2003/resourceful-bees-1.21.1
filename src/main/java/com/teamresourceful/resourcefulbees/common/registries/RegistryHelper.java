@@ -16,10 +16,8 @@ import java.util.function.Supplier;
 public final class RegistryHelper {
 
     public static <T> ResourcefulRegistry<T> create(Registry<T> registry, String id) {
-        if ("forge".equals(ArchitecturyTarget.getCurrentTarget())) {
-            return ResourcefulRegistries.create(registry, id);
-        }
-        return new DeferredRegistry<>(ResourcefulRegistries.create(registry, id));
+        // NeoForge uses deferred registers, like Forge did (the DeferredRegistry wrapper was for Fabric)
+        return ResourcefulRegistries.create(registry, id);
     }
 
     private static class DeferredRegistry<T> implements ResourcefulRegistry<T> {

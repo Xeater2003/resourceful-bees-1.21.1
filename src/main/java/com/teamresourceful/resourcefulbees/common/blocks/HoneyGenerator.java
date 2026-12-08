@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.HoneyGeneratorBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.TickingBlock;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
@@ -41,14 +43,18 @@ public class HoneyGenerator extends TickingBlock<HoneyGeneratorBlockEntity> {
 
     @NotNull
     @Override
-    public InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, rayTraceResult));
+    }
+
+    public InteractionResult useBlock(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
         if (level.getBlockEntity(pos) instanceof HoneyGeneratorBlockEntity generator) {
             if (!level.isClientSide) {
                 FluidUtils.checkBottleAndCapability(generator.getFluidContainer(), generator, player, level, pos, hand);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, rayTraceResult);
+        return InteractionResult.PASS;
     }
 
     @Override

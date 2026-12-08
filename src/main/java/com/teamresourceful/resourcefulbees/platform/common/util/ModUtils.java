@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.teamresourceful.resourcefulbees.platform.common.events.SpawnBabyEvent;
 import com.teamresourceful.resourcefullib.common.exceptions.NotImplementedException;
 import com.teamresourceful.resourcefullib.common.utils.GenericMemoryPack;
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import com.teamresourceful.resourcefulbees.forge.ModUtilsImpl;
 import it.unimi.dsi.fastutil.booleans.BooleanObjectPair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -31,56 +31,46 @@ public class ModUtils {
      * @param isPersistent If the entity is persistent
      * @param despawnDistance The distance at which the entity will despawn
      */
-    @ExpectPlatform
     public static MobCategory createMobCategory(String name, String id, int max, boolean isFriendly, boolean isPersistent, int despawnDistance, MobCategory fallback) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.createMobCategory(name, id, max, isFriendly, isPersistent, despawnDistance, fallback);
     }
 
-    @ExpectPlatform
     public static void spawnBabyEvent(SpawnBabyEvent event) {
-        throw new NotImplementedException();
+        ModUtilsImpl.spawnBabyEvent(event);
     }
 
-    @ExpectPlatform
     public static BooleanObjectPair<Vec3> enderEntityTeleport(LivingEntity entity, double x, double y, double z) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.enderEntityTeleport(entity, x, y, z);
     }
 
-    @ExpectPlatform
     @SuppressWarnings("Contract")
     @Contract(value = "null -> false", pure = true)
     public static boolean isRealPlayer(Player player) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.isRealPlayer(player);
     }
 
-    @ExpectPlatform
     public static ResourceKey<? extends Registry<?>> getSpawnDataRegistryKey() {
-        throw new NotImplementedException();
+        return ModUtilsImpl.getSpawnDataRegistryKey();
     }
 
-    @ExpectPlatform
     public static void openScreen(Player player, MenuProvider provider, BlockPos pos) {
-        throw new NotImplementedException();
+        ModUtilsImpl.openScreen(player, provider, pos);
     }
 
-    @ExpectPlatform
     public static Level.ExplosionInteraction getExplosionInteraction(Level level, Entity entity) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.getExplosionInteraction(level, entity);
     }
 
-    @ExpectPlatform
     public static Fluid getFluid(LiquidBlock block) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.getFluid(block);
     }
 
-    @ExpectPlatform
     public static GenericMemoryPack createHiddenDataPack(String id, JsonObject meta) {
-        throw new NotImplementedException();
+        return ModUtilsImpl.createHiddenDataPack(id, meta);
     }
 
-    @ExpectPlatform
     @Contract(pure = true)
     public static boolean isProduction() {
-        throw new NotImplementedException();
+        return ModUtilsImpl.isProduction();
     }
 }

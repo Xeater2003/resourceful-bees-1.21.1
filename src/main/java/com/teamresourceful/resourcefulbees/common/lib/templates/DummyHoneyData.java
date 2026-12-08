@@ -74,10 +74,10 @@ public final class DummyHoneyData {
             "template",
             HONEY_API.fluidRender(
                     Color.DEFAULT,
-                    new ResourceLocation(ModConstants.MOD_ID, "block/honey/custom_honey_still"),
-                    new ResourceLocation(ModConstants.MOD_ID, "block/honey/custom_honey_flow"),
-                    new ResourceLocation(ModConstants.MOD_ID, "block/honey/custom_honey_flow"),
-                    new ResourceLocation(ModConstants.MOD_ID, "textures/block/honey/custom_honey_underwater.png")
+                    ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "block/honey/custom_honey_still"),
+                    ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "block/honey/custom_honey_flow"),
+                    ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "block/honey/custom_honey_flow"),
+                    ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/block/honey/custom_honey_underwater.png")
             ),
             HONEY_API.fluidAttributes(
                     1,
@@ -96,10 +96,10 @@ public final class DummyHoneyData {
                     LazyHolder.of(BuiltInRegistries.SOUND_EVENT, SoundEvents.BUCKET_FILL),
                     LazyHolder.of(BuiltInRegistries.SOUND_EVENT, SoundEvents.BUCKET_EMPTY)
             ),
-            LazyHolder.of(BuiltInRegistries.FLUID, new ResourceLocation(ModConstants.MOD_ID, "honey")),
-            LazyHolder.of(BuiltInRegistries.FLUID, new ResourceLocation(ModConstants.MOD_ID, "honey_flowing")),
-            LazyHolder.of(BuiltInRegistries.ITEM, new ResourceLocation(ModConstants.MOD_ID, "honey_bucket")),
-            LazyHolder.of(BuiltInRegistries.BLOCK, new ResourceLocation(ModConstants.MOD_ID, "honey")),
+            LazyHolder.of(BuiltInRegistries.FLUID, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey")),
+            LazyHolder.of(BuiltInRegistries.FLUID, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey_flowing")),
+            LazyHolder.of(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey_bucket")),
+            LazyHolder.of(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey")),
             DEFAULT_TRADE
     );
 

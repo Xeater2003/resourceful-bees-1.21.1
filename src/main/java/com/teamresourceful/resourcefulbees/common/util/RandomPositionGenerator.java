@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -84,7 +84,7 @@ public final class RandomPositionGenerator {
                     // if can travel through water or target pos is not tagged as water
                     if (pathOnWater || !bee.level().getFluidState(targetPos).is(FluidTags.WATER)) {
                         //set path node type based on target position
-                        BlockPathTypes pathNodeType = WalkNodeEvaluator.getBlockPathTypeStatic(bee.level(), targetPos.mutable());
+                        PathType pathNodeType = WalkNodeEvaluator.getBlockPathTypeStatic(bee.level(), targetPos.mutable());
                         if (bee.getPathfindingMalus(pathNodeType) == 0.0F) {
                             //calculate if weight of new target position is better than previous target position
                             double d1 = blockWeightOfBeePOS.applyAsDouble(targetPos);

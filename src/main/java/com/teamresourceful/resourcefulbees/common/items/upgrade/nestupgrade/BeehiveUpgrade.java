@@ -64,7 +64,7 @@ public enum BeehiveUpgrade {
 
     public static Block getUpdateFor(Block block, char i) {
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
-        return BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 1) + i)).orElse(null);
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().substring(0, id.getPath().length() - 1) + i)).orElse(null);
     }
 
     @FunctionalInterface

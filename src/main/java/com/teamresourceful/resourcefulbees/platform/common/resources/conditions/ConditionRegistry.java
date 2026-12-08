@@ -1,12 +1,11 @@
 package com.teamresourceful.resourcefulbees.platform.common.resources.conditions;
 
 import com.teamresourceful.resourcefullib.common.exceptions.NotImplementedException;
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import com.teamresourceful.resourcefulbees.forge.ConditionRegistryImpl;
 
 public class ConditionRegistry {
 
-    @ExpectPlatform
     public static void registerCondition(Conditional condition) {
-        throw new NotImplementedException();
+        ConditionRegistryImpl.registerCondition(condition);
     }
 }

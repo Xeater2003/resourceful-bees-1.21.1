@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.teamresourceful.resourcefulbees.common.entities.entity.ThrownMutatedPollen;
@@ -8,8 +9,8 @@ import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.recipes.MutationRecipe;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefullib.common.color.Color;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
@@ -46,7 +47,7 @@ public class MutatedPollenItem extends Item {
         tag.putString(NBTConstants.POLLEN_ID, recipe.id().toString());
         tag.putString(NBTConstants.POLLEN_BASE_COLOR, recipe.getPollenBaseColor().toString());
         tag.putString(NBTConstants.POLLEN_TOP_COLOR, recipe.getPollenTopColor().toString());
-        pollen.setTag(tag);
+        ItemTag.set(pollen, tag);
         return pollen;
     }
 
@@ -76,23 +77,23 @@ public class MutatedPollenItem extends Item {
     }
 
     private int getTopPollenColor(@NotNull ItemStack stack) {
-        if (!stack.hasTag() || stack.getTag() == null) return BeeConstants.DEFAULT_POLLEN_TOP_COLOR.getValue();
-        DataResult<Color> color = Color.decodeColor(new Dynamic<>(NbtOps.INSTANCE, stack.getTag().get(NBTConstants.POLLEN_TOP_COLOR)));
+        if (!ItemTag.has(stack) || ItemTag.get(stack) == null) return BeeConstants.DEFAULT_POLLEN_TOP_COLOR.getValue();
+        DataResult<Color> color = Color.decodeColor(new Dynamic<>(NbtOps.INSTANCE, ItemTag.get(stack).get(NBTConstants.POLLEN_TOP_COLOR)));
         return color.result().orElse(BeeConstants.DEFAULT_POLLEN_TOP_COLOR).getValue();
     }
 
     private int getBasePollenColor(@NotNull ItemStack stack) {
-        if (!stack.hasTag() || stack.getTag() == null) return BeeConstants.DEFAULT_POLLEN_BASE_COLOR.getValue();
-        DataResult<Color> color = Color.decodeColor(new Dynamic<>(NbtOps.INSTANCE, stack.getTag().get(NBTConstants.POLLEN_BASE_COLOR)));
+        if (!ItemTag.has(stack) || ItemTag.get(stack) == null) return BeeConstants.DEFAULT_POLLEN_BASE_COLOR.getValue();
+        DataResult<Color> color = Color.decodeColor(new Dynamic<>(NbtOps.INSTANCE, ItemTag.get(stack).get(NBTConstants.POLLEN_BASE_COLOR)));
         return color.result().orElse(BeeConstants.DEFAULT_POLLEN_BASE_COLOR).getValue();
     }
 
     @Override
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        if (stack.getTag() != null && stack.getTag().contains(NBTConstants.POLLEN_ID)) {
-            tooltip.add(Component.literal("- ").append(Component.translatable(Util.makeDescriptionId("mutation", new ResourceLocation(stack.getTag().getString(NBTConstants.POLLEN_ID))))
+        if (ItemTag.get(stack) != null && ItemTag.get(stack).contains(NBTConstants.POLLEN_ID)) {
+            tooltip.add(Component.literal("- ").append(Component.translatable(Util.makeDescriptionId("mutation", ResourceLocation.parse(ItemTag.get(stack).getString(NBTConstants.POLLEN_ID))))
                     .withStyle(ChatFormatting.DARK_PURPLE)));
         }
     }

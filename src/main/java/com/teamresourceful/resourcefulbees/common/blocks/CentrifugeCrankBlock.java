@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.CentrifugeBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.CentrifugeCrankBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.RenderingBaseEntityBlock;
@@ -27,7 +30,11 @@ public class CentrifugeCrankBlock extends RenderingBaseEntityBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, result));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
         BlockState below = level.getBlockState(pos.below());
         BlockEntity be = level.getBlockEntity(pos.below());
         if (below.hasProperty(CentrifugeBlock.USABLE) && below.getValue(CentrifugeBlock.USABLE)) {
@@ -36,7 +43,7 @@ public class CentrifugeCrankBlock extends RenderingBaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, result);
+        return InteractionResult.PASS;
     }
 
     @NotNull

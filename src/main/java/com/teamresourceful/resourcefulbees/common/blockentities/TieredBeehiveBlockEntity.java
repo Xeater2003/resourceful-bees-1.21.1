@@ -1,6 +1,7 @@
 
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.core.HolderLookup;
 
 import com.google.common.collect.Lists;
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
@@ -272,15 +273,15 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
     }
 
     @Override
-    public void load(@NotNull CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(@NotNull CompoundTag nbt, HolderLookup.Provider provider) {
+        super.loadAdditional(nbt, provider);
         if (nbt.contains(NBTConstants.BeeHive.HONEYCOMBS)) honeycombs = getHoneycombs(nbt);
         if (nbt.contains(NBTConstants.BeeHive.SMOKED)) this.isSmoked = nbt.getBoolean(NBTConstants.BeeHive.SMOKED);
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         if (!honeycombs.isEmpty()) tag.put(NBTConstants.BeeHive.HONEYCOMBS, writeHoneycombs(honeycombs));
         tag.putBoolean(NBTConstants.BeeHive.SMOKED, isSmoked);
     }

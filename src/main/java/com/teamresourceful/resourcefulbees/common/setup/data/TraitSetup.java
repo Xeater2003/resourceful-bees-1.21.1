@@ -47,7 +47,7 @@ public final class TraitSetup {
         JsonObject jsonObject = GsonHelper.fromJson(Constants.GSON, reader, JsonObject.class);
         if (LoadConditionRegistry.canLoad(jsonObject)) {
             name = Codec.STRING.fieldOf("name").orElse(name).codec().parse(JsonOps.INSTANCE, jsonObject).get().orThrow().toLowerCase(Locale.ENGLISH).replace(" ", "_");
-            Trait beeTrait = Trait.getCodec(name).parse(JsonOps.INSTANCE, jsonObject).getOrThrow(false, s -> ModConstants.LOGGER.error("Could not Create Bee Trait"));
+            Trait beeTrait = Trait.getCodec(name).parse(JsonOps.INSTANCE, jsonObject).getOrThrow();
             TraitRegistry.getRegistry().register(name, beeTrait);
         }
     }

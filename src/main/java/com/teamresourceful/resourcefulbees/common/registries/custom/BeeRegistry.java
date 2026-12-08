@@ -79,7 +79,7 @@ public final class BeeRegistry implements com.teamresourceful.resourcefulbees.ap
     private static CustomBeeData parseData(String id, DynamicOps<JsonElement> ops, JsonObject jsonObject) {
         var data = new DispatchMapCodec<>(ResourceLocation.CODEC, BeeDataRegistry.codec(id))
                 .parse(ops, jsonObject)
-                .getOrThrow(false, s -> ModConstants.LOGGER.error("Could not create Custom Bee Data for {} bee", id));
+                .getOrThrow();
         return ResourcefulBeesAPI.getInitializers().data(id, data);
     }
 

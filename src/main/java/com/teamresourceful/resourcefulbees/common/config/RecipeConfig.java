@@ -1,13 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.Category;
-import com.teamresourceful.resourcefulconfig.common.annotations.Comment;
-import com.teamresourceful.resourcefulconfig.common.annotations.ConfigEntry;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "recipes", translation = "Recipes")
-@WebInfo(icon = "clipboard-list")
+
+@Category("recipes")
+@ConfigInfo(icon = "clipboard-list", title = "Recipes")
 public final class RecipeConfig {
 
     @ConfigEntry(

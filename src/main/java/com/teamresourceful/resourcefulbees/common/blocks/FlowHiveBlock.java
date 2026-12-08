@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.FlowHiveBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BeeHolderBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BeeHolderBlock;
@@ -35,7 +38,11 @@ public class FlowHiveBlock extends BeeHouseBlock implements BeeHolderBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, hitResult));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof FlowHiveBlockEntity flowHive) {
             if (!level.isClientSide) {
                 Item item = player.getItemInHand(hand).getItem();
@@ -47,7 +54,7 @@ public class FlowHiveBlock extends BeeHouseBlock implements BeeHolderBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, hitResult);
+        return super.useBlock(state, level, pos, player, hand, hitResult);
     }
 
     @Override

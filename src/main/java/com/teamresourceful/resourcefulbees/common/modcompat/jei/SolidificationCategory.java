@@ -15,8 +15,8 @@ import org.jetbrains.annotations.NotNull;
 
 public class SolidificationCategory extends BaseCategory<SolidificationRecipe> {
 
-    public static final ResourceLocation GUI_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/solidification.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "solidification");
+    public static final ResourceLocation GUI_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/solidification.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "solidification");
     public static final RecipeType<SolidificationRecipe> RECIPE = new RecipeType<>(ID, SolidificationRecipe.class);
 
     protected SolidificationCategory(IGuiHelper guiHelper) {

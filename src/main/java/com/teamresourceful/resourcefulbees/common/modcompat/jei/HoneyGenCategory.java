@@ -23,8 +23,8 @@ import java.util.List;
 
 public class HoneyGenCategory extends BaseCategory<HoneyGenRecipe> {
 
-    private static final ResourceLocation BACKGROUND = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/honey_gen.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "honey_gen");
+    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/honey_gen.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey_gen");
     public static final RecipeType<HoneyGenRecipe> RECIPE = new RecipeType<>(ID, HoneyGenRecipe.class);
 
     private final IDrawableStatic energyContainer;

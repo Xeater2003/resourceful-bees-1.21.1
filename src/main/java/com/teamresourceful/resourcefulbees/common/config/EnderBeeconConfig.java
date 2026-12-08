@@ -1,11 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.*;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "ender_beecon", translation = "Ender Beecon")
-@WebInfo(icon = "codesandbox")
+
+@Category("ender_beecon")
+@ConfigInfo(icon = "codesandbox", title = "Ender Beecon")
 public final class EnderBeeconConfig {
 
     @ConfigEntry(
@@ -14,7 +14,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Calming Value"
     )
     @Comment("Multiplier for the drain rate for the Ender Beecon when the Calming effect is active.")
-    @DoubleRange(min = 1, max = 128)
+    @ConfigOption.Range(min = 1, max = 128)
     public static double beeconCalmingValue = 2d;
 
     @ConfigEntry(
@@ -23,7 +23,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Water Breathing Value"
     )
     @Comment("Multiplier for the drain rate for the Ender Beecon when the Water Breathing effect is active.")
-    @DoubleRange(min = 1, max = 128)
+    @ConfigOption.Range(min = 1, max = 128)
     public static double beeconWaterBreathingValue = 1.5d;
 
     @ConfigEntry(
@@ -32,7 +32,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Fire Resistance Value"
     )
     @Comment("Multiplier for the drain rate for the Ender Beecon when the Fire Resistance effect is active.")
-    @DoubleRange(min = 1, max = 128)
+    @ConfigOption.Range(min = 1, max = 128)
     public static double beeconFireResistanceValue = 2d;
 
     @ConfigEntry(
@@ -41,7 +41,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Regeneration Value"
     )
     @Comment("Multiplier for the drain rate for the Ender Beecon when the Regeneration effect is active.")
-    @DoubleRange(min = 1, max = 128)
+    @ConfigOption.Range(min = 1, max = 128)
     public static double beeconRegenerationValue = 2.5d;
 
     @ConfigEntry(
@@ -50,7 +50,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Range Multiplier"
     )
     @Comment("Multiplier for each level of range applied to the Ender Beecon's drain.")
-    @DoubleRange(min = 0, max = 2)
+    @ConfigOption.Range(min = 0, max = 2)
     public static double beeconRangeMultiplier = 0.33;
 
     @ConfigEntry(
@@ -59,7 +59,7 @@ public final class EnderBeeconConfig {
             translation = "Beecon Base Drain"
     )
     @Comment("The base drain rate for the Ender Beecon when an effect is active.")
-    @IntRange(min = 1, max = 128)
+    @ConfigOption.Range(min = 1, max = 128)
     public static int beeconBaseDrain = 1;
 
     @ConfigEntry(
@@ -68,6 +68,6 @@ public final class EnderBeeconConfig {
             translation = "Beecon Pull Amount"
     )
     @Comment("The amount of fluid per tick the Ender Beecon can pull from below blocks.")
-    @IntRange(min = 1, max = 16000)
+    @ConfigOption.Range(min = 1, max = 16000)
     public static int beeconPullAmount = 250;
 }

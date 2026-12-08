@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.items.base.ExpandableTooltip;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
@@ -51,7 +52,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
             return InteractionResult.FAIL;
         }
 
-        CompoundTag stackTag = stack.getOrCreateTag();
+        CompoundTag stackTag = ItemTag.getOrCreate(stack);
         CompoundTag blockTag = stackTag.getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG);
         ListTag bees = blockTag.getList(NBTConstants.NBT_BEES, Tag.TAG_COMPOUND);
         ListTag displayNames = stackTag.getList(NBTConstants.NBT_DISPLAYNAMES, Tag.TAG_STRING);
@@ -65,7 +66,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
         blockTag.put(NBTConstants.NBT_DISPLAYNAMES, displayNames);
         stackTag.put(NBTConstants.NBT_BLOCK_ENTITY_TAG, blockTag);
 
-        stack.setTag(stackTag);
+        ItemTag.set(stack, stackTag);
         player.setItemInHand(hand, stack);
         player.swing(hand);
         target.discard();
@@ -74,7 +75,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
 
     public static boolean isFilled(ItemStack stack) {
         //noinspection ConstantConditions
-        return !stack.isEmpty() && stack.hasTag() && stack.getTag().contains(NBTConstants.NBT_BLOCK_ENTITY_TAG) && stack.getTag().getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG).contains(NBTConstants.NBT_DISPLAYNAMES);
+        return !stack.isEmpty() && ItemTag.has(stack) && ItemTag.get(stack).contains(NBTConstants.NBT_BLOCK_ENTITY_TAG) && ItemTag.get(stack).getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG).contains(NBTConstants.NBT_DISPLAYNAMES);
     }
 
     @Override
@@ -98,7 +99,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
         components.add(ItemTranslations.BEES.withStyle(ChatFormatting.YELLOW));
 
         //noinspection ConstantConditions
-        ListTag bees = isFilled(stack) ? stack.getTag().getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG).getList(NBTConstants.NBT_DISPLAYNAMES, Tag.TAG_STRING) : new ListTag();
+        ListTag bees = isFilled(stack) ? ItemTag.get(stack).getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG).getList(NBTConstants.NBT_DISPLAYNAMES, Tag.TAG_STRING) : new ListTag();
 
         if (bees.isEmpty()) {
             components.add(ItemTranslations.NO_BEES.withStyle(ChatFormatting.GOLD));

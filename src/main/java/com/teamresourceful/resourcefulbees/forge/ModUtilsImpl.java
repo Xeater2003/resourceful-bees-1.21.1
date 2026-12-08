@@ -38,7 +38,7 @@ public class ModUtilsImpl {
     public static void spawnBabyEvent(SpawnBabyEvent event) {
         SpawnBabyEvent.EVENT.fire(event);
         final BabyEntitySpawnEvent forgeEvent = new BabyEntitySpawnEvent(event.parent1(), event.parent2(), event.getChild());
-        MinecraftForge.EVENT_BUS.post(forgeEvent);
+        NeoForge.EVENT_BUS.post(forgeEvent);
         if (forgeEvent.isCanceled()) {
             event.setCanceled(true);
         }
@@ -48,7 +48,7 @@ public class ModUtilsImpl {
     public static BooleanObjectPair<Vec3> enderEntityTeleport(LivingEntity entity, double x, double y, double z) {
         EntityTeleportEvent.EnderEntity event = new EntityTeleportEvent.EnderEntity(entity, x, y, z);
         return new BooleanObjectImmutablePair<>(
-                MinecraftForge.EVENT_BUS.post(event),
+                NeoForge.EVENT_BUS.post(event),
                 new Vec3(event.getTargetX(), event.getTargetY(), event.getTargetZ())
         );
     }

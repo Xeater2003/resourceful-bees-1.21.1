@@ -2,7 +2,7 @@ package com.teamresourceful.resourcefulbees.platform.common.workers;
 
 import com.teamresourceful.resourcefullib.common.exceptions.NotImplementedException;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import com.teamresourceful.resourcefulbees.forge.LevelWorkManagerImpl;
 
 public final class LevelWorkManager {
 
@@ -10,8 +10,7 @@ public final class LevelWorkManager {
         throw new UtilityClassException();
     }
 
-    @ExpectPlatform
     public static synchronized void addWork(LevelWorker worker) {
-        throw new NotImplementedException();
+        LevelWorkManagerImpl.addWork(worker);
     }
 }

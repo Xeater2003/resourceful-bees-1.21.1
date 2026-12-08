@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks.base;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
 import com.teamresourceful.resourcefullib.common.menu.ContentMenuProvider;
 import net.minecraft.core.BlockPos;
@@ -60,7 +61,11 @@ public class BeeHouseTopBlock extends Block {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+        return BlockUtils.toItemResult(useBlock(state, world, pos, player, handIn, hit));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
         if (!player.isShiftKeyDown() && !world.isClientSide) {
             BlockPos posBelow = pos.below();
             BlockState stateBelow = world.getBlockState(posBelow);

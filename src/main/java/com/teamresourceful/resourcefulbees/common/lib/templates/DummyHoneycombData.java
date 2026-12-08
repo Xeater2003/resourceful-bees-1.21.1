@@ -19,16 +19,16 @@ public final class DummyHoneycombData {
 
     public static final OutputVariation DUMMY_OUTPUT_VARIATION = new OutputVariation("template",
         Map.of(
-            BeehiveTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t1")), Items.HONEYCOMB.getDefaultInstance(),
-            BeehiveTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t2")), Items.HONEYCOMB.getDefaultInstance(),
-            BeehiveTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t3")), Items.HONEYCOMB.getDefaultInstance(),
-            BeehiveTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t4")), Items.HONEYCOMB.getDefaultInstance()
+            BeehiveTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t1")), Items.HONEYCOMB.getDefaultInstance(),
+            BeehiveTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t2")), Items.HONEYCOMB.getDefaultInstance(),
+            BeehiveTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t3")), Items.HONEYCOMB.getDefaultInstance(),
+            BeehiveTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t4")), Items.HONEYCOMB.getDefaultInstance()
         ),
         Map.of(
-            ApiaryTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t1")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
-            ApiaryTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t2")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
-            ApiaryTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t3")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
-            ApiaryTier.getOrThrow(new ResourceLocation(ModConstants.MOD_ID, "t4")), Items.HONEYCOMB_BLOCK.getDefaultInstance()
+            ApiaryTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t1")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
+            ApiaryTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t2")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
+            ApiaryTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t3")), Items.HONEYCOMB_BLOCK.getDefaultInstance(),
+            ApiaryTier.getOrThrow(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "t4")), Items.HONEYCOMB_BLOCK.getDefaultInstance()
         ),
         Optional.of(Items.HONEYCOMB.getDefaultInstance()),
         Optional.of(Items.HONEYCOMB_BLOCK.getDefaultInstance()));

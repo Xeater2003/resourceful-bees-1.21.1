@@ -38,7 +38,7 @@ public record BeehiveTier(ResourceLocation id, int maxBees, int maxCombs, double
     }
 
     public static BeehiveTier getOrThrow(ResourceLocation id) {
-        return get(id).getOrThrow(false, s -> {});
+        return get(id).getOrThrow();
     }
 
     public static Collection<BeehiveTier> values() {

@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.FakeFlowerBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.RenderingBaseEntityBlock;
 import com.teamresourceful.resourcefulbees.common.items.HoneyDipperItem;
@@ -45,7 +47,11 @@ public class FakeFlowerBlock extends RenderingBaseEntityBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, hitResult));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if (HoneyDipperItem.isHoldingHoneyDipper(player)) {
             return InteractionResult.FAIL;
         } else if (level.getBlockEntity(pos) instanceof FakeFlowerBlockEntity fakeFlower) {
@@ -54,7 +60,7 @@ public class FakeFlowerBlock extends RenderingBaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, hitResult);
+        return InteractionResult.PASS;
     }
 
     @Override

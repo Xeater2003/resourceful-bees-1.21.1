@@ -3,16 +3,26 @@ package com.teamresourceful.resourcefulbees.common.fluids;
 import com.teamresourceful.resourcefulbees.api.data.honey.fluid.HoneyFluidAttributesData;
 import com.teamresourceful.resourcefulbees.api.data.honey.fluid.HoneyRenderData;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
-import earth.terrarium.botarium.common.registry.fluid.FluidProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidType;
 
-public class HoneyFluidInformation extends WrappedFluidInformation {
+public class HoneyFluidInformation extends FluidInfo {
 
     private final ResourceLocation id;
     private final HoneyRenderData renderData;
+    private final HoneyFluidAttributesData attributes;
 
     public HoneyFluidInformation(String id, HoneyRenderData renderData, HoneyFluidAttributesData attributes) {
-        super(FluidProperties.create()
+        this.id = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, id);
+        this.renderData = renderData;
+        this.attributes = attributes;
+    }
+
+    @Override
+    public FluidType.Properties typeProperties() {
+        return FluidType.Properties.create()
+                .descriptionId("fluid_type." + id.getNamespace() + "." + id.getPath())
                 .lightLevel(attributes.lightLevel())
                 .density(attributes.density())
                 .temperature(attributes.temperature())
@@ -24,13 +34,10 @@ public class HoneyFluidInformation extends WrappedFluidInformation {
                 .canDrown(attributes.canDrownIn())
                 .canExtinguish(attributes.canExtinguish())
                 .canConvertToSource(attributes.canConvertToSource())
-                .supportsBloating(attributes.supportsBoating())
+                .supportsBoating(attributes.supportsBoating())
                 .canHydrate(attributes.canHydrate())
-                .sounds("bucket_fill", attributes.bucketFill().get())
-                .sounds("bucket_empty", attributes.bucketEmpty().get())
-        );
-        this.id = new ResourceLocation(ModConstants.MOD_ID, id);
-        this.renderData = renderData;
+                .sound(SoundActions.BUCKET_FILL, attributes.bucketFill().get())
+                .sound(SoundActions.BUCKET_EMPTY, attributes.bucketEmpty().get());
     }
 
     @Override

@@ -1,11 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.*;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "honeycomb", translation = "Honeycomb")
-@WebInfo(icon = "honeycomb")
+
+@Category("honeycomb")
+@ConfigInfo(icon = "honeycomb", title = "Honeycomb")
 public final class HoneycombConfig {
 
     @ConfigEntry(
@@ -22,7 +22,7 @@ public final class HoneycombConfig {
         translation = "Honeycomb Hunger"
     )
     @Comment("The amount of hunger restored when eating a honeycomb.")
-    @IntRange(min = 0, max = 8)
+    @ConfigOption.Range(min = 0, max = 8)
     public static int honeycombHunger = 1;
 
     @ConfigEntry(
@@ -31,7 +31,7 @@ public final class HoneycombConfig {
         translation = "Honeycomb Saturation"
     )
     @Comment("The amount of saturation restored when eating a honeycomb.")
-    @FloatRange(min = 0, max = 8)
+    @ConfigOption.Range(min = 0, max = 8)
     public static float honeycombSaturation = 0.6f;
 
 

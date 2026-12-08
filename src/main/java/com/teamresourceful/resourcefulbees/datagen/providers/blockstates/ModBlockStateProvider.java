@@ -11,10 +11,10 @@ import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.client.model.generators.ConfiguredModel;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.ForgeRegistries;
 
 public class ModBlockStateProvider extends BaseBlockStateProvider {
 
@@ -154,6 +154,6 @@ public class ModBlockStateProvider extends BaseBlockStateProvider {
         horizontalCentrifugeBottom(CentrifugeBlocks.CENTRIFUGE_BASIC_FLUID_OUTPUT);
         horizontalCentrifugeBottom(CentrifugeBlocks.CENTRIFUGE_ADVANCED_FLUID_OUTPUT);
         horizontalCentrifugeBottom(CentrifugeBlocks.CENTRIFUGE_ELITE_FLUID_OUTPUT);
-        horizontalCentrifugeBottom(CentrifugeBlocks.CENTRIFUGE_ULTIMATE_FLUID_OUTPUT);*/
-    }
+        horizontalCentrifugeBottom(CentrifugeBlocks.CENTRIFUGE_ULTIMATE_FLUID_OUTPUT);
+    }*/
 }

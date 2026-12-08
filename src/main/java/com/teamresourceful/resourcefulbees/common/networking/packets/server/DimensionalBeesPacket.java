@@ -46,7 +46,7 @@ public record DimensionalBeesPacket(
     }
 /*
 
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "dimensional_bees");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "dimensional_bees");
     public static final Handler HANDLER = new Handler();
 
     @Override

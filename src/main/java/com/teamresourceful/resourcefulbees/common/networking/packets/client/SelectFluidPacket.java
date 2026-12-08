@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public record SelectFluidPacket(BlockPos pos, FluidHolder holder) implements Packet<SelectFluidPacket> {
 
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "select_fluid");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "select_fluid");
     public static final Handler HANDLER = new Handler();
 
     @Override

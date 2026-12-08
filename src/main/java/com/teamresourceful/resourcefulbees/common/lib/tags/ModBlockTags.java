@@ -27,6 +27,6 @@ public final class ModBlockTags {
     }
 
     private static TagKey<Block> createBlockTag(String mod, String path) {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(mod, path));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(mod, path));
     }
 }

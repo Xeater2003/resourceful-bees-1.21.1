@@ -1,11 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.*;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "centrifuge", translation = "Centrifuge")
-@WebInfo(icon = "settings")
+
+@Category("centrifuge")
+@ConfigInfo(icon = "settings", title = "Centrifuge")
 public final class CentrifugeConfig {
 
     @ConfigEntry(
@@ -16,7 +16,7 @@ public final class CentrifugeConfig {
     @Comment(
         value = "Default recipe time for recipes where a time value is not defined."
     )
-    @IntRange(min = 100, max = 2400)
+    @ConfigOption.Range(min = 100, max = 2400)
     public static int defaultCentrifugeRecipeTime = 200;
 
     @ConfigEntry(
@@ -27,7 +27,7 @@ public final class CentrifugeConfig {
     @Comment(
         value = "RF/t consumed by the centrifuge when processing recipes."
     )
-    @IntRange(min = 2, max = 1000)
+    @ConfigOption.Range(min = 2, max = 1000)
     public static int centrifugeRfPerTick = 10;
 
     @ConfigEntry(
@@ -42,7 +42,7 @@ public final class CentrifugeConfig {
                     Larger values for X means gearboxes have more impact on the time reduction.
                     """
     )
-    @DoubleRange(min = 0, max = 1)
+    @ConfigOption.Range(min = 0, max = 1)
     public static double recipeTimeExponent = 0.1;
 
     @ConfigEntry(
@@ -58,7 +58,7 @@ public final class CentrifugeConfig {
                     The calculated modifier is multiplied by the processor power modifier before being applied to the recipe rf/t.
                     """
     )
-    @DoubleRange(min = 0, max = 1)
+    @ConfigOption.Range(min = 0, max = 1)
     public static double gearboxPowerExponent = 0.2;
 
     @ConfigEntry(
@@ -74,7 +74,7 @@ public final class CentrifugeConfig {
                     The calculated modifier is multiplied by the gearbox power modifier before being applied to the recipe rf/t.
                     """
     )
-    @DoubleRange(min = 0, max = 1)
+    @ConfigOption.Range(min = 0, max = 1)
     public static double cpuPowerExponent = 0.4;
 
 }

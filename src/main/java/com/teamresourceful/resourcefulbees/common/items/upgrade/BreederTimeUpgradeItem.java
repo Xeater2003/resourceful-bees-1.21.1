@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items.upgrade;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
 import net.minecraft.ChatFormatting;
@@ -38,8 +39,8 @@ public class BreederTimeUpgradeItem extends Item implements IntegerUpgrade {
 
     private int getReduction(ItemStack stack) {
         //noinspection ConstantConditions
-        if (stack.hasTag() && stack.getTag().contains(NBTConstants.Breeder.TIME_REDUCTION)) {
-            return stack.getTag().getInt(NBTConstants.Breeder.TIME_REDUCTION);
+        if (ItemTag.has(stack) && ItemTag.get(stack).contains(NBTConstants.Breeder.TIME_REDUCTION)) {
+            return ItemTag.get(stack).getInt(NBTConstants.Breeder.TIME_REDUCTION);
         }
         return reduction;
     }

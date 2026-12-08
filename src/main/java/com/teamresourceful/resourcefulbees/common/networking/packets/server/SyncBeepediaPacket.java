@@ -44,7 +44,7 @@ public record SyncBeepediaPacket(@NotNull CompoundTag data) implements Packet<Sy
         }
     }
 
-    /*public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "sync_beepedia");
+    /*public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "sync_beepedia");
     public static final Handler HANDLER = new Handler();
 
     public static SyncBeepediaPacket of(Player player) {

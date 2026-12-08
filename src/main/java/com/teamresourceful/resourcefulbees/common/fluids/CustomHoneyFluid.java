@@ -1,20 +1,18 @@
 package com.teamresourceful.resourcefulbees.common.fluids;
 
 import com.teamresourceful.resourcefulbees.api.data.honey.fluid.HoneyFluidData;
-import earth.terrarium.botarium.common.registry.fluid.BotariumFlowingFluid;
-import earth.terrarium.botarium.common.registry.fluid.BotariumSourceFluid;
-import earth.terrarium.botarium.common.registry.fluid.FluidData;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
 public interface CustomHoneyFluid {
 
     HoneyFluidData getHoneyData();
 
-    class Flowing extends BotariumFlowingFluid implements CustomHoneyFluid {
+    class Flowing extends BaseFlowingFluid.Flowing implements CustomHoneyFluid {
 
         private final HoneyFluidData data;
 
         public Flowing(HoneyFluidData honeyData, FluidData data) {
-            super(data);
+            super(data.fluidProperties());
             this.data = honeyData;
         }
 
@@ -24,12 +22,12 @@ public interface CustomHoneyFluid {
         }
     }
 
-    class Source extends BotariumSourceFluid implements CustomHoneyFluid {
+    class Source extends BaseFlowingFluid.Source implements CustomHoneyFluid {
 
         private final HoneyFluidData data;
 
         public Source(HoneyFluidData honeyData, FluidData data) {
-            super(data);
+            super(data.fluidProperties());
             this.data = honeyData;
         }
 

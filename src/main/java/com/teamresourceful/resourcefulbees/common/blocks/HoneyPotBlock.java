@@ -1,11 +1,14 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.HoneyPotBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.RenderingBaseEntityBlock;
 import com.teamresourceful.resourcefulbees.common.lib.enums.HoneyPotState;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlocks;
 import com.teamresourceful.resourcefulbees.common.util.FluidUtils;
-import earth.terrarium.botarium.common.fluid.utils.FluidHooks;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -55,14 +58,18 @@ public class HoneyPotBlock extends RenderingBaseEntityBlock {
 
     @NotNull
     @Override
-    public InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, result));
+    }
+
+    public InteractionResult useBlock(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
         if (level.getBlockEntity(pos) instanceof HoneyPotBlockEntity pot) {
             if (!level.isClientSide) {
                 FluidUtils.checkBottleAndCapability(pot.getFluidContainer(), pot, player, level, pos, hand);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, result);
+        return InteractionResult.PASS;
     }
 
     @Override

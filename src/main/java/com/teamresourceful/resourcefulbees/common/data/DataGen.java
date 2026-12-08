@@ -7,8 +7,7 @@ import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
-//import dev.architectury.injectables.targets.ArchitecturyTarget;
-import net.minecraft.resources.ResourceLocation;
+//import net.minecraft.resources.ResourceLocation;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -30,23 +29,23 @@ public final class DataGen {
     }
 
     public static void generateCommonData() {
-        generateTags(ModEntities.BEES, new ResourceLocation("tags/entity_types/beehive_inhabitors.json"));
+        generateTags(ModEntities.BEES, ResourceLocation.parse("tags/entity_types/beehive_inhabitors.json"));
 
-        generateTags(ModItems.HONEYCOMB_BLOCK_ITEMS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/items/storage_blocks/honeycombs.json"));
-        generateTags(ModBlocks.HONEYCOMB_BLOCKS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/blocks/storage_blocks/honeycombs.json"));
-        generateTags(ModItems.HONEYCOMB_ITEMS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/items/honeycombs.json"));
+        generateTags(ModItems.HONEYCOMB_BLOCK_ITEMS, ResourceLocation.fromNamespaceAndPath("c", "tags/item/storage_blocks/honeycombs.json"));
+        generateTags(ModBlocks.HONEYCOMB_BLOCKS, ResourceLocation.fromNamespaceAndPath("c", "tags/block/storage_blocks/honeycombs.json"));
+        generateTags(ModItems.HONEYCOMB_ITEMS, ResourceLocation.fromNamespaceAndPath("c", "tags/item/honeycombs.json"));
 
         //custom honey data
-        generateTags(ModItems.HONEY_BOTTLE_ITEMS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/items/honey_bottles.json"));
-        generateTags(ModItems.HONEY_BUCKET_ITEMS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/items/buckets/honey.json"));
+        generateTags(ModItems.HONEY_BOTTLE_ITEMS, ResourceLocation.fromNamespaceAndPath("c", "tags/item/honey_bottles.json"));
+        generateTags(ModItems.HONEY_BUCKET_ITEMS, ResourceLocation.fromNamespaceAndPath("c", "tags/item/buckets/honey.json"));
 
-        generateTags(ModBlocks.HONEY_BLOCKS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/blocks/honey_blocks.json"));
-        generateTags(ModItems.HONEY_BLOCK_ITEMS, new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/items/honey_blocks.json"));
+        generateTags(ModBlocks.HONEY_BLOCKS, ResourceLocation.fromNamespaceAndPath("c", "tags/block/honey_blocks.json"));
+        generateTags(ModItems.HONEY_BLOCK_ITEMS, ResourceLocation.fromNamespaceAndPath("c", "tags/item/honey_blocks.json"));
         generateHoneyTags();
     }
 
     private static void generateHoneyTags() {
-        TAGS.put(new ResourceLocation(ArchitecturyTarget.getCurrentTarget(), "tags/fluids/honey.json"),
+        TAGS.put(ResourceLocation.fromNamespaceAndPath("c", "tags/fluid/honey.json"),
                 Stream.concat(ModFluids.FLOWING_HONEY_FLUIDS.getEntries().stream(), ModFluids.STILL_HONEY_FLUIDS.getEntries().stream())
                         .map(RegistryEntry::getId)
                         .collect(Collectors.toSet()));

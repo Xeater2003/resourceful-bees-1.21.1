@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import net.minecraft.world.item.BucketItem;
 import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
 import com.teamresourceful.resourcefulbees.common.config.HoneyGenConfig;
 import com.teamresourceful.resourcefulbees.common.items.*;
@@ -215,7 +216,11 @@ public final class ModItems {
     public static final RegistryEntry<Item> HONEY_GENERATOR_ITEM = ITEMS.register("honey_generator", () -> new BlockItem(ModBlocks.HONEY_GENERATOR.get(), new Item.Properties()));
     //endregion
 
-    public static final RegistryEntry<Item> HONEY_BUCKET = ITEMS.register("honey_bucket", () -> new FluidBucketItem(ModFluidProperties.HONEY, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final RegistryEntry<Item> HONEY_BUCKET = ITEMS.register("honey_bucket", () -> new BucketItem(ModFluidProperties.HONEY.still(), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+    static {
+        ModFluidProperties.HONEY.setBucket(HONEY_BUCKET);
+    }
 
     //region Special Items
     public static final RegistryEntry<Item> OREO_COOKIE = ITEMS.register("oreo_cookie", () -> new SpecialFoodItem(

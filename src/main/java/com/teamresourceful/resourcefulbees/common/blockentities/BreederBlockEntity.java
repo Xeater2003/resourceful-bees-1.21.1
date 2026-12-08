@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BasicWorldlyContainer;
 import com.teamresourceful.resourcefulbees.common.items.upgrade.BreederTimeUpgradeItem;
 import com.teamresourceful.resourcefulbees.common.items.upgrade.Upgrade;
@@ -136,15 +137,15 @@ public class BreederBlockEntity extends BlockEntity implements ContentMenuProvid
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         tag.put(NBTConstants.NBT_INVENTORY, serializeContainer());
         tag.putInt(NBTConstants.Breeder.TIME_REDUCTION, timeReduction);
     }
 
     @Override
-    public void load(@NotNull CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
         deserializeContainer(tag.getCompound(NBTConstants.NBT_INVENTORY));
         timeReduction = tag.getInt(NBTConstants.Breeder.TIME_REDUCTION);
     }

@@ -19,7 +19,7 @@ public class ForgeItemAction implements ItemAction {
 
     public ForgeItemAction(String id) {
         this.id = id;
-        this.tag = ItemTags.create(new ResourceLocation(ForgeVersion.MOD_ID, "actions/" + id));
+        this.tag = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ForgeVersion.MOD_ID, "actions/" + id));
         this.action = ToolAction.get(id);
     }
 

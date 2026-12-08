@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
 import com.teamresourceful.resourcefulbees.common.entities.CustomBeeEntityType;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
@@ -9,8 +10,8 @@ import com.teamresourceful.resourcefulbees.common.networking.NetworkHandler;
 import com.teamresourceful.resourcefulbees.common.networking.packets.server.SyncBeepediaPacket;
 import com.teamresourceful.resourcefulbees.common.resources.storage.beepedia.BeepediaSavedData;
 import com.teamresourceful.resourcefulbees.common.util.BeepediaUtils;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -60,28 +61,28 @@ public class BeepediaItem extends Item {
 
     @Override
     public @NotNull Component getName(ItemStack stack) {
-        if (stack.hasTag() && stack.getTag() != null && !stack.getTag().isEmpty()) {
-            if (stack.getTag().getBoolean(NBTConstants.Beepedia.CREATIVE)) return ItemTranslations.CREATIVE_BEEPEDIA.withStyle(ChatFormatting.LIGHT_PURPLE);
-            if (stack.getTag().getBoolean(NBTConstants.Beepedia.COMPLETE)) return Component.literal("✦ ").withStyle(ChatFormatting.GREEN).append(super.getName(stack).copy().withStyle(ChatFormatting.WHITE));
+        if (ItemTag.has(stack) && ItemTag.get(stack) != null && !ItemTag.get(stack).isEmpty()) {
+            if (ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.CREATIVE)) return ItemTranslations.CREATIVE_BEEPEDIA.withStyle(ChatFormatting.LIGHT_PURPLE);
+            if (ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.COMPLETE)) return Component.literal("✦ ").withStyle(ChatFormatting.GREEN).append(super.getName(stack).copy().withStyle(ChatFormatting.WHITE));
         }
         return super.getName(stack);
     }
 
     @Override
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         tooltip.add(ItemTranslations.INFO_BEEPEDIA.withStyle(ChatFormatting.GREEN));
-        if (stack.hasTag() && stack.getTag() != null && !stack.getTag().isEmpty()) {
-            boolean complete = stack.getTag().getBoolean(NBTConstants.Beepedia.COMPLETE) || stack.getTag().getBoolean(NBTConstants.Beepedia.CREATIVE);
+        if (ItemTag.has(stack) && ItemTag.get(stack) != null && !ItemTag.get(stack).isEmpty()) {
+            boolean complete = ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.COMPLETE) || ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.CREATIVE);
             int total = BeeRegistry.get().getBees().size();
-            int count = stack.getTag().getList(NBTConstants.NBT_BEES, 8).size();
+            int count = ItemTag.get(stack).getList(NBTConstants.NBT_BEES, 8).size();
             tooltip.add(Component.translatable(BeepediaTranslations.PROGRESS, complete? total : count, total).withStyle(ChatFormatting.GRAY));
         }
 
     }
 
     public static boolean isCreative(ItemStack stack) {
-        return stack.getItem() instanceof BeepediaItem && !stack.isEmpty() && stack.hasTag() && stack.getOrCreateTag().getBoolean(NBTConstants.Beepedia.CREATIVE);
+        return stack.getItem() instanceof BeepediaItem && !stack.isEmpty() && ItemTag.has(stack) && ItemTag.getOrCreate(stack).getBoolean(NBTConstants.Beepedia.CREATIVE);
     }
 }

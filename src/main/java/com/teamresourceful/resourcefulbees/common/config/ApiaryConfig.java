@@ -1,14 +1,12 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulbees.common.lib.enums.ApiaryOutputType;
-import com.teamresourceful.resourcefulconfig.common.annotations.Category;
-import com.teamresourceful.resourcefulconfig.common.annotations.ConfigEntry;
-import com.teamresourceful.resourcefulconfig.common.annotations.IntRange;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "apiary", translation = "Apiary")
-@WebInfo(icon = "archive")
+import com.teamresourceful.resourcefulbees.common.lib.enums.ApiaryOutputType;
+
+@Category("apiary")
+@ConfigInfo(icon = "archive", title = "Apiary")
 public final class ApiaryConfig {
 
     @ConfigEntry(
@@ -23,7 +21,7 @@ public final class ApiaryConfig {
             type = EntryType.INTEGER,
             translation = "Tier One Apiary Quantity"
     )
-    @IntRange(min = 1, max = 64)
+    @ConfigOption.Range(min = 1, max = 64)
     public static int tierOneApiaryQuantity = 8;
 
     @ConfigEntry(
@@ -38,7 +36,7 @@ public final class ApiaryConfig {
             type = EntryType.INTEGER,
             translation = "Tier Two Apiary Quantity"
     )
-    @IntRange(min = 1, max = 64)
+    @ConfigOption.Range(min = 1, max = 64)
     public static int tierTwoApiaryQuantity = 16;
 
     @ConfigEntry(
@@ -53,7 +51,7 @@ public final class ApiaryConfig {
             type = EntryType.INTEGER,
             translation = "Tier Three Apiary Quantity"
     )
-    @IntRange(min = 1, max = 64)
+    @ConfigOption.Range(min = 1, max = 64)
     public static int tierThreeApiaryQuantity = 4;
 
     @ConfigEntry(
@@ -68,7 +66,7 @@ public final class ApiaryConfig {
             type = EntryType.INTEGER,
             translation = "Tier Four Apiary Quantity"
     )
-    @IntRange(min = 1, max = 64)
+    @ConfigOption.Range(min = 1, max = 64)
     public static int tierFourApiaryQuantity = 8;
 
 }

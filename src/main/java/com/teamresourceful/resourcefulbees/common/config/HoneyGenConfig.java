@@ -1,11 +1,11 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
-import com.teamresourceful.resourcefulconfig.common.annotations.*;
-import com.teamresourceful.resourcefulconfig.common.config.EntryType;
-import com.teamresourceful.resourcefulconfig.web.annotations.WebInfo;
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
 
-@Category(id = "honey_generator", translation = "Honey Generator")
-@WebInfo(icon = "factory")
+
+@Category("honey_generator")
+@ConfigInfo(icon = "factory", title = "Honey Generator")
 public final class HoneyGenConfig {
 
     @ConfigEntry(
@@ -14,7 +14,7 @@ public final class HoneyGenConfig {
         translation = "Energy Transfer Amount"
     )
     @Comment("Amount of energy transferred out of the generator in rf/t.")
-    @IntRange(min = 50, max = 500)
+    @ConfigOption.Range(min = 50, max = 500)
     public static int energyTransferAmount = 100;
 
     @ConfigEntry(
@@ -23,7 +23,7 @@ public final class HoneyGenConfig {
         translation = "Max Energy Capacity"
     )
     @Comment("Maximum internal energy buffer.")
-    @IntRange(min = 10000, max = 1000000)
+    @ConfigOption.Range(min = 10000, max = 1000000)
     public static int maxEnergyCapacity = 100000;
 
     @ConfigEntry(
@@ -32,7 +32,7 @@ public final class HoneyGenConfig {
         translation = "Max Tank Capacity"
     )
     @Comment("Maximum internal honey capacity.")
-    @IntRange(min = 1000, max = 100000)
+    @ConfigOption.Range(min = 1000, max = 100000)
     public static int maxTankCapacity = 10000;
 
     @ConfigEntry(
@@ -44,7 +44,7 @@ public final class HoneyGenConfig {
             Stack limit applies to all honey generator upgrades!
             Note: Value cannot be reloaded without restarting game.
             """)
-    @IntRange(min = 1, max = 64)
+    @ConfigOption.Range(min = 1, max = 64)
     public static int upgradeStackLimit = 16;
 
     @ConfigEntry(
@@ -63,7 +63,7 @@ public final class HoneyGenConfig {
             32 stack size: 0.5
             16 stack size: 0.5
             """)
-    @DoubleRange(min = .01, max = 2.00)
+    @ConfigOption.Range(min = .01, max = 2.00)
     public static double tankCapacityUpgradeBonus = 0.5;
 
     @ConfigEntry(
@@ -82,7 +82,7 @@ public final class HoneyGenConfig {
             32 stack size: 2.0
             16 stack size: 2.25
             """)
-    @DoubleRange(min = .01, max = 4.00)
+    @ConfigOption.Range(min = .01, max = 4.00)
     public static double energyCapacityUpgradeBonus = 2.25;
 
     @ConfigEntry(
@@ -101,7 +101,7 @@ public final class HoneyGenConfig {
             32 stack size: 2.5
             16 stack size: 2.75
             """)
-    @DoubleRange(min = 0.01, max = 4.00)
+    @ConfigOption.Range(min = 0.01, max = 4.00)
     public static double honeyConsumptionUpgradePenalty = 2.75;
 
     @ConfigEntry(
@@ -121,7 +121,7 @@ public final class HoneyGenConfig {
             32 stack size: 1.15
             16 stack size: 1.25
             """)
-    @DoubleRange(min = 1.0, max = 2.0)
+    @ConfigOption.Range(min = 1.0, max = 2.0)
     public static double energyFillUpgradeBonus = 1.25;
 
     @ConfigEntry(
@@ -140,6 +140,6 @@ public final class HoneyGenConfig {
             32 stack size: 1.3
             16 stack size: 1.5
             """)
-    @DoubleRange(min = 1.0, max = 2.0)
+    @ConfigOption.Range(min = 1.0, max = 2.0)
     public static double energyTransferUpgradeBonus = 1.5;
 }

@@ -16,6 +16,6 @@ public final class ModBiomeTags {
     }
 
     private static TagKey<Biome> createBiomeTag(String mod, String path) {
-        return TagKey.create(Registries.BIOME, new ResourceLocation(mod, path));
+        return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(mod, path));
     }
 }

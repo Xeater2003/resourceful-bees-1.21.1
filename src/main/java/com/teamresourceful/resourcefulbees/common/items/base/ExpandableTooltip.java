@@ -1,8 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.items.base;
 
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +15,7 @@ import java.util.List;
 
 public interface ExpandableTooltip {
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     default void setupTooltip(@NotNull ItemStack stack, @Nullable BlockGetter pLevel, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         boolean shiftDown = Screen.hasShiftDown();
         boolean ctrlDown = !shiftDown && Screen.hasControlDown();
@@ -34,18 +34,18 @@ public interface ExpandableTooltip {
         }
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     Component getShiftingDisplay();
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     void appendShiftTooltip(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag);
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     default Component getControlDisplay() {
         return null;
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     default void appendControlTooltip(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
 
     }

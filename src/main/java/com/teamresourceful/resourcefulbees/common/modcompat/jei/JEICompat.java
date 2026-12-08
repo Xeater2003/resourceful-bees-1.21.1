@@ -51,7 +51,7 @@ public final class JEICompat implements IModPlugin {
     @NotNull
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation(ModConstants.MOD_ID, "jei");
+        return ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "jei");
     }
 
     @Override

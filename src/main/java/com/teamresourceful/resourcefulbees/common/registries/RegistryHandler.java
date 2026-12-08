@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.registries;
 
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.FlowingFluid;
+import com.teamresourceful.resourcefulbees.common.fluids.FluidData;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import com.teamresourceful.resourcefulbees.api.ResourcefulBeesAPI;
@@ -49,7 +52,7 @@ public final class RegistryHandler {
                 .forEach(RegistrySubsystem::init);
 
         //ItemGroupResourcefulBees.register();
-        //ModFluidProperties.PROPERTIES.initialize();
+        ModFluidProperties.TYPES.init();
         ModFluids.FLUIDS.init();
         ModEntities.ENTITY_TYPES.init();
         ModBlocks.BLOCKS.init();
@@ -87,7 +90,7 @@ public final class RegistryHandler {
     private static void registerHoneyBottle(String id, JsonObject honeyData) {
         var data = new DispatchMapCodec<>(ResourceLocation.CODEC, HoneyDataRegistry.codec(id))
                 .parse(JsonOps.INSTANCE, honeyData)
-                .getOrThrow(false, s -> ModConstants.LOGGER.error("Could not create Honey Data for {} honey", id));
+                .getOrThrow();
         try {
             HoneyDataRegistry.INSTANCE.check(data.values());
         }catch (Exception e) {
@@ -117,11 +120,11 @@ public final class RegistryHandler {
 
     private static void registerHoneyFluid(String name, CustomHoneyData data) {
         data.getOptionalData(CustomHoneyFluidData.SERIALIZER).ifPresent(fluidData -> {
-            FluidData fluidD = ModFluidProperties.PROPERTIES.register(new HoneyFluidInformation(name + "_honey", fluidData.renderData(), fluidData.fluidAttributesData()));
-            ModFluids.STILL_HONEY_FLUIDS.register(name + "_honey", () -> new CustomHoneyFluid.Source(fluidData, fluidD));
-            ModFluids.FLOWING_HONEY_FLUIDS.register(name + "_honey_flowing", () -> new CustomHoneyFluid.Flowing(fluidData, fluidD));
-            ModItems.HONEY_BUCKET_ITEMS.register(name + "_honey_bucket", () -> new CustomHoneyBucketItem(fluidD, fluidData));
-            ModBlocks.HONEY_FLUID_BLOCKS.register(name + "_honey", () -> new CustomHoneyFluidBlock(fluidD, ModBlocks.HONEY_FLUID_BLOCK_PROPERTIES, fluidData));
+            FluidData fluidD = ModFluidProperties.register(new HoneyFluidInformation(name + "_honey", fluidData.renderData(), fluidData.fluidAttributesData()));
+            fluidD.setStill(ModFluids.STILL_HONEY_FLUIDS.<FlowingFluid>register(name + "_honey", () -> new CustomHoneyFluid.Source(fluidData, fluidD)));
+            fluidD.setFlowing(ModFluids.FLOWING_HONEY_FLUIDS.<FlowingFluid>register(name + "_honey_flowing", () -> new CustomHoneyFluid.Flowing(fluidData, fluidD)));
+            fluidD.setBucket(ModItems.HONEY_BUCKET_ITEMS.register(name + "_honey_bucket", () -> new CustomHoneyBucketItem(fluidD, fluidData)));
+            fluidD.setBlock(ModBlocks.HONEY_FLUID_BLOCKS.<LiquidBlock>register(name + "_honey", () -> new CustomHoneyFluidBlock(fluidD, ModBlocks.HONEY_FLUID_BLOCK_PROPERTIES, fluidData)));
         });
     }
 

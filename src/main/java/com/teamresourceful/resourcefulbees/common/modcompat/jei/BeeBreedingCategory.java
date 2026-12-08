@@ -22,8 +22,8 @@ import java.util.Optional;
 
 //TODO rewrite to be more like centrifuge category with weight and chance but also like mutation for items and entities.
 public class BeeBreedingCategory extends BaseCategory<BeeBreedingCategory.BreedingWrapper> {
-    public static final ResourceLocation GUI_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/breeding.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "breeding");
+    public static final ResourceLocation GUI_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/breeding.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "breeding");
     public static final RecipeType<BreedingWrapper> RECIPE = new RecipeType<>(ID, BreedingWrapper.class);
 
     public BeeBreedingCategory(IGuiHelper guiHelper) {

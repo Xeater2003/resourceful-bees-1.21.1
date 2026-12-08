@@ -62,11 +62,11 @@ public class AdvancedShapedRecipeBuilder {
     }
 
     public void save(Consumer<FinishedRecipe> recipeConsumer, String modid, String path){
-        builder.save(recipeConsumer, new ResourceLocation(modid, path));
+        builder.save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(modid, path));
     }
 
     public void save(Consumer<FinishedRecipe> recipeConsumer, String modid){
-        builder.save(recipeConsumer, new ResourceLocation(modid, RecipeBuilder.getDefaultRecipeId(builder.getResult()).getPath()));
+        builder.save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(modid, RecipeBuilder.getDefaultRecipeId(builder.getResult()).getPath()));
     }
 
     public void save(Consumer<FinishedRecipe> recipeConsumer){

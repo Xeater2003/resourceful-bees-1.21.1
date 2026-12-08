@@ -14,13 +14,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 @GameTestHolder(ModConstants.MOD_ID)
 public class SolidificationTest {
 
-    private static final ResourceLocation TEST_ID = new ResourceLocation(ModConstants.MOD_ID, "solidification_test");
+    private static final ResourceLocation TEST_ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "solidification_test");
     private static final SolidificationRecipe RECIPE = new SolidificationRecipe(TEST_ID, new RecipeFluid(Fluids.WATER), new ItemStack(Items.STICK));
     private static final JsonObject JSON_RECIPE = GsonHelpers.parseJson("""
         {

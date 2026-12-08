@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.util;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.client.screen.beepedia.BeepediaScreen;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.resources.storage.beepedia.BeepediaData;
@@ -21,7 +22,7 @@ public final class BeepediaUtils {
 
     public static void loadBeepedia(ItemStack itemstack, Player player) {
         BeepediaData data = BeepediaSavedData.getBeepediaData(player);
-        if (itemstack.hasTag() && itemstack.getTag() != null && !itemstack.isEmpty() && itemstack.getTag().getBoolean(NBTConstants.Beepedia.CREATIVE)) {
+        if (ItemTag.has(itemstack) && ItemTag.get(itemstack) != null && !itemstack.isEmpty() && ItemTag.get(itemstack).getBoolean(NBTConstants.Beepedia.CREATIVE)) {
             data = CreativeBeepediaData.INSTANCE;
         }
         Screen screen = ScreenStateManager.getScreen(BeepediaScreen.STATE_ID, BeepediaScreen::new);

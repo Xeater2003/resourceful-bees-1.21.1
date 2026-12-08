@@ -46,7 +46,7 @@ public record ApiaryTier(ResourceLocation id, int maxBees, double timeMod, Suppl
     }
 
     public static ApiaryTier getOrThrow(ResourceLocation id) {
-        return get(id).getOrThrow(false, s -> {});
+        return get(id).getOrThrow();
     }
 
     public static Collection<ApiaryTier> values() {

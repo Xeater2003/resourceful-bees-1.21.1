@@ -1,5 +1,10 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.BotariumFluidBlock;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.WrappedBlockFluidContainer;
+
+import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BeeHolderBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.FlowHiveBlock;
@@ -73,14 +78,14 @@ public class FlowHiveBlockEntity extends BeeHolderBlockEntity implements Botariu
 
     //region NBT HANDLING
     @Override
-    public void load(@NotNull CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.loadAdditional(tag, provider);
         readSyncData(tag.getCompound(NBTConstants.SYNC_DATA));
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.Provider provider) {
+        super.saveAdditional(tag, provider);
         tag.put(NBTConstants.SYNC_DATA, getSyncData());
     }
     //endregion

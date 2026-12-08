@@ -36,6 +36,6 @@ public final class ModItemTags {
     }
 
     private static TagKey<Item> createItemTag(String mod, String path) {
-        return TagKey.create(Registries.ITEM, new ResourceLocation(mod, path));
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(mod, path));
     }
 }

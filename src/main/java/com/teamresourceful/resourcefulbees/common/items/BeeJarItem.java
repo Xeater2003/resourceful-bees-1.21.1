@@ -1,13 +1,14 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefulbees.common.util.EntityUtils;
 import com.teamresourceful.resourcefullib.common.color.Color;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -32,14 +33,14 @@ public class BeeJarItem extends Item {
     }
 
     private static Color getColor(ItemStack stack) {
-        if (!stack.hasTag()) return null;
-        String color = stack.getOrCreateTag().getCompound(NBTConstants.BeeJar.ENTITY).getString(NBTConstants.BeeJar.COLOR);
+        if (!ItemTag.has(stack)) return null;
+        String color = ItemTag.getOrCreate(stack).getCompound(NBTConstants.BeeJar.ENTITY).getString(NBTConstants.BeeJar.COLOR);
         return color.isBlank() || color.equals(BeeConstants.STRING_DEFAULT_ITEM_COLOR) ? null : Color.parse(color);
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public static int getColor(ItemStack stack, int tintIndex) {
-        if (tintIndex == 1 && stack.hasTag()) {
+        if (tintIndex == 1 && ItemTag.has(stack)) {
             Color color = getColor(stack);
             return color == null ? BeeConstants.VANILLA_BEE_INT_COLOR : color.getValue();
         }
@@ -47,8 +48,8 @@ public class BeeJarItem extends Item {
     }
 
     public static boolean isFilled(ItemStack stack) {
-        return stack.getItem() instanceof BeeJarItem && !stack.isEmpty() && stack.hasTag() && stack.getOrCreateTag().contains(NBTConstants.BeeJar.ENTITY)
-                && stack.getOrCreateTag().getCompound(NBTConstants.BeeJar.ENTITY).contains(NBTConstants.NBT_ID);
+        return stack.getItem() instanceof BeeJarItem && !stack.isEmpty() && ItemTag.has(stack) && ItemTag.getOrCreate(stack).contains(NBTConstants.BeeJar.ENTITY)
+                && ItemTag.getOrCreate(stack).getCompound(NBTConstants.BeeJar.ENTITY).contains(NBTConstants.NBT_ID);
     }
 
     public static ItemStack createFilledJar(Bee bee) {
@@ -74,12 +75,12 @@ public class BeeJarItem extends Item {
             stackTag.putString(NBTConstants.BeeJar.DISPLAY_NAME, display);
         }
         stackTag.put(NBTConstants.BeeJar.ENTITY, beeData);
-        stack.setTag(stackTag);
+        ItemTag.set(stack, stackTag);
         return stack;
     }
 
     public static boolean hasEntityDisplay(ItemStack stack) {
-        return !stack.isEmpty() && stack.hasTag() && stack.getOrCreateTag().contains(NBTConstants.BeeJar.DISPLAY_NAME);
+        return !stack.isEmpty() && ItemTag.has(stack) && ItemTag.getOrCreate(stack).contains(NBTConstants.BeeJar.DISPLAY_NAME);
     }
 
     @Override
@@ -90,7 +91,7 @@ public class BeeJarItem extends Item {
             Level level = context.getLevel();
             if (level.isClientSide() || !isFilled(stack)) return InteractionResult.FAIL;
 
-            EntityUtils.summonEntity(stack.getOrCreateTag().getCompound(NBTConstants.BeeJar.ENTITY), level, player, context.getClickedPos().relative(context.getClickedFace()));
+            EntityUtils.summonEntity(ItemTag.getOrCreate(stack).getCompound(NBTConstants.BeeJar.ENTITY), level, player, context.getClickedPos().relative(context.getClickedFace()));
 
             if (!player.isCreative()) {
                 if (stack.getCount() > 1) {
@@ -99,7 +100,7 @@ public class BeeJarItem extends Item {
                     }
                     stack.shrink(1);
                 } else {
-                    stack.setTag(null);
+                    ItemTag.set(stack, null);
                 }
             }
             return InteractionResult.SUCCESS;
@@ -134,7 +135,7 @@ public class BeeJarItem extends Item {
     public @NotNull Component getName(@NotNull ItemStack stack) {
         MutableComponent component = super.getName(stack).copy();
         if (BeeJarItem.hasEntityDisplay(stack)) {
-            MutableComponent display = Component.Serializer.fromJson(stack.getOrCreateTag().getString(NBTConstants.BeeJar.DISPLAY_NAME));
+            MutableComponent display = Component.Serializer.fromJson(ItemTag.getOrCreate(stack).getString(NBTConstants.BeeJar.DISPLAY_NAME));
             if (display != null) {
                 Color color = getColor(stack);
                 display = color != null ? display.withStyle(Style.EMPTY.withColor(color.getValue())) : display.withStyle(ChatFormatting.GRAY);

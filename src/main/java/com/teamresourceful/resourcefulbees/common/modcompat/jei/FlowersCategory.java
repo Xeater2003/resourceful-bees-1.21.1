@@ -37,8 +37,8 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public class FlowersCategory extends BaseCategory<FlowersCategory.Recipe> {
-    public static final ResourceLocation GUI_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/flowers.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "bee_pollination_flowers");
+    public static final ResourceLocation GUI_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/flowers.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "bee_pollination_flowers");
     public static final RecipeType<Recipe> RECIPE = new RecipeType<>(ID, Recipe.class);
 
     public FlowersCategory(IGuiHelper guiHelper) {

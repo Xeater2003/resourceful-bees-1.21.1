@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.entities.villager;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
 import com.teamresourceful.resourcefulbees.common.items.BeeJarItem;
@@ -181,14 +182,14 @@ public final class Beekeeper {
         ItemStack waterBottle = potionType.itemStack();
         CompoundTag tag = new CompoundTag();
         tag.putString("Potion", "minecraft:water");
-        waterBottle.setTag(tag);
+        ItemTag.set(waterBottle, tag);
         waterBottle.setCount(random.nextIntBetweenInclusive(1, 3));
         return waterBottle;
     }
 
     private static ItemStack calmingPotion(RandomSource random, PotionType potionType, boolean isLong) {
         ItemStack potion = potionType.itemStack();
-        potion.setTag(calmingPotionTag(isLong));
+        ItemTag.set(potion, calmingPotionTag(isLong));
         potion.setCount(random.nextIntBetweenInclusive(1, 3));
         return potion;
     }
@@ -228,7 +229,7 @@ public final class Beekeeper {
 
     private static ItemStack getQueenBeeBanner() {
         ItemStack queenBeeBanner = new ItemStack(Items.BLACK_BANNER);
-        CompoundTag tag = queenBeeBanner.getOrCreateTagElement("BlockEntityTag");
+        CompoundTag tag = ItemTag.getOrCreateElement(queenBeeBanner, "BlockEntityTag");
         ListTag listTag = new BannerPattern.Builder()
                 .addPattern(BannerPatterns.RHOMBUS_MIDDLE, DyeColor.LIGHT_BLUE)
                 .addPattern(BannerPatterns.STRIPE_DOWNRIGHT, DyeColor.YELLOW)

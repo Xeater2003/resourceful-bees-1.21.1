@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.config;
 
+import com.teamresourceful.resourcefulconfig.api.annotations.*;
+import com.teamresourceful.resourcefulconfig.api.types.options.EntryType;
+
 import java.util.List;
 
 import net.minecraft.core.registries.BuiltInRegistries;

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.recipes.ingredients;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.bee.CustomBeeData;
@@ -34,7 +35,7 @@ public record BeeJarIngredient(Set<String> ids) implements CodecIngredient<BeeJa
     @Override
     public boolean test(@Nullable ItemStack stack) {
         if (stack == null) return false;
-        CompoundTag entityTag = stack.getTagElement(NBTConstants.BeeJar.ENTITY);
+        CompoundTag entityTag = ItemTag.getElement(stack, NBTConstants.BeeJar.ENTITY);
         return entityTag != null && (ids.isEmpty() || ids.contains(entityTag.getString(NBTConstants.NBT_ID)));
     }
 

@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 public abstract class BaseCategory<T> implements IRecipeCategory<T> {
 
-    private static final ResourceLocation ICONS = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/icons.png");
+    private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/icons.png");
 
     private final RecipeType<T> recipeType;
     private final Component localizedName;

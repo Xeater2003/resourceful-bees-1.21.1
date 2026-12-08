@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items.locator;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
@@ -77,10 +78,10 @@ public class BeeLocatorWorker implements LevelWorker {
         ItemStack stack = this.player.getInventory().getItem(slot);
         if (!(stack.getItem() instanceof BeeLocatorItem)) return;
 
-        var stackTag = stack.getOrCreateTag();
+        var stackTag = ItemTag.getOrCreate(stack);
         stackTag.remove(NBTConstants.BeeLocator.LAST_BIOME);
         stackTag.remove(NBTConstants.BeeLocator.LAST_BEE);
-        stack.setTag(stackTag);
+        ItemTag.set(stack, stackTag);
         if (!this.player.getAbilities().instabuild) {
             this.player.getCooldowns().addCooldown(stack.getItem(), 3000);
         }
@@ -90,14 +91,14 @@ public class BeeLocatorWorker implements LevelWorker {
         this.isRunning = false;
         ItemStack stack = this.player.getInventory().getItem(slot);
         if (!(stack.getItem() instanceof BeeLocatorItem)) return;
-        var stackTag = stack.getOrCreateTag();
+        var stackTag = ItemTag.getOrCreate(stack);
         stackTag.put(NBTConstants.BeeLocator.LAST_BIOME, NbtUtils.writeBlockPos(pos));
         biome.unwrapKey()
                 .map(ResourceKey::location)
                 .map(Object::toString)
                 .ifPresent(loc -> stackTag.putString(NBTConstants.BeeLocator.LAST_BIOME_ID, loc));
         stackTag.putString(NBTConstants.BeeLocator.LAST_BEE, this.bee);
-        stack.setTag(stackTag);
+        ItemTag.set(stack, stackTag);
         if (!this.player.getAbilities().instabuild) {
             this.player.getCooldowns().addCooldown(stack.getItem(), 3000);
         }

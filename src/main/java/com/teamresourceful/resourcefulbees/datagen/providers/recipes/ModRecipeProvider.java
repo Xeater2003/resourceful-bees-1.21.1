@@ -27,7 +27,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(@NotNull Consumer<FinishedRecipe> recipes) {
-        CentrifugeRecipeBuilder.of(Ingredient.of(Items.HONEYCOMB), new ResourceLocation(ModConstants.MOD_ID, "honeycomb_centrifuge"), 1)
+        CentrifugeRecipeBuilder.of(Ingredient.of(Items.HONEYCOMB), ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honeycomb_centrifuge"), 1)
                 .time(200)
                 .addOutput(new CentrifugeRecipeBuilder.ItemOutputBuilder(1).addOutput(new ItemStack(Items.SUGAR, 2), 10))
                 .addOutput(new CentrifugeRecipeBuilder.ItemOutputBuilder(0.25).addOutput(new ItemStack(ModItems.WAX.get(), 2), 10))
@@ -35,7 +35,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .rf(5)
                 .save(recipes);
 
-        CentrifugeRecipeBuilder.of(Ingredient.of(Items.HONEYCOMB_BLOCK), new ResourceLocation(ModConstants.MOD_ID, "honeycomb_block_centrifuge"), 1)
+        CentrifugeRecipeBuilder.of(Ingredient.of(Items.HONEYCOMB_BLOCK), ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honeycomb_block_centrifuge"), 1)
                 .time(400)
                 .addOutput(new CentrifugeRecipeBuilder.ItemOutputBuilder(1).addOutput(new ItemStack(Items.SUGAR, 6), 10))
                 .addOutput(new CentrifugeRecipeBuilder.ItemOutputBuilder(0.25).addOutput(ModItems.WAX_BLOCK_ITEM.get().getDefaultInstance(), 10))
@@ -115,9 +115,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
         //region Honey Conversion
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.HONEY_BUCKET.get()).requires(Items.HONEY_BOTTLE, 4).requires(Items.BUCKET)
-                .unlockedBy("has_honey_bottle", RecipeProvider.has(Items.HONEY_BOTTLE)).save(recipes, new ResourceLocation(ModConstants.MOD_ID, "honey_bottles_to_bucket"));
+                .unlockedBy("has_honey_bottle", RecipeProvider.has(Items.HONEY_BOTTLE)).save(recipes, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey_bottles_to_bucket"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.HONEY_BOTTLE, 4).requires(Items.GLASS_BOTTLE, 4).requires(ModItems.HONEY_BUCKET.get())
-                .unlockedBy("has_honey_bottle", RecipeProvider.has(Items.HONEY_BOTTLE)).save(recipes, new ResourceLocation(ModConstants.MOD_ID, "honey_bucket_to_bottles"));
+                .unlockedBy("has_honey_bottle", RecipeProvider.has(Items.HONEY_BOTTLE)).save(recipes, ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey_bucket_to_bottles"));
         //endregion
 
         AdvancedShapedRecipeBuilder.shaped(ModItems.HONEY_GLASS, 4)

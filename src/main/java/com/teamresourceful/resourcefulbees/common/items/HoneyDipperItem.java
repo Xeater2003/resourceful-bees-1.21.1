@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.compat.CustomBee;
 import com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.FakeFlowerBlockEntity;
@@ -137,19 +138,19 @@ public class HoneyDipperItem extends Item {
     }
 
     private static Entity getEntity(ServerLevel level, ItemStack stack) {
-        if (stack.isEmpty() || !stack.hasTag()) return null;
-        CompoundTag stackTag = stack.getOrCreateTag();
+        if (stack.isEmpty() || !ItemTag.has(stack)) return null;
+        CompoundTag stackTag = ItemTag.getOrCreate(stack);
         UUID uuid = stackTag.hasUUID(NBTConstants.HoneyDipper.Entity) ? stackTag.getUUID(NBTConstants.HoneyDipper.Entity) : null;
         return uuid != null ? level.getEntity(uuid) : null;
     }
 
     private static ItemStack setEntity(ItemStack stack, Entity entity) {
         if (entity == null) {
-            stack.setTag(null);
+            ItemTag.set(stack, null);
         }else {
-            CompoundTag stackTag = stack.getOrCreateTag();
+            CompoundTag stackTag = ItemTag.getOrCreate(stack);
             stackTag.putUUID(NBTConstants.HoneyDipper.Entity, entity.getUUID());
-            stack.setTag(stackTag);
+            ItemTag.set(stack, stackTag);
         }
         return stack;
     }

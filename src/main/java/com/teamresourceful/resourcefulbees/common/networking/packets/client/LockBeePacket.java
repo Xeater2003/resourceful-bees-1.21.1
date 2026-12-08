@@ -52,7 +52,7 @@ public record LockBeePacket(BlockPos pos, int bee) implements Packet<LockBeePack
 
 
 
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "lock_bee");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "lock_bee");
     public static final Handler HANDLER = new Handler();
 
     @Override

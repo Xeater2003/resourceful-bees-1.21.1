@@ -30,8 +30,8 @@ import java.util.stream.Stream;
 
 public class HiveCategory extends BaseCategory<HiveCategory.Recipe> {
 
-    public static final ResourceLocation HIVE_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/honeycomb.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "hive");
+    public static final ResourceLocation HIVE_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/honeycomb.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "hive");
     public static final RecipeType<Recipe> RECIPE = new RecipeType<>(ID, Recipe.class);
 
     private final IDrawable hiveBackground;

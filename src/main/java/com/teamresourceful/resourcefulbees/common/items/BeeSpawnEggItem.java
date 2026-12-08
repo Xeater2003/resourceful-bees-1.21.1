@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.data.bee.CustomBeeData;
 import com.teamresourceful.resourcefulbees.api.data.bee.render.BeeColorData;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
@@ -72,7 +73,7 @@ public class BeeSpawnEggItem extends SpawnEggItem implements ColoredObject {
 
                 BlockPos pos = level.getBlockState(blockPos).getCollisionShape(level, blockPos).isEmpty() ? blockPos : blockPos.relative(direction);
 
-                EntityType<?> entityType = this.getType(stack.getTag());
+                EntityType<?> entityType = this.getType(ItemTag.get(stack));
                 boolean shouldOffsetYMore = !Objects.equals(blockPos, pos) && direction == Direction.UP;
                 CustomBeeEntity entity = (CustomBeeEntity) entityType.spawn(level, stack, context.getPlayer(), pos, MobSpawnType.SPAWN_EGG, true, shouldOffsetYMore);
 
@@ -99,7 +100,7 @@ public class BeeSpawnEggItem extends SpawnEggItem implements ColoredObject {
     public void registerDispenserBehavior() {
         DispenserBlock.registerBehavior(this, (source, stack) -> {
             Direction face = source.getBlockState().getValue(DispenserBlock.FACING);
-            EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(stack.getTag());
+            EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(ItemTag.get(stack));
 
             try {
                 type.spawn(source.getLevel(), stack, null, source.getPos().relative(face), MobSpawnType.DISPENSER, face != Direction.UP, false);

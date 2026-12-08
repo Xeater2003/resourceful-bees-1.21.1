@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata.mutation.types;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.bee.mutation.MutationType;
@@ -38,7 +39,7 @@ public record ItemMutation(RestrictedItemPredicate predicate, double chance, dou
     @Override
     public boolean activate(ServerLevel level, BlockPos pos) {
         ItemStack stack = new ItemStack(predicate.item());
-        predicate.getTag().ifPresent(stack::setTag);
+        predicate.getTag().ifPresent(tag -> ItemTag.set(stack, tag));
         level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), stack));
         return true;
     }
@@ -56,7 +57,7 @@ public record ItemMutation(RestrictedItemPredicate predicate, double chance, dou
     @Override
     public ItemStack displayedItem() {
         ItemStack stack = new ItemStack(predicate.item());
-        predicate.getTag().ifPresent(stack::setTag);
+        predicate.getTag().ifPresent(tag -> ItemTag.set(stack, tag));
         return stack;
     }
 

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.client.overlay;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.data.bee.CustomBeeData;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
@@ -33,10 +34,10 @@ public class BeeLocatorOverlay implements OverlayRenderer {
         if (player == null) return;
         ItemStack stack = player.getMainHandItem().getItem() instanceof BeeLocatorItem ? player.getMainHandItem() : player.getOffhandItem();
         if (stack.getItem() instanceof BeeLocatorItem && hasBeeAndPos(stack)) {
-            BlockPos pos = NbtUtils.readBlockPos(stack.getTag().getCompound(NBTConstants.BeeLocator.LAST_BIOME));
+            BlockPos pos = NbtUtils.readBlockPos(ItemTag.get(stack).getCompound(NBTConstants.BeeLocator.LAST_BIOME));
             pos = new BlockPos(pos.getX(), player.blockPosition().getY(), pos.getZ());
-            String bee = stack.getTag().getString(NBTConstants.BeeLocator.LAST_BEE);
-            ResourceLocation biome = ResourceLocation.tryParse(stack.getTag().getString(NBTConstants.BeeLocator.LAST_BIOME_ID));
+            String bee = ItemTag.get(stack).getString(NBTConstants.BeeLocator.LAST_BEE);
+            ResourceLocation biome = ResourceLocation.tryParse(ItemTag.get(stack).getString(NBTConstants.BeeLocator.LAST_BIOME_ID));
             if (!BeeRegistry.get().containsBeeType(bee)) return;
             CustomBeeData data = BeeRegistry.get().getBeeData(bee);
             Entity entity = getDisplayBee(data.entityType(), player.level());
@@ -77,6 +78,6 @@ public class BeeLocatorOverlay implements OverlayRenderer {
     }
 
     private static boolean hasBeeAndPos(ItemStack stack) {
-        return stack.hasTag() && stack.getTag().contains(NBTConstants.BeeLocator.LAST_BIOME, Tag.TAG_COMPOUND) && stack.getTag().contains(NBTConstants.BeeLocator.LAST_BEE, Tag.TAG_STRING);
+        return ItemTag.has(stack) && ItemTag.get(stack).contains(NBTConstants.BeeLocator.LAST_BIOME, Tag.TAG_COMPOUND) && ItemTag.get(stack).contains(NBTConstants.BeeLocator.LAST_BEE, Tag.TAG_STRING);
     }
 }

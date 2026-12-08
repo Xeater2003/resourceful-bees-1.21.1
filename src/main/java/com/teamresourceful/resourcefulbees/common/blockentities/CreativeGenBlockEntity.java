@@ -2,10 +2,10 @@ package com.teamresourceful.resourcefulbees.common.blockentities;
 
 import com.teamresourceful.resourcefulbees.common.blocks.base.InstanceBlockEntityTicker;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlockEntityTypes;
-import earth.terrarium.botarium.common.energy.base.BotariumEnergyBlock;
-import earth.terrarium.botarium.common.energy.impl.ExtractOnlyEnergyContainer;
-import earth.terrarium.botarium.common.energy.impl.WrappedBlockEnergyContainer;
-import earth.terrarium.botarium.common.energy.util.EnergyHooks;
+import com.teamresourceful.resourcefulbees.common.transfer.energy.BotariumEnergyBlock;
+import com.teamresourceful.resourcefulbees.common.transfer.energy.ExtractOnlyEnergyContainer;
+import com.teamresourceful.resourcefulbees.common.transfer.energy.WrappedBlockEnergyContainer;
+import com.teamresourceful.resourcefulbees.common.transfer.energy.EnergyHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;

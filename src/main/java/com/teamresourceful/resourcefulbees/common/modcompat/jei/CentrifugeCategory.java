@@ -33,8 +33,8 @@ import java.util.*;
 @SuppressWarnings("rawtypes")
 public class CentrifugeCategory extends BaseCategory<CentrifugeCategory.CentrifugeRecipeAdapter> {
 
-    public static final ResourceLocation GUI_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/centrifuge.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "centrifuge");
+    public static final ResourceLocation GUI_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/centrifuge.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "centrifuge");
     public static final RecipeType<CentrifugeRecipeAdapter> RECIPE = new RecipeType<>(ID, CentrifugeRecipeAdapter.class);
 
     private final IJeiHelpers helpers;

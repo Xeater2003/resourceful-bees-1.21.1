@@ -1,7 +1,7 @@
 package com.teamresourceful.resourcefulbees.platform.common.item;
 
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
-import dev.architectury.injectables.annotations.ExpectPlatform;
+import com.teamresourceful.resourcefulbees.forge.ItemActionHelperImpl;
 import org.apache.commons.lang3.NotImplementedException;
 
 import java.util.Map;
@@ -19,8 +19,7 @@ public final class ItemActionHelper {
         return ACTIONS.computeIfAbsent(id, ItemActionHelper::create);
     }
 
-    @ExpectPlatform
     private static ItemAction create(String id) {
-        throw new NotImplementedException();
+        return ItemActionHelperImpl.create(id);
     }
 }

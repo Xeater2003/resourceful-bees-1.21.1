@@ -1,13 +1,13 @@
 package com.teamresourceful.resourcefulbees.common.util.containers;
 
 import com.teamresourceful.resourcefullib.common.collections.SelectableList;
-import earth.terrarium.botarium.Botarium;
-import earth.terrarium.botarium.common.fluid.base.FluidContainer;
-import earth.terrarium.botarium.common.fluid.base.FluidHolder;
-import earth.terrarium.botarium.common.fluid.base.FluidSnapshot;
-import earth.terrarium.botarium.common.fluid.impl.SimpleFluidContainer;
-import earth.terrarium.botarium.common.fluid.impl.SimpleFluidSnapshot;
-import earth.terrarium.botarium.common.fluid.utils.FluidHooks;
+
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidContainer;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidSnapshot;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.SimpleFluidContainer;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.SimpleFluidSnapshot;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -174,7 +174,7 @@ public class SelectableFluidContainer implements FluidContainer {
 
     @Override
     public void deserialize(CompoundTag nbt) {
-        CompoundTag tag = nbt.getCompound(Botarium.BOTARIUM_DATA);
+        CompoundTag tag = nbt.getCompound(SimpleFluidContainer.DATA_KEY);
         CompoundTag fluidTag = tag.getCompound("FluidData");
         ListTag fluids = fluidTag.getList(SimpleFluidContainer.FLUID_KEY, Tag.TAG_COMPOUND);
         this.storedFluid = SelectableList.of(FluidHooks.emptyFluid());
@@ -187,7 +187,7 @@ public class SelectableFluidContainer implements FluidContainer {
 
     @Override
     public CompoundTag serialize(CompoundTag nbt) {
-        CompoundTag tag = nbt.getCompound(Botarium.BOTARIUM_DATA);
+        CompoundTag tag = nbt.getCompound(SimpleFluidContainer.DATA_KEY);
         CompoundTag fluidTag = new CompoundTag();
         if (!this.storedFluid.isEmpty()) {
             ListTag tags = new ListTag();
@@ -198,7 +198,7 @@ public class SelectableFluidContainer implements FluidContainer {
         }
         fluidTag.putInt("Index", this.storedFluid.getSelectedIndex());
         tag.put("FluidData", fluidTag);
-        nbt.put(Botarium.BOTARIUM_DATA, tag);
+        nbt.put(SimpleFluidContainer.DATA_KEY, tag);
         return nbt;
     }
 

@@ -52,7 +52,7 @@ public record BeeconChangePacket(
     }
 /*
 
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "beecon_change");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "beecon_change");
     public static final Handler HANDLER = new Handler();
 
     public BeeconChangePacket(Option option, boolean value, BlockPos pos) {

@@ -27,8 +27,8 @@ import java.util.stream.Stream;
 
 public class FlowHiveCategory extends BaseCategory<FlowHiveCategory.Recipe> {
 
-    public static final ResourceLocation HIVE_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/honeycomb.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "flow_hive");
+    public static final ResourceLocation HIVE_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/honeycomb.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "flow_hive");
     public static final RecipeType<Recipe> RECIPE = new RecipeType<>(ID, Recipe.class);
 
     private final IDrawable flowHiveBackground;

@@ -124,7 +124,7 @@ public class CentrifugeRecipeBuilder implements RecipeBuilder {
             CentrifugeRecipe recipe = new CentrifugeRecipe(id(), ingredient(), inputAmount(), itemOutputs(), fluidOutputs(), time(), rfPerTick(), uses());
             CentrifugeRecipe.codec(id())
                     .encodeStart(JsonOps.INSTANCE, recipe)
-                    .getOrThrow(false, s -> ModConstants.LOGGER.error("COULD NOT SERIALIZE DATA GEN RECIPE"))
+                    .getOrThrow()
                     .getAsJsonObject()
                     .entrySet()
                     .forEach(entry -> json.add(entry.getKey(), entry.getValue()));

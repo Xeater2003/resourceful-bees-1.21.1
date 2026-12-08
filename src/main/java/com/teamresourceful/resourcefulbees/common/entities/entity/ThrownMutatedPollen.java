@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.entities.entity;
 
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.entities.goals.BeeMutateGoal;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.recipes.MutationRecipe;
@@ -49,11 +50,11 @@ public class ThrownMutatedPollen extends ThrowableItemProjectile {
         BeeMutateGoal.spawnParticles(this.level(), this);
         this.discard();
         ItemStack item = this.getItem();
-        if (item.getTag() == null || !item.getTag().contains(NBTConstants.POLLEN_ID)) {
+        if (ItemTag.get(item) == null || !ItemTag.get(item).contains(NBTConstants.POLLEN_ID)) {
             return;
         }
         if (this.level() instanceof ServerLevel serverLevel) {
-            MutationRecipe recipe = MutationRecipe.getRecipe(level(), ResourceLocation.tryParse(item.getTag().getString(NBTConstants.POLLEN_ID)));
+            MutationRecipe recipe = MutationRecipe.getRecipe(level(), ResourceLocation.tryParse(ItemTag.get(item).getString(NBTConstants.POLLEN_ID)));
             if (recipe == null) return;
             BeeMutateGoal.doMutation(recipe.mutations(), serverLevel, result);
         }

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks.base;
 
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlocks;
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
 import com.teamresourceful.resourcefullib.common.menu.ContentMenuProvider;
@@ -59,7 +60,11 @@ public abstract class BeeHouseBlock extends RenderingBaseEntityBlock {
 
     @NotNull
     @Override
-    public InteractionResult use(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult blockRayTraceResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult blockRayTraceResult) {
+        return BlockUtils.toItemResult(useBlock(state, world, pos, player, hand, blockRayTraceResult));
+    }
+
+    public InteractionResult useBlock(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult blockRayTraceResult) {
         if (!player.isShiftKeyDown() && !world.isClientSide) {
             MenuProvider blockEntity = state.getMenuProvider(world,pos);
             if (blockEntity instanceof ContentMenuProvider<?> contentMenu) {

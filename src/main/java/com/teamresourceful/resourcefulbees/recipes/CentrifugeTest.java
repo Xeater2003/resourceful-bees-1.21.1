@@ -13,8 +13,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -22,7 +22,7 @@ import java.util.Optional;
 @GameTestHolder(ModConstants.MOD_ID)
 public class CentrifugeTest {
 
-    private static final ResourceLocation TEST_ID = new ResourceLocation(ModConstants.MOD_ID, "centrifuge_test");
+    private static final ResourceLocation TEST_ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "centrifuge_test");
     private static final CentrifugeRecipe RECIPE = new CentrifugeRecipe(TEST_ID, Ingredient.of(Items.STICK), 1, new ArrayList<>(), new ArrayList<>(), CentrifugeConfig.defaultCentrifugeRecipeTime, CentrifugeConfig.centrifugeRfPerTick, Optional.empty());
     private static final JsonObject JSON_RECIPE = GsonHelpers.parseJson("""
         {

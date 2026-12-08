@@ -6,8 +6,8 @@ import com.teamresourceful.resourcefulbees.api.data.bee.render.BeeLayerTexture;
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.NeutralMob;
 
@@ -15,7 +15,7 @@ public record LayerTexture(ResourceLocation texture, ResourceLocation angryTextu
 
     private static final String PNG_SUFFIX = ".png";
     private static final String ANGRY_PNG_SUFFIX = "_angry.png";
-    private static final ResourceLocation MISSING_LOCATION = new ResourceLocation(ModConstants.MOD_ID, "textures/entity/missing_texture.png");
+    private static final ResourceLocation MISSING_LOCATION = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/entity/missing_texture.png");
     public static final BeeLayerTexture MISSING_TEXTURE = new LayerTexture(MISSING_LOCATION, MISSING_LOCATION);
 
     public static final Codec<BeeLayerTexture> CODEC = Codec.STRING.comapFlatMap(LayerTexture::readTextureLocation, BeeLayerTexture::id);
@@ -28,7 +28,7 @@ public record LayerTexture(ResourceLocation texture, ResourceLocation angryTextu
             : DataResult.error(() -> "Not a valid resource location: " + s);
     }
 
-    @Environment(EnvType.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public ResourceLocation getTexture(NeutralMob neutralMob) {
         return ClientRenderUtils.DEFAULT_TEXTURER.apply(neutralMob.isAngry() ? angryTexture() : texture(), texture());
     }

@@ -1,7 +1,5 @@
 package com.teamresourceful.resourcefulbees.common.modcompat.base;
 
-import com.teamresourceful.resourcefulbees.common.modcompat.bumblezone.BumblezoneCompat;
-import com.teamresourceful.resourcefulbees.common.modcompat.productivebees.ProductiveBeesCompat;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
 import com.teamresourceful.resourcefullib.common.utils.modinfo.ModInfoUtils;
 import it.unimi.dsi.fastutil.ints.IntDoublePair;
@@ -21,12 +19,13 @@ public final class ModCompatHelper {
     }
 
     public static void registerCompats() {
-        if (ModInfoUtils.isModLoaded("the_bumblezone")) {
-            COMPATS.add(new BumblezoneCompat());
-        }
-        if (ModInfoUtils.isModLoaded("productivebees")) {
-            COMPATS.add(new ProductiveBeesCompat());
-        }
+        // TODO port phase 3: re-enable the Bumblezone and Productive Bees compat once they are ported to 1.21.1
+        // if (ModInfoUtils.isModLoaded("the_bumblezone")) {
+        //     COMPATS.add(new BumblezoneCompat());
+        // }
+        // if (ModInfoUtils.isModLoaded("productivebees")) {
+        //     COMPATS.add(new ProductiveBeesCompat());
+        // }
     }
 
     public static boolean shouldNotAngerBees(ServerPlayer player) {

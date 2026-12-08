@@ -122,6 +122,7 @@ configurations {
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation "com.teamresourceful.resourcefullib:resourcefullib-neoforge-1.21:$rlib_version"
+    implementation "com.teamresourceful.resourcefulconfig:resourcefulconfig-neoforge-1.21:$rconfig_version"
     api "com.teamresourceful:bytecodecs:1.1.2" //need this bc it doesn't get added to classpath through rlib for some reason
     //api "earth.terrarium:botarium-neoforge-1.21:$botarium_version"
     // Example optional mod dependency with JEI
@@ -197,4 +198,21 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ["-Xmaxerrs", "10000"]
+}
+
+// Port phase 1: data generation, mod integrations (JEI, The One Probe, Productive Bees) are set aside
+// until the core mod compiles and runs on 1.21.1. The code is kept, it's just not compiled yet.
+sourceSets.main.java {
+    exclude 'com/teamresourceful/resourcefulbees/datagen/**'
+    exclude 'com/teamresourceful/resourcefulbees/common/modcompat/jei/**'
+    exclude 'com/teamresourceful/resourcefulbees/common/modcompat/productivebees/**'
+    exclude 'com/teamresourceful/resourcefulbees/common/modcompat/bumblezone/**'
+    exclude 'com/teamresourceful/resourcefulbees/common/top/**'
+    exclude 'com/teamresourceful/resourcefulbees/mixin/ProductiveBeeMixin.java'
+    // game tests (developer only)
+    exclude 'com/teamresourceful/resourcefulbees/recipes/**'
 }

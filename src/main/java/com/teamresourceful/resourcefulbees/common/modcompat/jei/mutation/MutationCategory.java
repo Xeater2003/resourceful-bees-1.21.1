@@ -39,8 +39,8 @@ import java.util.*;
 
 public class MutationCategory extends BaseCategory<MutationRecipe> {
 
-    public static final ResourceLocation GUI_BACK = new ResourceLocation(ModConstants.MOD_ID, "textures/gui/jei/mutation.png");
-    public static final ResourceLocation ID = new ResourceLocation(ModConstants.MOD_ID, "mutation");
+    public static final ResourceLocation GUI_BACK = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/jei/mutation.png");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "mutation");
     public static final RecipeType<MutationRecipe> RECIPE = new RecipeType<>(ID, MutationRecipe.class);
 
     public MutationCategory(IGuiHelper guiHelper) {
