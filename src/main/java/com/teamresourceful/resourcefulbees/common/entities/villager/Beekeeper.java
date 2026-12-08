@@ -1,5 +1,15 @@
 package com.teamresourceful.resourcefulbees.common.entities.villager;
 
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModPotions;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.core.component.DataComponents;
+import java.util.Optional;
+import net.minecraft.world.item.trading.ItemCost;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
@@ -49,8 +59,8 @@ public final class Beekeeper {
 
     private static void addTrade(int level, RegisterVillagerTradesEvent event, UniformInt flowerQty, Item costB, UniformInt costBQty, Item result, UniformInt resultQty, int maxUses, float priceMultiplier, int xp) {
         event.register(level, (trader, random) -> new MerchantOffer(
-                new ItemStack(ModItems.GOLD_FLOWER_ITEM.get(), flowerQty.sample(random)),
-                new ItemStack(costB, costBQty.sample(random)),
+                new ItemCost(ModItems.GOLD_FLOWER_ITEM.get(), flowerQty.sample(random)),
+                Optional.of(new ItemCost(costB, costBQty.sample(random))),
                 new ItemStack(result, resultQty.sample(random)),
                 0, maxUses, xp, priceMultiplier
         ));
@@ -166,48 +176,38 @@ public final class Beekeeper {
     }
 
     private static void addNest(RegisterVillagerTradesEvent event, Item nest) {
-        addTrade(4, event, UniformInt.of(16,32), Items.GRASS, UniformInt.of(8,24), nest, UniformInt.of(1,1), 4, 0.02f, 3);
+        addTrade(4, event, UniformInt.of(16,32), Items.SHORT_GRASS, UniformInt.of(8,24), nest, UniformInt.of(1,1), 4, 0.02f, 3);
     }
 
     private static void addCalmingPotion(RegisterVillagerTradesEvent event, PotionType potionType, boolean isLong) {
         event.register(4, (trader, random) -> new MerchantOffer(
-                new ItemStack(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(4, 12)),
-                waterBottle(random, potionType),
+                new ItemCost(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(4, 12)),
+                Optional.of(waterBottle(random, potionType)),
                 calmingPotion(random, potionType, isLong),
                 random.nextIntBetweenInclusive(0, 12), 12, 3, 0.05f
         ));
     }
 
-    private static ItemStack waterBottle(RandomSource random, PotionType potionType) {
-        ItemStack waterBottle = potionType.itemStack();
-        CompoundTag tag = new CompoundTag();
-        tag.putString("Potion", "minecraft:water");
-        ItemTag.set(waterBottle, tag);
-        waterBottle.setCount(random.nextIntBetweenInclusive(1, 3));
-        return waterBottle;
+    // The potion type is the potion_contents component since 1.20.5 (it was the "Potion" NBT tag)
+    private static ItemCost waterBottle(RandomSource random, PotionType potionType) {
+        return new ItemCost(potionType.item, random.nextIntBetweenInclusive(1, 3))
+                .withComponents(components -> components.expect(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER)));
     }
 
     private static ItemStack calmingPotion(RandomSource random, PotionType potionType, boolean isLong) {
-        ItemStack potion = potionType.itemStack();
-        ItemTag.set(potion, calmingPotionTag(isLong));
+        // Same as in 1.20: the "long" trade gives the normal calming potion and the other way round
+        ItemStack potion = PotionContents.createItemStack(potionType.item, isLong ? ModPotions.CALMING_POTION.holder() : ModPotions.LONG_CALMING_POTION.holder());
         potion.setCount(random.nextIntBetweenInclusive(1, 3));
         return potion;
-    }
-
-    private static CompoundTag calmingPotionTag(boolean isLong) {
-        String type = isLong ? "resourcefulbees:calming" : "resourcefulbees:long_calming";
-        CompoundTag tag = new CompoundTag();
-        tag.putString("Potion", type);
-        return tag;
     }
     //endregion
 
     //region Level Five Trades
     private static void createLevelFiveTrades(RegisterVillagerTradesEvent event) {
         event.register(5, (trader, random) -> new MerchantOffer(
-                new ItemStack(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(32, 64)),
-                new ItemStack(Items.BLACK_BANNER),
-                getQueenBeeBanner(),
+                new ItemCost(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(32, 64)),
+                Optional.of(new ItemCost(Items.BLACK_BANNER)),
+                getQueenBeeBanner(trader.level().registryAccess()),
                 random.nextIntBetweenInclusive(1, 3), 1, 3, .05f
         ));
 
@@ -227,19 +227,18 @@ public final class Beekeeper {
             });
     }
 
-    private static ItemStack getQueenBeeBanner() {
+    private static ItemStack getQueenBeeBanner(HolderLookup.Provider registries) {
+        HolderGetter<BannerPattern> patterns = registries.lookupOrThrow(Registries.BANNER_PATTERN);
         ItemStack queenBeeBanner = new ItemStack(Items.BLACK_BANNER);
-        CompoundTag tag = ItemTag.getOrCreateElement(queenBeeBanner, "BlockEntityTag");
-        ListTag listTag = new BannerPattern.Builder()
-                .addPattern(BannerPatterns.RHOMBUS_MIDDLE, DyeColor.LIGHT_BLUE)
-                .addPattern(BannerPatterns.STRIPE_DOWNRIGHT, DyeColor.YELLOW)
-                .addPattern(BannerPatterns.STRIPE_DOWNLEFT, DyeColor.YELLOW)
-                .addPattern(BannerPatterns.STRIPE_BOTTOM, DyeColor.YELLOW)
-                .addPattern(BannerPatterns.TRIANGLE_TOP, DyeColor.YELLOW)
-                .addPattern(BannerPatterns.CURLY_BORDER, DyeColor.YELLOW)
-                .toListTag();
-        tag.put("Patterns", listTag);
-        queenBeeBanner.setHoverName(ItemTranslations.QUEEN_BEE_BANNER.withStyle(ChatFormatting.GOLD));
+        queenBeeBanner.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers.Builder()
+                .add(patterns.getOrThrow(BannerPatterns.RHOMBUS_MIDDLE), DyeColor.LIGHT_BLUE)
+                .add(patterns.getOrThrow(BannerPatterns.STRIPE_DOWNRIGHT), DyeColor.YELLOW)
+                .add(patterns.getOrThrow(BannerPatterns.STRIPE_DOWNLEFT), DyeColor.YELLOW)
+                .add(patterns.getOrThrow(BannerPatterns.STRIPE_BOTTOM), DyeColor.YELLOW)
+                .add(patterns.getOrThrow(BannerPatterns.TRIANGLE_TOP), DyeColor.YELLOW)
+                .add(patterns.getOrThrow(BannerPatterns.CURLY_BORDER), DyeColor.YELLOW)
+                .build());
+        queenBeeBanner.set(DataComponents.CUSTOM_NAME, ItemTranslations.QUEEN_BEE_BANNER.copy().withStyle(ChatFormatting.GOLD));
         queenBeeBanner.setCount(1);
         return queenBeeBanner;
     }

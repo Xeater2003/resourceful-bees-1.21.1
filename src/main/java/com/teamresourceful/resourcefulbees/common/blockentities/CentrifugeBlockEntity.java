@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
 import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.SelectableFluidContainerHandler;
@@ -259,7 +260,7 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(getBlockPos());
     }
 

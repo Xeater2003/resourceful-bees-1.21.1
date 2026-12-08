@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
@@ -227,7 +228,7 @@ public class HoneyGeneratorBlockEntity extends GUISyncedBlockEntity implements I
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(getBlockPos());
     }
 

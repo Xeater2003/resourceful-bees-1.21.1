@@ -53,7 +53,7 @@ public class ModBeeEnterHiveGoal extends Goal {
         if (pos != null) {
             BlockEntity block = this.bee.level().getBlockEntity(pos);
             if (block instanceof BeehiveBlockEntity hive) {
-                hive.addOccupant(this.bee, this.bee.hasNectar());
+                hive.addOccupant(this.bee);
             } else if (block instanceof BeeHolderBlockEntity holder) {
                 holder.tryEnterHive(this.bee, this.bee.hasNectar(), 0);
             }

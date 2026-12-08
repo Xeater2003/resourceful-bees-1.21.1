@@ -70,8 +70,8 @@ public class BeepediaItem extends Item {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(ItemTranslations.INFO_BEEPEDIA.withStyle(ChatFormatting.GREEN));
         if (ItemTag.has(stack) && ItemTag.get(stack) != null && !ItemTag.get(stack).isEmpty()) {
             boolean complete = ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.COMPLETE) || ItemTag.get(stack).getBoolean(NBTConstants.Beepedia.CREATIVE);

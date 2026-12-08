@@ -43,7 +43,7 @@ public class PollenSpreader extends Block {
 //        Direction right = direction.getCounterClockWise();
 //        BlockPos corner1 = spreaderPos.relative(direction, 1).relative(left, 2);
 //        BlockPos corner2 = spreaderPos.relative(direction, 5).relative(right, 2);
-//        AABB box = new AABB(corner1, corner2);
+//        AABB box = AABB.encapsulatingFullBlocks(corner1, corner2);
 //        List<Block> states = level.getBlockStates(box).map(BlockStateBase::getBlock).toList();
 //        if (states.size() == 1) System.out.println("shape correct");
 //        else System.out.println("shape incorrect");
@@ -66,7 +66,7 @@ public class PollenSpreader extends Block {
                 BlockPos corner1 = pos.relative(direction.getClockWise(), i);
                 BlockPos corner2 = corner1.relative(direction, size - 1).relative(direction.getClockWise(), size - 1);
 
-                AABB box = new AABB(corner1, corner2);
+                AABB box = AABB.encapsulatingFullBlocks(corner1, corner2);
                 Stream<BlockState> states = level.getBlockStates(box);
                 if (states.allMatch(b -> b.getBlock() instanceof Fan)) {
                     System.out.printf("Match found [%d, %d] - [%d, %d], %dx%d%n", (int) box.minX, (int) box.minZ, (int) box.maxX, (int) box.maxZ, (int) box.getXsize() + 1, (int) box.getZsize() + 1);

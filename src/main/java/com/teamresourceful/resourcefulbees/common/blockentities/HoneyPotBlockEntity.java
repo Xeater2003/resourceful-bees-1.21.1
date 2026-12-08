@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.GuiTranslations;
@@ -73,7 +74,7 @@ public class HoneyPotBlockEntity extends GUISyncedBlockEntity implements Botariu
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(this.getBlockPos());
     }
 

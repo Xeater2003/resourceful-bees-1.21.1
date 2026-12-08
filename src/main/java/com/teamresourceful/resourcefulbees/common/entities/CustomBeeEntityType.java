@@ -14,7 +14,7 @@ public class CustomBeeEntityType<T extends Bee> extends EntityType<T> {
     private final String beeType;
 
     public CustomBeeEntityType(String beeType, EntityFactory<T> factory, EntityDimensions dimensions) {
-        super(factory, ModConstants.BEE_CATEGORY, true, true, false, false, ImmutableSet.of(), dimensions, 5, 3, FeatureFlags.DEFAULT_FLAGS);
+        super(factory, ModConstants.BEE_CATEGORY, true, true, false, false, ImmutableSet.of(), dimensions, 1.0F, 5, 3, FeatureFlags.DEFAULT_FLAGS);
         this.beeType = beeType;
     }
 

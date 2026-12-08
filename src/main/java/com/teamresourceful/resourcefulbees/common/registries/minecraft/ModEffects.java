@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.registries.RegistryHelper;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
@@ -20,7 +21,7 @@ public final class ModEffects {
 
     public static final ResourcefulRegistry<MobEffect> EFFECTS = RegistryHelper.create(BuiltInRegistries.MOB_EFFECT, ModConstants.MOD_ID);
 
-    public static final RegistryEntry<MobEffect> CALMING = EFFECTS.register("calming", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 16763783) {
+    public static final HolderRegistryEntry<MobEffect> CALMING = EFFECTS.registerHolder("calming", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 16763783) {
         @Override
         public boolean applyEffectTick(@NotNull LivingEntity entity, int level) {
             if (entity instanceof NeutralMob neutralMob) neutralMob.stopBeingAngry();

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks.base;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -12,6 +13,12 @@ import org.jetbrains.annotations.Nullable;
 public abstract class RenderingBaseEntityBlock extends BaseEntityBlock {
     protected RenderingBaseEntityBlock(Properties properties) {
         super(properties);
+    }
+
+    // 1.20.5+ requires a codec for every block. Resourceful Bees blocks are not data-driven, so none is provided.
+    @Override
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
+        throw new UnsupportedOperationException("Resourceful Bees blocks have no codec: " + getClass().getName());
     }
 
     /*

@@ -90,7 +90,7 @@ public final class DefaultTraitAbilities {
     }
 
     private static void angryAbility(Bee bee) {
-        if (!bee.hasEffect(ModEffects.CALMING.get())) {
+        if (!bee.hasEffect(ModEffects.CALMING.holder())) {
             Entity player = bee.level().getNearestPlayer(bee, 20);
             bee.setPersistentAngerTarget(player != null ? player.getUUID() : null);
             bee.setRemainingPersistentAngerTime(1000);

@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +21,7 @@ public class SpecialFoodItem extends Item {
 
     @Nullable
     @Override
-    public FoodProperties getFoodProperties() {
-        return food != null ? food.get() : super.getFoodProperties();
+    public FoodProperties getFoodProperties(@NotNull ItemStack stack, @Nullable LivingEntity entity) {
+        return food != null ? food.get() : super.getFoodProperties(stack, entity);
     }
 }

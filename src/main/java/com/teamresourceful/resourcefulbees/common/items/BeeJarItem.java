@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
@@ -53,7 +54,7 @@ public class BeeJarItem extends Item {
     }
 
     public static ItemStack createFilledJar(Bee bee) {
-        return createFilledJar(EntityUtils.createJarBeeTag(bee), Component.Serializer.toJson(bee.getType().getDescription()));
+        return createFilledJar(EntityUtils.createJarBeeTag(bee), Component.Serializer.toJson(bee.getType().getDescription(), RegistryAccessUtils.provider()));
     }
 
     public static ItemStack createFilledJar(ResourceLocation id, int color) {
@@ -65,7 +66,7 @@ public class BeeJarItem extends Item {
         entityTag.putString(NBTConstants.NBT_ID, id.toString());
         entityTag.putString(NBTConstants.BeeJar.COLOR, color.toString());
 
-        return createFilledJar(entityTag, Component.Serializer.toJson(Component.translatable("entity." + id.getNamespace() + "." + id.getPath())));
+        return createFilledJar(entityTag, Component.Serializer.toJson(Component.translatable("entity." + id.getNamespace() + "." + id.getPath()), RegistryAccessUtils.provider()));
     }
 
     public static ItemStack createFilledJar(CompoundTag beeData, @Nullable String display) {
@@ -135,7 +136,7 @@ public class BeeJarItem extends Item {
     public @NotNull Component getName(@NotNull ItemStack stack) {
         MutableComponent component = super.getName(stack).copy();
         if (BeeJarItem.hasEntityDisplay(stack)) {
-            MutableComponent display = Component.Serializer.fromJson(ItemTag.getOrCreate(stack).getString(NBTConstants.BeeJar.DISPLAY_NAME));
+            MutableComponent display = Component.Serializer.fromJson(ItemTag.getOrCreate(stack).getString(NBTConstants.BeeJar.DISPLAY_NAME), RegistryAccessUtils.provider());
             if (display != null) {
                 Color color = getColor(stack);
                 display = color != null ? display.withStyle(Style.EMPTY.withColor(color.getValue())) : display.withStyle(ChatFormatting.GRAY);

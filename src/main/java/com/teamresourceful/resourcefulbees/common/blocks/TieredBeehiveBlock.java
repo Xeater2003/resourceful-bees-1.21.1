@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
 import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
@@ -146,7 +148,7 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
     private InteractionResult performHoneyHarvest(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand handIn, ItemStack itemstack, boolean isScraper) {
         level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.BEEHIVE_SHEAR, SoundSource.NEUTRAL, 1.0F, 1.0F);
         dropResourceHoneycomb(level, pos, player, isScraper);
-        itemstack.hurtAndBreak(1, player, player1 -> player1.broadcastBreakEvent(handIn));
+        itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(handIn));
 
         if (level.getBlockEntity(pos) instanceof TieredBeehiveBlockEntity beehiveTileEntity && !beehiveTileEntity.hasCombs()) {
             if (isHiveSmoked(pos, level)) {
@@ -211,11 +213,11 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(Component.translatable(BeehiveTranslations.MAX_BEES, tier.maxBees()).withStyle(ChatFormatting.GOLD));
         components.add(Component.translatable(BeehiveTranslations.MAX_COMBS, tier.maxCombs()).withStyle(ChatFormatting.GOLD));
         components.add(Component.translatable(BeehiveTranslations.HIVE_TIME, tier.getTimeModificationAsPercent()).withStyle(ChatFormatting.GOLD));
-        setupTooltip(stack, level, components, flag);
+        setupTooltip(stack, context.level(), components, flag);
     }
 
     private void createHoneycombsTooltip(@NotNull List<Component> tooltip, CompoundTag blockEntityTag) {

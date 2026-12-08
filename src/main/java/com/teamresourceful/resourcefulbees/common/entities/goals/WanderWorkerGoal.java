@@ -142,7 +142,7 @@ public class WanderWorkerGoal extends WorkerGoal {
             // if can travel through water or target pos is not tagged as water
             if (pathOnWater || !GoalUtils.isWater(bee, targetPos)) {
                 //set path node type based on target position
-                if (bee.getPathfindingMalus(WalkNodeEvaluator.getBlockPathTypeStatic(bee.level(), targetPos.mutable())) == 0.0F) {
+                if (bee.getPathfindingMalus(WalkNodeEvaluator.getPathTypeStatic(bee, targetPos)) == 0.0F) {
                     //calculate if weight of new target position is better than previous target position
                     final double d1 = weightCalculator.applyAsDouble(targetPos);
                     if (d1 > this.currentWeight) {

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.api.intializers;
 
+import net.minecraft.core.Holder;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCombatData;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCoreData;
@@ -69,7 +70,7 @@ public final class Initializers {
 
     @FunctionalInterface
     public interface CombatInitializer {
-        BeeCombatData create(boolean isPassive, boolean removeStingerOnAttack, boolean inflictsPoison, boolean isInvulnerable, Map<Attribute, Double> attributes);
+        BeeCombatData create(boolean isPassive, boolean removeStingerOnAttack, boolean inflictsPoison, boolean isInvulnerable, Map<Holder<Attribute>, Double> attributes);
     }
 
     @FunctionalInterface

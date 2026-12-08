@@ -58,7 +58,6 @@ public abstract class BeeHouseBlock extends RenderingBaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(HORIZONTAL_FACING, Direction.NORTH));
     }
 
-    @NotNull
     @Override
     protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult blockRayTraceResult) {
         return BlockUtils.toItemResult(useBlock(state, world, pos, player, hand, blockRayTraceResult));

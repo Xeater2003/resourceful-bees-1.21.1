@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.CentrifugeBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.RenderingBaseEntityBlock;
 import com.teamresourceful.resourcefulbees.common.util.FluidUtils;
@@ -41,15 +44,18 @@ public class CentrifugeBlock extends RenderingBaseEntityBlock {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, hit));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
         if (level.getBlockEntity(pos) instanceof CentrifugeBlockEntity centrifuge) {
             if (!level.isClientSide) {
                 FluidUtils.checkBottleAndCapability(centrifuge.getFluidContainer(), centrifuge, player, level, pos, hand);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, result);
+        return InteractionResult.PASS;
     }
 
     @Override

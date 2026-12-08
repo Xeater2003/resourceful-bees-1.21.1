@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata;
 
+import net.minecraft.core.Holder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCombatData;
@@ -17,10 +18,10 @@ import java.util.Map;
 public record CombatData(
         boolean isPassive, boolean removeStingerOnAttack,
         boolean inflictsPoison, boolean isInvulnerable,
-        Map<Attribute, Double> attributes
+        Map<Holder<Attribute>, Double> attributes
 ) implements BeeCombatData {
 
-    private static final Map<Attribute, Double> DEFAULT_ATTRIBUTES = Util.make(new HashMap<>(), map -> {
+    private static final Map<Holder<Attribute>, Double> DEFAULT_ATTRIBUTES = Util.make(new HashMap<>(), map -> {
         map.put(Attributes.MAX_HEALTH, 10d);
         map.put(Attributes.FLYING_SPEED, 0.6D);
         map.put(Attributes.MOVEMENT_SPEED, 0.3D);
@@ -36,7 +37,7 @@ public record CombatData(
             Codec.BOOL.optionalFieldOf("removeStingerOnAttack", true).forGetter(BeeCombatData::removeStingerOnAttack),
             Codec.BOOL.optionalFieldOf("inflictsPoison", true).forGetter(BeeCombatData::inflictsPoison),
             Codec.BOOL.optionalFieldOf("isInvulnerable", false).forGetter(BeeCombatData::isInvulnerable),
-            Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.byNameCodec(), Codec.DOUBLE).optionalFieldOf("attributes", DEFAULT_ATTRIBUTES).forGetter(BeeCombatData::attributes)
+            Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.holderByNameCodec(), Codec.DOUBLE).optionalFieldOf("attributes", DEFAULT_ATTRIBUTES).forGetter(BeeCombatData::attributes)
     ).apply(instance, CombatData::new));
     public static final BeeDataSerializer<BeeCombatData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("combat"), 1, id -> CODEC, DEFAULT);
 

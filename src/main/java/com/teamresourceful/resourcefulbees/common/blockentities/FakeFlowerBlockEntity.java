@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.api.compat.CustomBee;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BasicContainer;
@@ -94,7 +95,7 @@ public class FakeFlowerBlockEntity extends GUISyncedBlockEntity implements Insta
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(this.worldPosition);
     }
 

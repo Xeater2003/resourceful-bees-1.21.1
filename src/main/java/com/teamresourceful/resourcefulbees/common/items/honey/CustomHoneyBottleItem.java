@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.items.honey;
 
+import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.data.honey.bottle.HoneyBottleData;
 import com.teamresourceful.resourcefulbees.common.items.base.Tradeable;
@@ -26,12 +29,11 @@ public class CustomHoneyBottleItem extends HoneyBottleItem implements Tradeable,
 
     @Nullable
     @Override
-    public FoodProperties getFoodProperties() {
+    public FoodProperties getFoodProperties(@NotNull ItemStack stack, @Nullable LivingEntity entity) {
         if (food == null) food = data.food().getFood();
-        return food == null ? super.getFoodProperties() : food;
+        return food == null ? super.getFoodProperties(stack, entity) : food;
     }
 
-    @Override
     public boolean isEdible() {
         return true;
     }

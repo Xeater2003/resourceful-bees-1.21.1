@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.util.containers;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import com.teamresourceful.resourcefulbees.common.transfer.SerializableContainer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -108,7 +109,7 @@ public abstract class AutomationSensitiveContainer implements SerializableContai
     //region NBT
     @Override
     public void deserialize(CompoundTag nbt) {
-        ContainerHelper.loadAllItems(nbt, items);
+        ContainerHelper.loadAllItems(nbt, items, RegistryAccessUtils.provider());
     }
 
     @Override

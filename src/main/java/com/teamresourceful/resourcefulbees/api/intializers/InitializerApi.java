@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.api.intializers;
 
+import net.minecraft.core.Holder;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCombatData;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeCoreData;
@@ -63,7 +64,7 @@ public class InitializerApi {
         return this.data.create(name, data);
     }
 
-    public BeeCombatData combat(boolean isPassive, boolean removeStingerOnAttack, boolean inflictsPoison, boolean isInvulnerable, Map<Attribute, Double> attributes) {
+    public BeeCombatData combat(boolean isPassive, boolean removeStingerOnAttack, boolean inflictsPoison, boolean isInvulnerable, Map<Holder<Attribute>, Double> attributes) {
         return this.combat.create(isPassive, removeStingerOnAttack, inflictsPoison, isInvulnerable, attributes);
     }
 

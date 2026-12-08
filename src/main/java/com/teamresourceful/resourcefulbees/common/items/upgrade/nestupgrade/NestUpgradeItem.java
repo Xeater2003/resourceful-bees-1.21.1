@@ -23,7 +23,7 @@ public class NestUpgradeItem extends Item implements NestUpgrade {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(ItemTranslations.HIVE_UPGRADE.withStyle(ChatFormatting.GOLD));
     }
 

@@ -41,16 +41,16 @@ public enum BeehiveUpgrade {
     public static boolean performBlockReplacementAndDataMerge(Block newBlock, BlockState old, Level level, BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity == null) return false;
-        CompoundTag data = blockEntity.saveWithoutMetadata();
+        CompoundTag data = blockEntity.saveWithoutMetadata(level.registryAccess());
 
         BlockState newBlockState = newBlock.withPropertiesOf(old);
         level.setBlock(pos, newBlockState, Block.UPDATE_ALL);
         if (newBlock instanceof EntityBlock entityBlock) {
             BlockEntity newBlockEntity = entityBlock.newBlockEntity(pos, newBlockState);
             if (newBlockEntity != null) {
-                CompoundTag freshData = newBlockEntity.saveWithoutMetadata();
+                CompoundTag freshData = newBlockEntity.saveWithoutMetadata(level.registryAccess());
                 freshData.merge(data);
-                newBlockEntity.load(freshData);
+                newBlockEntity.loadWithComponents(freshData, level.registryAccess());
                 newBlockEntity.setChanged();
                 level.setBlockEntity(newBlockEntity);
                 if (newBlockEntity instanceof TieredBeehiveBlockEntity hiveBlockEntity) {

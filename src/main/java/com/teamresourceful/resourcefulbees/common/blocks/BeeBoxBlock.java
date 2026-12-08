@@ -22,17 +22,17 @@ public class BeeBoxBlock extends RenderingBaseEntityBlock {
     }
 
     @Override
-    public void playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         if (!level.isClientSide() && player.isCreative() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
             if (level.getBlockEntity(pos) instanceof BeeBoxBlockEntity beeBox && beeBox.hasBees()) {
                 ItemStack itemstack = new ItemStack(this);
-                BlockItem.setBlockEntityData(itemstack, beeBox.getType(), beeBox.saveWithFullMetadata());
+                BlockItem.setBlockEntityData(itemstack, beeBox.getType(), beeBox.saveWithFullMetadata(level.registryAccess()));
                 ItemEntity itementity = new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), itemstack);
                 itementity.setDefaultPickUpDelay();
                 level.addFreshEntity(itementity);
             }
         }
-        super.playerWillDestroy(level, pos, state, player);
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

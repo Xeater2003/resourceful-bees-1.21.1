@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefullib.common.registry.HolderRegistryEntry;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.registries.RegistryHelper;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
@@ -18,6 +19,6 @@ public final class ModPotions {
 
     public static final ResourcefulRegistry<Potion> POTIONS = RegistryHelper.create(BuiltInRegistries.POTION, ModConstants.MOD_ID);
 
-    public static final RegistryEntry<Potion> CALMING_POTION = POTIONS.register("calming", () -> new Potion(new MobEffectInstance(Holder.direct(ModEffects.CALMING.get()), 6000)));
-    public static final RegistryEntry<Potion> LONG_CALMING_POTION = POTIONS.register("long_calming", () -> new Potion(new MobEffectInstance(Holder.direct(ModEffects.CALMING.get()), 12000)));
+    public static final HolderRegistryEntry<Potion> CALMING_POTION = POTIONS.registerHolder("calming", () -> new Potion(new MobEffectInstance(ModEffects.CALMING.holder(), 6000)));
+    public static final HolderRegistryEntry<Potion> LONG_CALMING_POTION = POTIONS.registerHolder("long_calming", () -> new Potion(new MobEffectInstance(ModEffects.CALMING.holder(), 12000)));
 }

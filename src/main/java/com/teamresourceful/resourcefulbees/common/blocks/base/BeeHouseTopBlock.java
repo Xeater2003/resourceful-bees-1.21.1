@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks.base;
 
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
 import com.teamresourceful.resourcefullib.common.menu.ContentMenuProvider;
@@ -112,7 +113,7 @@ public class BeeHouseTopBlock extends Block {
         return RenderShape.INVISIBLE;
     }
 
-    public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, @NotNull BlockState state) {
+    public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
         if (level.getBlockState(pos.below()).getBlock() instanceof BeeHouseBlock block) {
             return block.getCloneItemStack(level, pos, state);
         }

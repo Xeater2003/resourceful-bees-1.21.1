@@ -56,7 +56,6 @@ public class HoneyPotBlock extends RenderingBaseEntityBlock {
         builder.add(LID_STATE);
     }
 
-    @NotNull
     @Override
     protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult result) {
         return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, result));

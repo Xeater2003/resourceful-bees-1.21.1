@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
+import net.minecraft.world.item.Item;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefulbees.common.items.base.ExpandableTooltip;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
@@ -60,7 +62,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
         if (bees.size() == BeeConstants.MAX_BEES_BEE_BOX) return InteractionResult.FAIL;
 
         bees.add(EntityUtils.createJarBeeTag(target));
-        displayNames.add(StringTag.valueOf(Component.Serializer.toJson(target.getType().getDescription())));
+        displayNames.add(StringTag.valueOf(Component.Serializer.toJson(target.getType().getDescription(), RegistryAccessUtils.provider())));
 
         blockTag.put(NBTConstants.NBT_BEES, bees);
         blockTag.put(NBTConstants.NBT_DISPLAYNAMES, displayNames);
@@ -79,14 +81,14 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level world, @NotNull List<Component> components, @NotNull TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, world, components, tooltipFlag);
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, components, tooltipFlag);
         if (this.temp) {
             components.add(ItemTranslations.BEE_BOX_TOOLTIP_TEMP.withStyle(ChatFormatting.GOLD));
         } else {
             components.add(Component.translatable(ItemTranslations.BEE_BOX_TOOLTIP, BeeConstants.MAX_BEES_BEE_BOX).withStyle(ChatFormatting.GOLD));
         }
-        setupTooltip(stack, world, components, tooltipFlag);
+        setupTooltip(stack, context.level(), components, tooltipFlag);
     }
 
     @Override
@@ -107,7 +109,7 @@ public class BeeBoxItem extends BlockItem implements ExpandableTooltip {
             bees.stream()
                 .map(StringTag.class::cast)
                 .forEach(displayJson -> {
-                    Component display = Component.Serializer.fromJson(displayJson.getAsString());
+                    Component display = Component.Serializer.fromJson(displayJson.getAsString(), RegistryAccessUtils.provider());
                     components.add(Component.translatable(ItemTranslations.BEE_BOX_ENTITY_NAME, display).withStyle(ChatFormatting.GRAY));
                 });
         }

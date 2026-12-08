@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.item.Item;
 import com.teamresourceful.resourcefulbees.common.blockentities.EnderBeeconBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.TickingBlock;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
@@ -72,10 +75,12 @@ public class EnderBeeconBlock extends TickingBlock<EnderBeeconBlockEntity> {
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(BEAM, true).setValue(SOUND, true));
     }
 
-    @NotNull
     @Override
-    @Deprecated
-    public InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
+        return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, hit));
+    }
+
+    public @NotNull InteractionResult useBlock(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
         if (level.getBlockEntity(pos) instanceof EnderBeeconBlockEntity beecon) {
             if (!level.isClientSide) {
                 ItemStack stack = player.getItemInHand(hand);
@@ -90,7 +95,7 @@ public class EnderBeeconBlock extends TickingBlock<EnderBeeconBlockEntity> {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(state, level, pos, player, hand, rayTraceResult);
+        return InteractionResult.PASS;
     }
 
     @NotNull
@@ -127,7 +132,7 @@ public class EnderBeeconBlock extends TickingBlock<EnderBeeconBlockEntity> {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(ItemTranslations.BEECON_TOOLTIP.withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.add(ItemTranslations.BEECON_TOOLTIP_1.withStyle(ChatFormatting.LIGHT_PURPLE));
     }

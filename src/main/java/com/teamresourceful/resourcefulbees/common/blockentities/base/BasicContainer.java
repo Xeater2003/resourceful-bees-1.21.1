@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities.base;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
@@ -61,7 +62,7 @@ public interface BasicContainer extends Container {
     }
 
     default CompoundTag serializeContainer() {
-        return ContainerHelper.saveAllItems(new CompoundTag(), getItems(), true);
+        return ContainerHelper.saveAllItems(new CompoundTag(), getItems(), true, RegistryAccessUtils.provider());
     }
 
     default void deserializeContainer(CompoundTag tag) {

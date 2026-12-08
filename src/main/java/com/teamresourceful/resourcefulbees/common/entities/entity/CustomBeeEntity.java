@@ -106,7 +106,7 @@ public class CustomBeeEntity extends Bee implements CustomBee, GeoEntity, BeeCom
     public boolean canBeAffected(@NotNull MobEffectInstance effectInstance) {
         BeeTraitData info = getTraitData();
         if (info.hasTraits() && info.hasPotionImmunities()) {
-            MobEffect potionEffect = effectInstance.getEffect();
+            MobEffect potionEffect = effectInstance.getEffect().value();
             return info.potionImmunities().stream().noneMatch(potionEffect::equals) || super.canBeAffected(effectInstance);
         }
         return super.canBeAffected(effectInstance);
@@ -172,9 +172,9 @@ public class CustomBeeEntity extends Bee implements CustomBee, GeoEntity, BeeCom
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(FEED_COUNT, 0);
+    protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(FEED_COUNT, 0);
     }
 
     @Override

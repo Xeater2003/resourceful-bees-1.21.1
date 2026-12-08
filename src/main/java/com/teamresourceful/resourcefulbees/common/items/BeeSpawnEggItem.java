@@ -54,8 +54,8 @@ public class BeeSpawnEggItem extends SpawnEggItem implements ColoredObject {
 
     @Override
     @SuppressWarnings("ConstantValue")
-    public @NotNull EntityType<?> getType(@Nullable CompoundTag compoundTag) {
-        EntityType<?> entityType = super.getType(compoundTag);
+    public @NotNull EntityType<?> getType(@NotNull ItemStack stack) {
+        EntityType<?> entityType = super.getType(stack);
         return entityType == null ? this.getDefaultType() : entityType;
     }
 
@@ -73,7 +73,7 @@ public class BeeSpawnEggItem extends SpawnEggItem implements ColoredObject {
 
                 BlockPos pos = level.getBlockState(blockPos).getCollisionShape(level, blockPos).isEmpty() ? blockPos : blockPos.relative(direction);
 
-                EntityType<?> entityType = this.getType(ItemTag.get(stack));
+                EntityType<?> entityType = this.getType(stack);
                 boolean shouldOffsetYMore = !Objects.equals(blockPos, pos) && direction == Direction.UP;
                 CustomBeeEntity entity = (CustomBeeEntity) entityType.spawn(level, stack, context.getPlayer(), pos, MobSpawnType.SPAWN_EGG, true, shouldOffsetYMore);
 
@@ -99,16 +99,16 @@ public class BeeSpawnEggItem extends SpawnEggItem implements ColoredObject {
 
     public void registerDispenserBehavior() {
         DispenserBlock.registerBehavior(this, (source, stack) -> {
-            Direction face = source.getBlockState().getValue(DispenserBlock.FACING);
-            EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(ItemTag.get(stack));
+            Direction face = source.state().getValue(DispenserBlock.FACING);
+            EntityType<?> type = ((SpawnEggItem)stack.getItem()).getType(stack);
 
             try {
-                type.spawn(source.getLevel(), stack, null, source.getPos().relative(face), MobSpawnType.DISPENSER, face != Direction.UP, false);
+                type.spawn(source.level(), stack, null, source.pos().relative(face), MobSpawnType.DISPENSER, face != Direction.UP, false);
                 stack.shrink(1);
-                source.getLevel().gameEvent(GameEvent.ENTITY_PLACE, source.getPos(), GameEvent.Context.of(source.getBlockState()));
+                source.level().gameEvent(GameEvent.ENTITY_PLACE, source.pos(), GameEvent.Context.of(source.state()));
                 return stack;
             } catch (Exception exception) {
-                DispenseItemBehavior.LOGGER.error("Error while dispensing spawn egg from dispenser at {}", source.getPos(), exception);
+                DispenseItemBehavior.LOGGER.error("Error while dispensing spawn egg from dispenser at {}", source.pos(), exception);
                 return ItemStack.EMPTY;
             }
         });

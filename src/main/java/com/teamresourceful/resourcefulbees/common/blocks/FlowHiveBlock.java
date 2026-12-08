@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import net.minecraft.world.item.Item;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.ItemInteractionResult;
@@ -58,7 +59,7 @@ public class FlowHiveBlock extends BeeHouseBlock implements BeeHolderBlock {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(FlowHiveTranslations.INFO.withStyle(ChatFormatting.GOLD));
         components.add(FlowHiveTranslations.HARVEST.withStyle(ChatFormatting.GOLD));
         components.add(FlowHiveTranslations.CAPACITY.withStyle(ChatFormatting.GOLD));

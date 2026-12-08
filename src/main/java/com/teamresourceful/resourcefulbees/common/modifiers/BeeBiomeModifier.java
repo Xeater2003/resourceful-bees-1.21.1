@@ -1,11 +1,12 @@
 package com.teamresourceful.resourcefulbees.common.modifiers;
 
+import com.mojang.serialization.MapCodec;
 import com.teamresourceful.resourcefulbees.common.forge.ForgeRegistrySubsystem;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
-import com.teamresourceful.resourcefulbees.common.registry.forge.ForgeRegistrySubsystem;
+import com.teamresourceful.resourcefulbees.common.forge.ForgeRegistrySubsystem;
 import com.teamresourceful.resourcefulbees.common.worldgen.SpawnDataModifier;
 import com.teamresourceful.resourcefullib.common.codecs.CodecExtras;
 import net.minecraft.advancements.critereon.LocationPredicate;
@@ -16,7 +17,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
-import net.neoforged.neoforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import com.mojang.serialization.MapCodec;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,28 +61,28 @@ public record BeeBiomeModifier(
     }
 
     @Override
-    public Codec<? extends BiomeModifier> codec() {
+    public MapCodec<? extends BiomeModifier> codec() {
         return type().modifier().get();
     }
 
-    public static Codec<BeeBiomeModifier> customBeeCodec() {
+    public static MapCodec<BeeBiomeModifier> customBeeCodec() {
         return makeCodec(Type.CUSTOM);
     }
 
-    public static Codec<BeeBiomeModifier> devBeeCodec() {
+    public static MapCodec<BeeBiomeModifier> devBeeCodec() {
         return makeCodec(Type.DEV);
     }
 
-    public static Codec<BeeBiomeModifier> supporterBeeCodec() {
+    public static MapCodec<BeeBiomeModifier> supporterBeeCodec() {
         return makeCodec(Type.SUPPORTER);
     }
 
-    private static Codec<BeeBiomeModifier> makeCodec(Type type) {
-        return RecordCodecBuilder.create(instance -> instance.group(
+    private static MapCodec<BeeBiomeModifier> makeCodec(Type type) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Biome.LIST_CODEC.listOf().fieldOf("whitelist").forGetter(BeeBiomeModifier::whitelist),
                 Biome.LIST_CODEC.listOf().fieldOf("blacklist").orElse(new ArrayList<>()).forGetter(BeeBiomeModifier::blacklist),
                 MobSpawnSettings.SpawnerData.CODEC.fieldOf("spawns").forGetter(BeeBiomeModifier::spawns),
-                CodecExtras.passthrough(LocationPredicate::serializeToJson, LocationPredicate::fromJson).optionalFieldOf("spawnPredicate").forGetter(BeeBiomeModifier::spawnPredicate),
+                LocationPredicate.CODEC.optionalFieldOf("spawnPredicate").forGetter(BeeBiomeModifier::spawnPredicate),
                 RecordCodecBuilder.point(type)
         ).apply(instance, BeeBiomeModifier::new));
     }
@@ -91,9 +93,9 @@ public record BeeBiomeModifier(
         SUPPORTER(() -> GeneralConfig.enableSupporterBees, ForgeRegistrySubsystem.SUPPORTER_SPAWN_MODIFIER);
 
         private final BooleanSupplier abortCriteria;
-        private final RegistryObject<Codec<BeeBiomeModifier>> modifier;
+        private final DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BeeBiomeModifier>> modifier;
 
-        Type(BooleanSupplier abortCriteria, RegistryObject<Codec<BeeBiomeModifier>> modifier) {
+        Type(BooleanSupplier abortCriteria, DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BeeBiomeModifier>> modifier) {
             this.abortCriteria = abortCriteria;
             this.modifier = modifier;
         }
@@ -102,7 +104,7 @@ public record BeeBiomeModifier(
             return abortCriteria;
         }
 
-        public RegistryObject<Codec<BeeBiomeModifier>> modifier() {
+        public DeferredHolder<MapCodec<? extends BiomeModifier>, MapCodec<BeeBiomeModifier>> modifier() {
             return modifier;
         }
     }

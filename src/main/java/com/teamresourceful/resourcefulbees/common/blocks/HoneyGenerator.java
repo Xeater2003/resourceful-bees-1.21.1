@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import net.minecraft.world.item.Item;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
 import net.minecraft.world.ItemInteractionResult;
 import com.teamresourceful.resourcefulbees.common.blockentities.HoneyGeneratorBlockEntity;
@@ -41,7 +42,6 @@ public class HoneyGenerator extends TickingBlock<HoneyGeneratorBlockEntity> {
         registerDefaultState(defaultBlockState().setValue(PROPERTY_ON, false).setValue(FACING, Direction.NORTH));
     }
 
-    @NotNull
     @Override
     protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack heldStack, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult rayTraceResult) {
         return BlockUtils.toItemResult(useBlock(state, level, pos, player, hand, rayTraceResult));
@@ -68,8 +68,8 @@ public class HoneyGenerator extends TickingBlock<HoneyGeneratorBlockEntity> {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable BlockGetter worldIn, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flagIn) {
         tooltip.add(ItemTranslations.GEN_TOOLTIP.withStyle(ChatFormatting.GOLD));
-        super.appendHoverText(stack, worldIn, tooltip, flagIn);
+        super.appendHoverText(stack, context, tooltip, flagIn);
     }
 }

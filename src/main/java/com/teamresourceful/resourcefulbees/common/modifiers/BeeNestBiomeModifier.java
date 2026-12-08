@@ -1,9 +1,10 @@
 package com.teamresourceful.resourcefulbees.common.modifiers;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
-import com.teamresourceful.resourcefulbees.common.registry.forge.ForgeRegistrySubsystem;
+import com.teamresourceful.resourcefulbees.common.forge.ForgeRegistrySubsystem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.level.biome.Biome;
@@ -22,12 +23,12 @@ public record BeeNestBiomeModifier(HolderSet<Biome> biomes, HolderSet<PlacedFeat
     }
 
     @Override
-    public Codec<? extends BiomeModifier> codec() {
+    public MapCodec<? extends BiomeModifier> codec() {
         return ForgeRegistrySubsystem.NEST_MODIFIER.get();
     }
 
-    public static Codec<BeeNestBiomeModifier> makeCodec() {
-        return RecordCodecBuilder.create(instance -> instance.group(
+    public static MapCodec<BeeNestBiomeModifier> makeCodec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.LIST_CODEC.fieldOf("biomes").forGetter(BeeNestBiomeModifier::biomes),
             PlacedFeature.LIST_CODEC.fieldOf("features").forGetter(BeeNestBiomeModifier::features)
         ).apply(instance, BeeNestBiomeModifier::new));

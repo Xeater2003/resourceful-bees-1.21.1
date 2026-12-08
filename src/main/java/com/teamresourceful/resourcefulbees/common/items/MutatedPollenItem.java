@@ -90,8 +90,8 @@ public class MutatedPollenItem extends Item {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         if (ItemTag.get(stack) != null && ItemTag.get(stack).contains(NBTConstants.POLLEN_ID)) {
             tooltip.add(Component.literal("- ").append(Component.translatable(Util.makeDescriptionId("mutation", ResourceLocation.parse(ItemTag.get(stack).getString(NBTConstants.POLLEN_ID))))
                     .withStyle(ChatFormatting.DARK_PURPLE)));

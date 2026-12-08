@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items.honey;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
 import com.teamresourceful.resourcefulbees.common.config.HoneycombConfig;
 import com.teamresourceful.resourcefulbees.common.items.base.Tradeable;
@@ -53,7 +54,6 @@ public class CustomHoneycombItem extends HoneycombItem implements Tradeable, Col
         return tradeData;
     }
 
-    @Override
     public boolean isEdible() {
         return isEdible;
     }
@@ -65,13 +65,13 @@ public class CustomHoneycombItem extends HoneycombItem implements Tradeable, Col
 
     @Nullable
     @Override
-    public FoodProperties getFoodProperties() {
+    public FoodProperties getFoodProperties(@NotNull ItemStack stack, @Nullable LivingEntity entity) {
         if (HoneycombConfig.honeycombsEdible && !isEdible) {
-            return super.getFoodProperties();
+            return super.getFoodProperties(stack, entity);
         }
         return new FoodProperties.Builder()
                 .nutrition(HoneycombConfig.honeycombHunger)
-                .saturationMod(HoneycombConfig.honeycombSaturation)
+                .saturationModifier(HoneycombConfig.honeycombSaturation)
                 .fast()
                 .build();
     }

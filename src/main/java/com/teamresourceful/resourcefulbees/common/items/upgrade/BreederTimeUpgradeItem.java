@@ -28,7 +28,7 @@ public class BreederTimeUpgradeItem extends Item implements IntegerUpgrade {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level pLevel, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(Component.translatable(ItemTranslations.BREED_TIME_UPGRADE, getUpgradeTier(stack)).withStyle(ChatFormatting.GOLD));
     }
 

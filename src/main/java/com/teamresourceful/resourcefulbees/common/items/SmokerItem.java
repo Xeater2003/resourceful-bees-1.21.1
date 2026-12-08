@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.SmokeableHive;
 import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
@@ -54,7 +55,7 @@ public class SmokerItem extends Item {
     @Override
 	public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
 	    if (level instanceof ServerLevel serverLevel) {
-            player.getItemInHand(hand).hurtAndBreak(1, player, player1 -> player1.broadcastBreakEvent(hand));
+            player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 
 	        Vec3 vec3d = player.getLookAngle();
 			double x = player.getX() + vec3d.x * 2;
@@ -77,7 +78,7 @@ public class SmokerItem extends Item {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
         components.add(ItemTranslations.SMOKER_TOOLTIP.withStyle(ChatFormatting.GOLD));
         components.add(ItemTranslations.SMOKER_TOOLTIP1.withStyle(ChatFormatting.GOLD));
     }

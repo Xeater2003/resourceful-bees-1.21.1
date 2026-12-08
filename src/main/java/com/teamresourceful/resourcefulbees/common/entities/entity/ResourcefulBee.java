@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.entities.entity;
 
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import com.teamresourceful.resourcefulbees.api.data.bee.BeeTraitData;
 import com.teamresourceful.resourcefulbees.api.data.trait.TraitAbility;
 import com.teamresourceful.resourcefulbees.api.registry.TraitAbilityRegistry;
@@ -52,8 +53,8 @@ public class ResourcefulBee extends CustomBeeEntity {
     private final @Nullable AuraHandler auraHandler;
     public final SerializedDataEntry<BlockPos, CompoundTag> fakeFlower = SerializedDataEntry.Builder
         .of(NBTConstants.FAKE_FLOWER_POS, CompoundTag.TYPE, (BlockPos) null)
-        .withWriter(NbtUtils::writeBlockPos)
-        .withReader(NbtUtils::readBlockPos)
+        .withWriter(ResourcefulBee::writeBlockPos)
+        .withReader(ResourcefulBee::readBlockPos)
         .build();
     public final SerializedDataEntry<Integer, IntTag> entityFlower = SerializedDataEntry.Builder
         .of("", IntTag.TYPE, (Integer) null)
@@ -243,7 +244,7 @@ public class ResourcefulBee extends CustomBeeEntity {
     public boolean doHurtTarget(@NotNull Entity entity) {
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
         if (entity.hurt(damageSources().sting(this), damage)) {
-            this.doEnchantDamageEffects(this, entity);
+            if (level() instanceof ServerLevel serverLevel) EnchantmentHelper.doPostAttackEffects(serverLevel, entity, damageSources().sting(this));
             if (entity instanceof LivingEntity target) {
                 target.setStingerCount(target.getStingerCount() + 1);
                 applyTraitEffectsAndDamage(target, getDifficultyModifier());
@@ -264,7 +265,7 @@ public class ResourcefulBee extends CustomBeeEntity {
             if (info.hasDamageTypes()) {
                 info.damageTypes().forEach(damageType -> {
                     if (damageType.type().equals(TraitConstants.SET_ON_FIRE))
-                        target.setSecondsOnFire(diffMod * damageType.amplifier());
+                        target.igniteForSeconds(diffMod * damageType.amplifier());
                     if (damageType.type().equals(TraitConstants.EXPLOSIVE))
                         this.explode(diffMod / damageType.amplifier());
                 });
@@ -373,5 +374,18 @@ public class ResourcefulBee extends CustomBeeEntity {
         public void stopPollinating() {
             pollinateGoal.stopPollinating();
         }
+    }
+
+    // NbtUtils#writeBlockPos/readBlockPos changed format in 1.20.5, these keep the 1.20 format (X, Y, Z compound)
+    private static CompoundTag writeBlockPos(BlockPos pos) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("X", pos.getX());
+        tag.putInt("Y", pos.getY());
+        tag.putInt("Z", pos.getZ());
+        return tag;
+    }
+
+    private static BlockPos readBlockPos(CompoundTag tag) {
+        return new BlockPos(tag.getInt("X"), tag.getInt("Y"), tag.getInt("Z"));
     }
 }

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.EnderBeeconBlock;
@@ -52,7 +53,7 @@ import java.util.stream.Collectors;
 
 public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements InstanceBlockEntityTicker, BotariumFluidBlock<WrappedBlockFluidContainer>, ContentMenuProvider<PositionContent> {
 
-    public static final Set<MobEffect> ALLOWED_EFFECTS = Set.of(ModEffects.CALMING.get(), MobEffects.WATER_BREATHING, MobEffects.FIRE_RESISTANCE, MobEffects.REGENERATION);
+    public static final Set<MobEffect> ALLOWED_EFFECTS = Set.of(ModEffects.CALMING.get(), MobEffects.WATER_BREATHING.value(), MobEffects.FIRE_RESISTANCE.value(), MobEffects.REGENERATION.value());
 
     private WrappedBlockFluidContainer tank;
 
@@ -142,7 +143,7 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
             bees.stream().filter(CustomBeeEntity.class::isInstance).map(CustomBeeEntity.class::cast).forEach(CustomBeeEntity::setDisruptorInRange);
             this.effects
                 .stream()
-                .map(effect -> new MobEffectInstance(effect, 120, 0, false, false))
+                .map(effect -> new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect), 120, 0, false, false))
                 .forEach(effect -> bees.forEach(bee -> bee.addEffect(new MobEffectInstance(effect))));
 
             if (state.hasProperty(EnderBeeconBlock.SOUND) && Boolean.TRUE.equals(state.getValue(EnderBeeconBlock.SOUND)))
@@ -219,7 +220,7 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
         if (this.level == null) return;
         switch (option) {
             case EFFECT_OFF, EFFECT_ON -> {
-                MobEffect effect = MobEffect.byId(value);
+                MobEffect effect = BuiltInRegistries.MOB_EFFECT.byId(value);
                 if (effect != null && ALLOWED_EFFECTS.contains(effect)) {
                     if (option.equals(Option.EFFECT_ON)) effects.add(effect);
                     else effects.remove(effect);
@@ -304,7 +305,7 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(this.getBlockPos());
     }
 }

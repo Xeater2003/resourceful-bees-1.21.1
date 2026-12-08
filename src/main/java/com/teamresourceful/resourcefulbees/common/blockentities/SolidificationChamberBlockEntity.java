@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.InstanceBlockEntityTicker;
@@ -81,7 +82,7 @@ public class SolidificationChamberBlockEntity extends GUISyncedBlockEntity imple
         if (recipe == null) return false;
 
         boolean isTankReady = !holder.isEmpty() && holder.getFluidAmount() >= recipe.fluid().amount();
-        boolean canOutput = outputStack.isEmpty() || ItemStack.isSameItemSameTags(recipe.stack(), outputStack) && outputStack.getCount() < outputStack.getMaxStackSize();
+        boolean canOutput = outputStack.isEmpty() || ItemStack.isSameItemSameComponents(recipe.stack(), outputStack) && outputStack.getCount() < outputStack.getMaxStackSize();
 
         cachedRecipe = recipe;
         lastFluid = holder.getFluid();
@@ -159,7 +160,7 @@ public class SolidificationChamberBlockEntity extends GUISyncedBlockEntity imple
     }
 
     @Override
-    public PositionContent createContent() {
+    public PositionContent createContent(ServerPlayer player) {
         return new PositionContent(this.getBlockPos());
     }
 

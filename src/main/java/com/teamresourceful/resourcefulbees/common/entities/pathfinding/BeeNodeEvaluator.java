@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.entities.pathfinding;
 
+import net.minecraft.world.level.pathfinder.PathfindingContext;
 import com.teamresourceful.resourcefulbees.platform.common.util.LevelUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -22,7 +23,8 @@ public class BeeNodeEvaluator extends FlyNodeEvaluator {
     }
 
     @Override
-    public @NotNull PathType getBlockPathType(@NotNull BlockGetter level, int x, int y, int z) {
+    public @NotNull PathType getPathType(@NotNull PathfindingContext context, int x, int y, int z) {
+        BlockGetter level = context.level();
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
         PathType pathTypes = getRawPathType(level, mutableBlockPos.set(x, y, z), this.mob);
         if (pathTypes == PathType.OPEN && y >= level.getMinBuildHeight() + 1) {
@@ -45,7 +47,7 @@ public class BeeNodeEvaluator extends FlyNodeEvaluator {
         }
 
         if (pathTypes == PathType.WALKABLE || pathTypes == PathType.OPEN) {
-            pathTypes = checkNeighbourBlocks(level, mutableBlockPos.set(x, y, z), pathTypes);
+            pathTypes = checkNeighbourBlocks(context, x, y, z, pathTypes);
         }
 
         return pathTypes;
@@ -89,7 +91,7 @@ public class BeeNodeEvaluator extends FlyNodeEvaluator {
                     } else if (block instanceof LeavesBlock) {
                         return PathType.LEAVES;
                     } else if (!blockstate.is(BlockTags.FENCES) && !blockstate.is(BlockTags.WALLS) && (!(block instanceof FenceGateBlock) || blockstate.getValue(FenceGateBlock.OPEN))) {
-                        if (!blockstate.isPathfindable(level, pos, PathComputationType.LAND)) {
+                        if (!blockstate.isPathfindable(PathComputationType.LAND)) {
                             return PathType.BLOCKED;
                         } else {
                             PathType loggableFluidPathType = LevelUtils.getType(fluidstate, level, pos, mob, true);

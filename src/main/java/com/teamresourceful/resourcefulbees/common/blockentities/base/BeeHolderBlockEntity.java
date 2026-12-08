@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities.base;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
 import com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
@@ -135,7 +136,7 @@ public abstract class BeeHolderBlockEntity extends GUISyncedBlockEntity {
             tag.putInt("TicksInHive", apiaryBee.getTicksInHive());
             tag.putInt("MinOccupationTicks", apiaryBee.minOccupationTicks);
             tag.putBoolean(NBTConstants.NBT_LOCKED, apiaryBee.isLocked());
-            tag.putString(NBTConstants.NBT_BEE_NAME, Component.Serializer.toJson(apiaryBee.displayName));
+            tag.putString(NBTConstants.NBT_BEE_NAME, Component.Serializer.toJson(apiaryBee.displayName, RegistryAccessUtils.provider()));
             tag.putString(NBTConstants.BeeJar.COLOR, apiaryBee.color);
             listTag.add(tag);
         });
@@ -147,7 +148,7 @@ public abstract class BeeHolderBlockEntity extends GUISyncedBlockEntity {
             .stream()
             .map(CompoundTag.class::cast)
             .forEachOrdered(data -> {
-                Component displayName = data.contains(NBTConstants.NBT_BEE_NAME) ? Component.Serializer.fromJson(data.getString(NBTConstants.NBT_BEE_NAME)) : ModTranslations.TEMP_BEE_NAME;
+                Component displayName = data.contains(NBTConstants.NBT_BEE_NAME) ? Component.Serializer.fromJson(data.getString(NBTConstants.NBT_BEE_NAME), RegistryAccessUtils.provider()) : ModTranslations.TEMP_BEE_NAME;
                 String beeColor = data.contains(NBTConstants.BeeJar.COLOR) ? data.getString(NBTConstants.BeeJar.COLOR) : BeeConstants.VANILLA_BEE_COLOR;
                 this.bees.add(new BlockBee(data.getCompound("EntityData"), data.getInt("TicksInHive"), data.getInt("MinOccupationTicks"), displayName, beeColor, data.getBoolean(NBTConstants.NBT_LOCKED)));
             });

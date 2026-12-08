@@ -26,7 +26,7 @@ public class HoneyGenUpgradeItem extends Item implements Upgrade {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> components, @NotNull TooltipFlag isAdvanced) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag isAdvanced) {
         switch (upgradeType) {
             case ENERGY_CAPACITY -> components.add(ItemTranslations.ENERGY_CAP_TOOLTIP);
             case ENERGY_FILL -> {

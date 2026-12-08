@@ -1,6 +1,7 @@
 
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import net.minecraft.core.HolderLookup;
 
 import com.google.common.collect.Lists;
@@ -288,7 +289,7 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
 
     public ListTag writeHoneycombs(Queue<ItemStack> combs) {
         ListTag nbtTagList = new ListTag();
-        for (ItemStack honeycomb : combs) nbtTagList.add(honeycomb.save(new CompoundTag()));
+        for (ItemStack honeycomb : combs) nbtTagList.add(honeycomb.saveOptional(RegistryAccessUtils.provider()));
         return nbtTagList;
     }
 
@@ -296,7 +297,7 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
         return nbt.getList(NBTConstants.BeeHive.HONEYCOMBS, Tag.TAG_COMPOUND)
                 .stream()
                 .map(CompoundTag.class::cast)
-                .map(ItemStack::of)
+                .map(tag -> ItemStack.parseOptional(RegistryAccessUtils.provider(), tag))
                 .collect(Collectors.toCollection(LinkedList::new));
     }
 

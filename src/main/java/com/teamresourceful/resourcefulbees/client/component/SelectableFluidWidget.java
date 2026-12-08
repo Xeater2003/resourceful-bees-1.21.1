@@ -120,7 +120,7 @@ public class SelectableFluidWidget extends AbstractWidget {
     private void sendToServer() {
         /*if (lastHolder != null) {
             if (!this.container.getFluid().matches(lastHolder)) {
-                NetworkHandler.CHANNEL.sendToServer(new SelectFluidPacket(pos, lastHolder));
+                NetworkHandler.NETWORK.sendToServer(new SelectFluidPacket(pos, lastHolder));
             }
             lastHolder = null;
         }*/

@@ -110,7 +110,7 @@ public class TieredBeehiveDisplayOverride implements IBlockDisplayOverride {
             Iterator<ItemStack> iterator = combs.iterator();
             while (iterator.hasNext() && !comb.isEmpty()) {
                 ItemStack stackInList = iterator.next();
-                if (ItemStack.isSameItemSameTags(honeycomb, stackInList)) {
+                if (ItemStack.isSameItemSameComponents(honeycomb, stackInList)) {
                     combs.get(combs.indexOf(stackInList)).grow(1);
                     comb.setCount(0);
                 }

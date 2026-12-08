@@ -46,7 +46,7 @@ public class AuraHandler {
     }
 
     private boolean isCalmed(Aura aura) {
-        return this.bee.hasEffect(ModEffects.CALMING.get()) && aura.calmingDisabled();
+        return this.bee.hasEffect(ModEffects.CALMING.holder()) && aura.calmingDisabled();
     }
 
     private boolean isPeaceful(Aura aura) {

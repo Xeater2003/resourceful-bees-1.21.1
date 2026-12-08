@@ -6,19 +6,25 @@ import com.teamresourceful.resourcefulbees.api.registry.HoneycombRegistry;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.platform.common.util.PathUtils;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
-import com.teamresourceful.yabn.YabnParser;
-import com.teamresourceful.yabn.elements.YabnArray;
-import com.teamresourceful.yabn.elements.YabnElement;
-import com.teamresourceful.yabn.elements.YabnObject;
-import com.teamresourceful.yabn.elements.YabnPrimitive;
-import com.teamresourceful.yabn.elements.primitives.StringContents;
-import com.teamresourceful.yabn.reader.ArrayByteReader;
-import org.apache.commons.io.FileUtils;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 
-import java.io.File;
-import java.nio.file.Paths;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.function.Predicate;
 
+/**
+ * Remembers the bee, honey and honeycomb types of the last run and warns when some of them are missing now.
+ * In 1.20 the list was stored in Resourceful Lib's YABN format, which doesn't exist anymore,
+ * so it is stored as NBT now (registry.dat, same keys: b = bees, h = honeys, c = combs).
+ */
 public final class MissingRegistrySetup {
 
     private static boolean anyRegistriesMissing = false;
@@ -28,64 +34,55 @@ public final class MissingRegistrySetup {
     }
 
     public static void checkMissingRegistries() {
-        File registryCheckFile = Paths.get(PathUtils.getConfigPath().toAbsolutePath().toString(), ModConstants.MOD_ID, "registry.yabn").toFile();
-        try {
-            YabnElement parse = YabnParser.parse(new ArrayByteReader(FileUtils.readFileToByteArray(registryCheckFile)));
-            if (parse instanceof YabnObject object) {
-                if (object.get("b") instanceof YabnArray array) {
-                    StringBuilder missingBees = new StringBuilder();
-                    getStrings(array).stream()
-                            .filter(s -> !BeeRegistry.get().containsBeeType(s) && (anyRegistriesMissing = true))
-                            .forEach(s -> missingBees.append("    - ").append(s).append("\n"));
-                    if (!missingBees.isEmpty()) ModConstants.LOGGER.warn("\nThe following bees are missing from the registry: \n {}", missingBees);
-                }
-                if (object.get("h") instanceof YabnArray array) {
-                    StringBuilder missingHoney = new StringBuilder();
-                    getStrings(array).stream()
-                            .filter(s -> !HoneyRegistry.get().containsHoney(s) && (anyRegistriesMissing = true))
-                            .forEach(s -> missingHoney.append("    - ").append(s).append("\n"));
-                    if (!missingHoney.isEmpty()) ModConstants.LOGGER.warn("\nThe following honey are missing from the registry: \n {}", missingHoney);
-                }
-                if (object.get("c") instanceof YabnArray array) {
-                    StringBuilder missingCombs = new StringBuilder();
-                    getStrings(array).stream()
-                            .filter(s -> !HoneycombRegistry.get().containsHoneycomb(s) && (anyRegistriesMissing = true))
-                            .forEach(s -> missingCombs.append("    - ").append(s).append("\n"));
-                    if (!missingCombs.isEmpty()) ModConstants.LOGGER.warn("\nThe following combs are missing from the registry: \n {}", missingCombs);
-                }
+        Path registryCheckFile = PathUtils.getConfigPath().toAbsolutePath().resolve(ModConstants.MOD_ID).resolve("registry.dat");
+        if (Files.exists(registryCheckFile)) {
+            try {
+                CompoundTag tag = NbtIo.readCompressed(registryCheckFile, NbtAccounter.unlimitedHeap());
+                warnMissing(tag, "b", "bees", type -> BeeRegistry.get().containsBeeType(type));
+                warnMissing(tag, "h", "honeys", type -> HoneyRegistry.get().containsHoney(type));
+                warnMissing(tag, "c", "combs", type -> HoneycombRegistry.get().containsHoneycomb(type));
+            } catch (Exception e) {
+                ModConstants.LOGGER.error("Failed to read registry check file. Registries may be missing.");
+                if (ModConstants.LOGGER.isDebugEnabled())
+                    e.printStackTrace();
             }
-        } catch (Exception e) {
-            ModConstants.LOGGER.error("Failed to read registry check file. Registries may be missing.");
-            if (ModConstants.LOGGER.isDebugEnabled())
-                e.printStackTrace();
         }
 
-        YabnObject object = new YabnObject();
-        YabnArray beeArray = new YabnArray();
-        YabnArray honeyArray = new YabnArray();
-        YabnArray combArray = new YabnArray();
-        BeeRegistry.get().getBeeTypes().forEach(bee -> beeArray.add(YabnPrimitive.ofString(bee)));
-        HoneyRegistry.get().getHoneyTypes().forEach(honey -> honeyArray.add(YabnPrimitive.ofString(honey)));
-        HoneycombRegistry.get().getHoneycombTypes().forEach(comb -> combArray.add(YabnPrimitive.ofString(comb)));
-        object.put("b", beeArray);
-        object.put("h", honeyArray);
-        object.put("c", combArray);
+        CompoundTag tag = new CompoundTag();
+        tag.put("b", toList(BeeRegistry.get().getBeeTypes()));
+        tag.put("h", toList(HoneyRegistry.get().getHoneyTypes()));
+        tag.put("c", toList(HoneycombRegistry.get().getHoneycombTypes()));
         try {
-            FileUtils.writeByteArrayToFile(registryCheckFile, object.toFullData());
+            Files.createDirectories(registryCheckFile.getParent());
+            NbtIo.writeCompressed(tag, registryCheckFile);
         } catch (Exception e) {
             ModConstants.LOGGER.error("Failed to write registry check file. Registries may be missing next run!");
         }
     }
 
-    private static List<String> getStrings(YabnArray array) {
-        return array.elements().stream()
-            .filter(YabnPrimitive.class::isInstance)
-            .map(YabnPrimitive.class::cast)
-            .map(YabnPrimitive::contents)
-            .filter(StringContents.class::isInstance)
-            .map(StringContents.class::cast)
-            .map(StringContents::value)
-            .toList();
+    private static void warnMissing(CompoundTag tag, String key, String name, Predicate<String> exists) {
+        StringBuilder missing = new StringBuilder();
+        for (String type : getStrings(tag.getList(key, Tag.TAG_STRING))) {
+            if (!exists.test(type)) {
+                anyRegistriesMissing = true;
+                missing.append("    - ").append(type).append("\n");
+            }
+        }
+        if (!missing.isEmpty()) ModConstants.LOGGER.warn("\nThe following {} are missing from the registry: \n {}", name, missing);
+    }
+
+    private static ListTag toList(Collection<String> values) {
+        ListTag list = new ListTag();
+        values.forEach(value -> list.add(StringTag.valueOf(value)));
+        return list;
+    }
+
+    private static List<String> getStrings(ListTag list) {
+        List<String> strings = new ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            strings.add(list.getString(i));
+        }
+        return strings;
     }
 
     public static boolean isMissingRegistries() {

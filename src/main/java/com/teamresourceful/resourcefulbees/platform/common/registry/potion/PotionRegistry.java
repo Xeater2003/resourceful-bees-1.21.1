@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.platform.common.registry.potion;
 
+import net.minecraft.core.Holder;
 import com.teamresourceful.resourcefullib.common.exceptions.NotImplementedException;
 import com.teamresourceful.resourcefulbees.forge.PotionRegistryImpl;
 import net.minecraft.world.item.Item;
@@ -13,7 +14,7 @@ public class PotionRegistry {
         PotionRegistryImpl.registerItemRecipe(from, ingredient, to);
     }
 
-    public static void registerPotionRecipe(@NotNull Potion from, @NotNull Ingredient ingredient, @NotNull Potion to) {
+    public static void registerPotionRecipe(@NotNull Holder<Potion> from, @NotNull Ingredient ingredient, @NotNull Holder<Potion> to) {
         PotionRegistryImpl.registerPotionRecipe(from, ingredient, to);
     }
 
