@@ -21,7 +21,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.concurrent.CompletableFuture;
 
-@Mod.EventBusSubscriber(modid = ModConstants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@net.neoforged.fml.common.EventBusSubscriber(modid = ModConstants.MOD_ID, bus = net.neoforged.fml.common.EventBusSubscriber.Bus.MOD)
 public final class ResourcefulBeesDataGenerator {
 
     private ResourcefulBeesDataGenerator() throws UtilityClassException {
@@ -44,9 +44,8 @@ public final class ResourcefulBeesDataGenerator {
         generator.addProvider(event.includeServer(), new ModPoiTagProvider(generator, provider, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModItemTagProvider(generator, provider, blockTagProvider.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new ModFluidTagProvider(generator, provider, existingFileHelper));
-        generator.addProvider(event.includeServer(), new ModRecipeProvider(generator));
-        generator.addProvider(event.includeServer(), new ModAdvancementProvider(generator, provider));
-        generator.addProvider(event.includeServer(), new ModLootTableProvider(generator, provider));
-        System.out.println("Data Generator Loaded!");
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(generator.getPackOutput(), provider));
+        generator.addProvider(event.includeServer(), new ModAdvancementProvider(generator.getPackOutput(), provider));
+        generator.addProvider(event.includeServer(), new ModLootTableProvider(generator.getPackOutput(), provider));
     }
 }

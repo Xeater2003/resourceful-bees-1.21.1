@@ -2,6 +2,10 @@
   "values": [
     "resourcefulbees:centrifuge",
     "resourcefulbees:centrifuge_crank",
+    "resourcefulbees:centrifuge_casing",
+    "resourcefulbees:centrifuge_controller",
+    "resourcefulbees:elite_centrifuge_casing",
+    "resourcefulbees:elite_centrifuge_controller",
     "resourcefulbees:honey_generator",
     "resourcefulbees:ender_beecon",
     "resourcefulbees:solidification_chamber",

@@ -47,7 +47,7 @@ public class HoneyGenCategory extends BaseCategory<HoneyGenRecipe> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, HoneyGenRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 21, 4)
-                .addFluidStack(recipe.honey().fluid(), recipe.honey().amount(), recipe.honey().tag())
+                .addFluidStack(recipe.honey().fluid(), recipe.honey().amount())
                 .setFluidRenderer(1000, false, 16, 54)
                 .setOverlay(tankOverlay, 0, 0)
                 .setSlotName("input")

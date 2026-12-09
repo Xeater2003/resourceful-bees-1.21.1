@@ -30,7 +30,7 @@ public final class RegistryAccessUtils {
     private static final class Client {
         private static HolderLookup.Provider provider() {
             Minecraft mc = Minecraft.getInstance();
-            return mc.level != null ? mc.level.registryAccess() : null;
+            return mc != null && mc.level != null ? mc.level.registryAccess() : null; // no Minecraft instance during datagen
         }
     }
 }

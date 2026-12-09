@@ -29,7 +29,7 @@ public class SolidificationCategory extends BaseCategory<SolidificationRecipe> {
     @Override
     public void setRecipe(@NotNull IRecipeLayoutBuilder builder, @NotNull SolidificationRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 21, 11)
-                .addFluidStack(recipe.fluid().fluid(), recipe.fluid().amount(), recipe.fluid().tag())
+                .addFluidStack(recipe.fluid().fluid(), recipe.fluid().amount())
                 .setFluidRenderer(recipe.fluid().amount(), false, 16, 16)
                 .setSlotName("input");
         builder.addSlot(RecipeIngredientRole.OUTPUT, 49, 54)

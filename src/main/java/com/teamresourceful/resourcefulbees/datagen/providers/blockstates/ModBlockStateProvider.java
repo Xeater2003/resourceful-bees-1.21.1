@@ -1,6 +1,5 @@
 package com.teamresourceful.resourcefulbees.datagen.providers.blockstates;
 
-import com.teamresourceful.resourcefulbees.centrifuge.common.registries.CentrifugeBlocks;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlocks;
 import com.teamresourceful.resourcefulbees.datagen.bases.BaseBlockStateProvider;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import net.neoforged.neoforge.registries.ForgeRegistries;
 
 public class ModBlockStateProvider extends BaseBlockStateProvider {
 
@@ -25,7 +23,7 @@ public class ModBlockStateProvider extends BaseBlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         ModBlocks.HIVES.getEntries().forEach(this::registerNest);
-        ModBlocks.APIARIES.getEntries().forEach(this::registerApiary);
+        // walk-in apiaries use the hand-made 1.16 models in src/main/resources
         registerApiary(ModBlocks.FLOW_HIVE);
         registerApiary(ModBlocks.BREEDER_BLOCK);
         //registerCentrifuge();
@@ -65,7 +63,7 @@ public class ModBlockStateProvider extends BaseBlockStateProvider {
     }
 
     private ResourceLocation key(Block block) {
-        return ForgeRegistries.BLOCKS.getKey(block);
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
     }
 
     private String name(Block block) {
@@ -105,12 +103,13 @@ public class ModBlockStateProvider extends BaseBlockStateProvider {
     private ModelFile buildNestModel(String id, boolean honey) {
         String texture = id.substring(0, id.lastIndexOf("/") + 1);
         String tier = id.substring(id.lastIndexOf("/") + 1);
-        return models().getBuilder(id)
+        // Port fix: the honey model needs its own name (it overwrote the normal one) and the textures were swapped.
+        return models().getBuilder(id + (honey ? "_honey" : ""))
                 .parent(models().getExistingFile(modLoc("block/nest")))
                 .texture("particle", modLoc("block/" + texture + "side"))
                 .texture("bottom", modLoc("block/" + texture + "bottom"))
                 .texture("top", modLoc("block/" + texture + "top"))
-                .texture("front", modLoc("block/" + texture + (honey ? "front" : "front_honey")))
+                .texture("front", modLoc("block/" + texture + (honey ? "front_honey" : "front")))
                 .texture("side", modLoc("block/" + texture + "side"))
                 .texture("tier", modLoc("block/nest/tier_overlay/tier_" + tier));
     }

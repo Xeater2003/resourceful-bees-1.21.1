@@ -4,7 +4,7 @@ import com.teamresourceful.resourcefulbees.client.data.LangGeneration;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.lib.tools.Translate;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
-import earth.terrarium.botarium.common.registry.fluid.FluidData;
+import com.teamresourceful.resourcefulbees.common.fluids.FluidData;
 import net.minecraft.Util;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.network.chat.ComponentContents;
@@ -132,7 +132,7 @@ public abstract class BaseLanguageProvider extends LanguageProvider {
     }
 
     public void addFluid(FluidData fluid, String name) {
-        add(Util.makeDescriptionId("fluid_type", fluid.getInformation().id()), name);
+        add(fluid.type().getDescriptionId(), name);
     }
 
     public void addPotion(RegistryEntry<Potion> key, String name){
@@ -150,7 +150,12 @@ public abstract class BaseLanguageProvider extends LanguageProvider {
         }
     }
 
-    public void addEnchantmentDesc(Supplier<? extends Enchantment> key, String desc) {
-        add(key.get().getDescriptionId() + ".desc", desc);
+    // 1.21 enchantments are data-driven (ResourceKeys), so the lang key is built from the id.
+    public void addEnchantment(net.minecraft.resources.ResourceKey<Enchantment> key, String name) {
+        add(net.minecraft.Util.makeDescriptionId("enchantment", key.location()), name);
+    }
+
+    public void addEnchantmentDesc(net.minecraft.resources.ResourceKey<Enchantment> key, String desc) {
+        add(net.minecraft.Util.makeDescriptionId("enchantment", key.location()) + ".desc", desc);
     }
 }

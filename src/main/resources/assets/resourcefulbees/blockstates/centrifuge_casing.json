@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "assembled=false": {
+      "model": "resourcefulbees:block/centrifuge_casing"
+    },
+    "assembled=true": {
+      "model": "resourcefulbees:block/centrifuge_casing"
+    }
+  }
+}

@@ -49,7 +49,9 @@ public class FlowersCategory extends BaseCategory<FlowersCategory.Recipe> {
     }
 
     private static ItemStack getErrorItem(Block block){
-        return new ItemStack(Items.BARRIER).setHoverName(Component.translatable(block.getDescriptionId()));
+        ItemStack stack = new ItemStack(Items.BARRIER);
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.translatable(block.getDescriptionId()));
+        return stack;
     }
 
     public static <T> List<Recipe> getFlowersRecipes(IPlatformFluidHelper<T> fluidHelper) {
@@ -93,6 +95,7 @@ public class FlowersCategory extends BaseCategory<FlowersCategory.Recipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 41, 10)
                 .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(recipe.beeData.entityType(), 45.0f))
                 .setSlotName("bee");
+        JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, recipe.beeData.entityType());
 
         recipe.builder.accept(builder.addSlot(RecipeIngredientRole.INPUT, 41, 55).setSlotName("flower"));
     }
@@ -101,7 +104,7 @@ public class FlowersCategory extends BaseCategory<FlowersCategory.Recipe> {
 
         private static <T> Recipe getFluidRecipe(IPlatformFluidHelper<T> fluidHelper, CustomBeeData data, Set<Fluid> fluids){
             List<T> fluidStacks = new ArrayList<>();
-            fluids.forEach(fluid -> fluidStacks.add(fluidHelper.create(fluid, fluidHelper.bucketVolume())));
+            fluids.forEach(fluid -> fluidStacks.add(fluidHelper.create(fluid.builtInRegistryHolder(), fluidHelper.bucketVolume())));
             return new Recipe(data, slot -> slot.addIngredients(fluidHelper.getFluidIngredientType(), fluidStacks));
         }
 

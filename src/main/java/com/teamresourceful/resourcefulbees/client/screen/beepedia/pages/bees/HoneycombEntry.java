@@ -24,6 +24,8 @@ public class HoneycombEntry extends BaseListEntry {
     private final ItemStack honeycomb;
     private final boolean apiary;
     private final String time;
+    // Which slot the mouse was over at the last render: 0 none, 1 hive, 2 honeycomb. Clicks use it, so they need no coordinates.
+    private int hoveredSlot = 0;
 
     /** @param time how long the bee stays in this hive tier, drawn over the arrow (port addition); may be empty */
     public HoneycombEntry(CycleableList<ItemStack> hives, ItemStack honeycomb, boolean apiary, String time) {
@@ -36,16 +38,19 @@ public class HoneycombEntry extends BaseListEntry {
     @Override
     public void render(@NotNull GuiGraphics graphics, @NotNull ScissorBoxStack scissorStack, int id, int left, int top, int width, int height, int mouseX, int mouseY, boolean hovered, float partialTick, boolean selected) {
         boolean slotHovered = false;
+        this.hoveredSlot = 0;
         if (hovered) {
             if (MathUtils.inRangeInclusive(mouseX, left, left + 20)) {
                 // Port change: show the full item tooltip so nest/apiary tier stats (bees, combs, speed) are visible.
                 net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-                ScreenUtils.setTooltip(this.hives.getSelected().getTooltipLines(
-                        net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL));
+                ScreenUtils.setTooltip(com.teamresourceful.resourcefulbees.client.util.JeiBridge.withHint(this.hives.getSelected().getTooltipLines(
+                        net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)));
                 slotHovered = true;
+                this.hoveredSlot = 1;
             } else if (MathUtils.inRangeInclusive(mouseX, left + 75, left + 95)) {
-                ScreenUtils.setTooltip(this.honeycomb.getHoverName());
+                ScreenUtils.setTooltip(com.teamresourceful.resourcefulbees.client.util.JeiBridge.withHint(java.util.List.of(this.honeycomb.getHoverName())));
                 slotHovered = true;
+                this.hoveredSlot = 2;
             }
         }
 
@@ -77,6 +82,16 @@ public class HoneycombEntry extends BaseListEntry {
                 graphics.drawString(font, s, 93 - font.width(s), 21 - font.lineHeight, 0xffffff, false);
             }
         }
+    }
+
+    // Port addition: left click opens JEI recipes (how to make the hive / which bees produce the comb), right click uses.
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        return switch (this.hoveredSlot) {
+            case 1 -> com.teamresourceful.resourcefulbees.client.util.JeiBridge.showItem(this.hives.getSelected(), button);
+            case 2 -> com.teamresourceful.resourcefulbees.client.util.JeiBridge.showItem(this.honeycomb, button);
+            default -> false;
+        };
     }
 
     public void cycle() {

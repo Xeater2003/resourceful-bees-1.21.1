@@ -16,9 +16,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModLootTableProvider extends LootTableProvider {
 
-    public ModLootTableProvider(DataGenerator generator, CompletableFuture<HolderLookup.Provider> provider) {
-        super(generator.getPackOutput(), Set.of(), List.of(
+    public ModLootTableProvider(net.minecraft.data.PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+        super(output, Set.of(), List.of(
             new SubProviderEntry(BlockLootTables::new, LootContextParamSets.BLOCK)
-        ));
+        ), provider);
     }
 }

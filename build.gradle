@@ -20,6 +20,14 @@ group = mod_group_id
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
     maven { url = "https://nexus.resourcefulbees.com/repository/maven-public/" }
+    maven { // JEI
+        url = "https://maven.blamejared.com/"
+        content { includeGroup("mezz.jei") }
+    }
+    maven { // The One Probe
+        url = "https://maven.k-4u.nl/"
+        content { includeGroup("mcjty.theoneprobe") }
+    }
     /*maven {
         name = 'GeckoLib'
         url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
@@ -78,8 +86,11 @@ neoForge {
             // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
             // gameDirectory = project.file('run-data')
 
-            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            // Port: datagen writes to build/datagen, not into the mod's resources. The shipped files in
+            // src/main/resources were hand-checked in phase 2, so compare first and copy over what's wanted.
+            // Don't copy lang/en_us.json: the shipped one has ~96 keys datagen doesn't make (Beepedia spawns,
+            // config screen, port additions, and the multiblock centrifuge module that is set aside for now).
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('build/datagen/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         // applies to all the run configs above
@@ -127,10 +138,12 @@ dependencies {
     //api "earth.terrarium:botarium-neoforge-1.21:$botarium_version"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // Full mods only in the dev client (localRuntime is not published), so players don't need them.
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    compileOnly "mcjty.theoneprobe:theoneprobe:${top_version}:api"
+    localRuntime "mcjty.theoneprobe:theoneprobe:${top_version}"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
@@ -204,16 +217,16 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ["-Xmaxerrs", "10000"]
 }
 
-// Port phase 1: data generation, mod integrations (JEI, The One Probe, Productive Bees) are set aside
+// Port phase 1: data generation and mod integrations (Productive Bees, Bumblezone) are set aside;
+// JEI and The One Probe were brought back in phase 3
 // until the core mod compiles and runs on 1.21.1. The code is kept, it's just not compiled yet.
 sourceSets.main.java {
-    exclude 'com/teamresourceful/resourcefulbees/datagen/**'
-    exclude 'com/teamresourceful/resourcefulbees/common/modcompat/jei/**'
     exclude 'com/teamresourceful/resourcefulbees/common/modcompat/productivebees/**'
     exclude 'com/teamresourceful/resourcefulbees/common/modcompat/bumblezone/**'
-    exclude 'com/teamresourceful/resourcefulbees/common/top/**'
-    exclude 'com/teamresourceful/resourcefulbees/common/subsystems/JeiSubsystem.java'
     exclude 'com/teamresourceful/resourcefulbees/mixin/ProductiveBeeMixin.java'
     // game tests (developer only)
     exclude 'com/teamresourceful/resourcefulbees/recipes/**'
 }
+
+// Port: show every compiler error, not just the first 100.
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs', '2000'] }

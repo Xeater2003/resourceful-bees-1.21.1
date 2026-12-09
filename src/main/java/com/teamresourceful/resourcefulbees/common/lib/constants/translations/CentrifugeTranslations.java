@@ -46,6 +46,18 @@ public final class CentrifugeTranslations {
     @Translate("Processing Stage: %s")
     public static final String STAGE = "gui.resourcefulbees.centrifuge.process_stage";
 
+    @Translate("Idle")
+    public static final String STAGE_IDLE = "gui.resourcefulbees.centrifuge.process_stage.idle";
+
+    @Translate("Processing")
+    public static final String STAGE_PROCESSING = "gui.resourcefulbees.centrifuge.process_stage.processing";
+
+    @Translate("Delivering outputs")
+    public static final String STAGE_FINALIZING = "gui.resourcefulbees.centrifuge.process_stage.finalizing";
+
+    @Translate("Done")
+    public static final String STAGE_COMPLETED = "gui.resourcefulbees.centrifuge.process_stage.completed";
+
     @Translate("%s Outputs: ")
     public static final String OUTPUTS = "gui.resourcefulbees.centrifuge.outputs";
 
@@ -225,6 +237,9 @@ public final class CentrifugeTranslations {
     //region Multiblock Validation
     @Translate("Wrong Output Location: %s")
     public static final String WRONG_OUTPUT_LOC = "multiblock.error.resourcefulbees.wrong_output_location";
+
+    @Translate("Outputs, voids and energy ports can't go on the top layer; only inputs go there.")
+    public static final Component WRONG_OUTPUT_LOC_TEXT = Component.translatable("multiblock.error.resourcefulbees.not_on_top_layer");
 
     @Translate("Centrifuge must have at minimum 26 blocks!")
     public static final Component MIN_BLOCKS = Component.translatable("multiblock.error.resourcefulbees.min_blocks");

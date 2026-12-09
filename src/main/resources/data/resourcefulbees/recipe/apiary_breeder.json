@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "resourcefulbees:apiary_storage"
+    },
+    "B": {
+      "item": "resourcefulbees:bee_jar"
+    },
+    "F": {
+      "tag": "minecraft:flowers"
+    }
+  },
+  "pattern": [
+    "BFB",
+    "FAF",
+    "BFB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:apiary_breeder"
+  }
+}

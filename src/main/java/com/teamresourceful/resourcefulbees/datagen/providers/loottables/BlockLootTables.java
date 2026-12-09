@@ -15,7 +15,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
-import net.minecraft.world.level.storage.loot.functions.CopyNbtFunction;
+import net.minecraft.world.level.storage.loot.functions.CopyCustomDataFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
@@ -27,11 +27,11 @@ public class BlockLootTables extends BaseBlockLootTable {
 
     private static final LootItemCondition.Builder WHEN_PLAYER_SHIFTING = LootItemEntityPropertyCondition.hasProperties(
         LootContext.EntityTarget.THIS,
-        EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setCrouching(true).build()).build()
+        EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setCrouching(true))
     );
 
     public BlockLootTables(HolderLookup.Provider provider) {
-        //todo not sure if this is needed -_-
+        super(provider);
     }
 
     @Override
@@ -46,6 +46,8 @@ public class BlockLootTables extends BaseBlockLootTable {
         dropSelf(ModBlocks.T2_APIARY_BLOCK);
         dropSelf(ModBlocks.T3_APIARY_BLOCK);
         dropSelf(ModBlocks.T4_APIARY_BLOCK);
+        dropSelf(ModBlocks.APIARY_STORAGE);
+        dropSelf(ModBlocks.APIARY_BREEDER);
         dropSelf(ModBlocks.BREEDER_BLOCK);
         dropSelf(ModBlocks.FLOW_HIVE);
         //endregion
@@ -73,7 +75,6 @@ public class BlockLootTables extends BaseBlockLootTable {
         dropSelf(ModBlocks.TRIMMED_WAXED_PLANKS);
 
         ModBlocks.CENTRIFUGE_BLOCKS.getEntries().forEach(this::dropSelf);
-        //CentrifugeBlocks.CENTRIFUGE_BLOCKS.getEntries().forEach(this::dropSelf);
         addBeeBox(ModBlocks.BEE_BOX, false);
         addBeeBox(ModBlocks.BEE_BOX_TEMP, true);
     }
@@ -84,7 +85,7 @@ public class BlockLootTables extends BaseBlockLootTable {
         LootPoolEntryContainer.Builder<?> drop = LootItem.lootTableItem(block)
             .when(WHEN_PLAYER_SHIFTING)
             .apply(
-                CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
+                CopyCustomDataFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
                         .copy("Bees", "BlockEntityTag.Bees")
                         .copy("DisplayNames", "BlockEntityTag.DisplayNames")
             );
@@ -106,28 +107,26 @@ public class BlockLootTables extends BaseBlockLootTable {
     }
 
     private LootPool.Builder getNestPool(Block block) {
+        // Port: 1.21 keeps a beehive's bees in the minecraft:bees component (vanilla loads it back on placement);
+        // the honeycombs are ours, so they still travel as custom data and BlockUtils.loadBlockEntityTag restores them.
         return LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
                 .add(
                     LootItem.lootTableItem(block)
-                    .when(HAS_SILK_TOUCH)
+                    .when(hasSilkTouch())
                     .apply(
-                        CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
-                        .copy("Bees", "BlockEntityTag.Bees")
-                        .copy("Tier", "BlockEntityTag.Tier")
-                        .copy("TierModifier", "BlockEntityTag.TierModifier")
+                        net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+                            .copyComponents(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction.Source.BLOCK_ENTITY)
+                            .include(net.minecraft.core.component.DataComponents.BEES)
+                    )
+                    .apply(
+                        CopyCustomDataFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
+                        .copy("Honeycombs", "BlockEntityTag.Honeycombs")
                     )
                     .apply(
                         CopyBlockState.copyState(block).copy(BeehiveBlock.HONEY_LEVEL)
                     )
-                    .otherwise(
-                        LootItem.lootTableItem(block)
-                        .apply(
-                            CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
-                            .copy("Tier", "BlockEntityTag.Tier")
-                            .copy("TierModifier", "BlockEntityTag.TierModifier")
-                        )
-                    )
+                    .otherwise(LootItem.lootTableItem(block))
                 );
     }
 }

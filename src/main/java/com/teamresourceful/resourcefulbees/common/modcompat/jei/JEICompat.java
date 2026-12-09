@@ -26,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.ServiceLoader;
 
 @JeiPlugin
@@ -72,6 +73,8 @@ public final class JEICompat implements IModPlugin {
             registration.addRecipeCatalyst(stack, HiveCategory.RECIPE);
         }
         registration.addRecipeCatalyst(com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.CENTRIFUGE.get().getDefaultInstance(), CentrifugeCategory.RECIPE);
+        registration.addRecipeCatalyst(com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.CENTRIFUGE_CONTROLLER.get().getDefaultInstance(), CentrifugeCategory.RECIPE);
+        registration.addRecipeCatalyst(com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.ELITE_CENTRIFUGE_CONTROLLER.get().getDefaultInstance(), CentrifugeCategory.RECIPE);
         registration.addRecipeCatalyst(com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.CENTRIFUGE_CRANK.get().getDefaultInstance(), CentrifugeCategory.RECIPE);
 
         ServiceLoader.load(JeiSubsystem.class)
@@ -85,14 +88,14 @@ public final class JEICompat implements IModPlugin {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         RecipeManager recipeManager = level.getRecipeManager();
-        registration.addRecipes(HiveCategory.RECIPE, HiveCategory.getHoneycombRecipes(recipeManager.getAllRecipesFor(ModRecipes.HIVE_RECIPE_TYPE.get())));
-        registration.addRecipes(BeeBreedingCategory.RECIPE, BeeBreedingCategory.getRecipes(recipeManager.getAllRecipesFor(ModRecipes.BREEDER_RECIPE_TYPE.get())));
+        registration.addRecipes(HiveCategory.RECIPE, HiveCategory.getHoneycombRecipes(values(recipeManager, ModRecipes.HIVE_RECIPE_TYPE.get())));
+        registration.addRecipes(BeeBreedingCategory.RECIPE, BeeBreedingCategory.getRecipes(values(recipeManager, ModRecipes.BREEDER_RECIPE_TYPE.get())));
         registration.addRecipes(MutationCategory.RECIPE, MutationCategory.getMutationRecipes(level));
         registration.addRecipes(FlowersCategory.RECIPE, FlowersCategory.getFlowersRecipes(registration.getJeiHelpers().getPlatformFluidHelper()));
-        registration.addRecipes(CentrifugeCategory.RECIPE, CentrifugeCategory.getRecipes(registration.getJeiHelpers().getPlatformFluidHelper(), recipeManager.getAllRecipesFor(ModRecipes.CENTRIFUGE_RECIPE_TYPE.get())));
-        registration.addRecipes(SolidificationCategory.RECIPE, recipeManager.getAllRecipesFor(ModRecipes.SOLIDIFICATION_RECIPE_TYPE.get()));
-        registration.addRecipes(HoneyGenCategory.RECIPE, recipeManager.getAllRecipesFor(ModRecipes.HONEY_GEN_RECIPE_TYPE.get()));
-        registration.addRecipes(FlowHiveCategory.RECIPE, FlowHiveCategory.getHoneycombRecipes(recipeManager.getAllRecipesFor(ModRecipes.FLOW_HIVE_RECIPE_TYPE.get())));
+        registration.addRecipes(CentrifugeCategory.RECIPE, CentrifugeCategory.getRecipes(registration.getJeiHelpers().getPlatformFluidHelper(), values(recipeManager, ModRecipes.CENTRIFUGE_RECIPE_TYPE.get())));
+        registration.addRecipes(SolidificationCategory.RECIPE, values(recipeManager, ModRecipes.SOLIDIFICATION_RECIPE_TYPE.get()));
+        registration.addRecipes(HoneyGenCategory.RECIPE, values(recipeManager, ModRecipes.HONEY_GEN_RECIPE_TYPE.get()));
+        registration.addRecipes(FlowHiveCategory.RECIPE, FlowHiveCategory.getHoneycombRecipes(values(recipeManager, ModRecipes.FLOW_HIVE_RECIPE_TYPE.get())));
 
         ServiceLoader.load(JeiSubsystem.class)
                 .stream()
@@ -114,7 +117,17 @@ public final class JEICompat implements IModPlugin {
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         registration.registerSubtypeInterpreter(VanillaTypes.ITEM_STACK,
                 com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.BEEPEDIA.get(),
-                (ingredient, context) -> ingredient.hasTag() && ingredient.getTag() != null && ingredient.getTag().contains(NBTConstants.Beepedia.CREATIVE) ? "creative.beepedia" : "");
+                new mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter<>() {
+                    @Override
+                    public @org.jetbrains.annotations.Nullable Object getSubtypeData(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                        return isCreativeBeepedia(stack) ? "creative.beepedia" : null;
+                    }
+
+                    @Override
+                    public @NotNull String getLegacyStringSubtypeInfo(ItemStack stack, mezz.jei.api.ingredients.subtypes.UidContext context) {
+                        return isCreativeBeepedia(stack) ? "creative.beepedia" : "";
+                    }
+                });
     }
 
     @Override
@@ -142,4 +155,35 @@ public final class JEICompat implements IModPlugin {
     }
 
 
+
+    /**
+     * Port addition: puts the bee's spawn egg in a recipe as a hidden ingredient, so looking up the egg
+     * in JEI (left click: recipes, right click: uses) shows the same pages as the bee itself.
+     */
+    public static void addSpawnEgg(mezz.jei.api.gui.builder.IRecipeLayoutBuilder builder, RecipeIngredientRole role, EntityType<?> type) {
+        net.minecraft.world.item.SpawnEggItem egg = net.minecraft.world.item.SpawnEggItem.byId(type);
+        if (egg != null) builder.addInvisibleIngredients(role).addItemStack(new ItemStack(egg));
+    }
+
+    /** Opens JEI on an item: its recipes (how to get it) or, with uses = true, what it is used in. */
+    public static void showItem(ItemStack stack, boolean uses) {
+        if (jeiRuntime == null) return;
+        try {
+            var focus = jeiRuntime.getJeiHelpers().getFocusFactory().createFocus(
+                    uses ? RecipeIngredientRole.INPUT : RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, stack);
+            jeiRuntime.getRecipesGui().show(focus);
+        } catch (Exception ignored) {
+            // JEI has nothing for this item; stay in the Beepedia
+        }
+    }
+
+    private static boolean isCreativeBeepedia(ItemStack stack) {
+        return com.teamresourceful.resourcefulbees.common.util.ItemTag.has(stack)
+                && com.teamresourceful.resourcefulbees.common.util.ItemTag.get(stack).contains(NBTConstants.Beepedia.CREATIVE);
+    }
+
+    /** 1.21 returns RecipeHolders; the categories work on the recipes themselves. */
+    private static <I extends net.minecraft.world.item.crafting.RecipeInput, T extends net.minecraft.world.item.crafting.Recipe<I>> List<T> values(RecipeManager manager, net.minecraft.world.item.crafting.RecipeType<T> type) {
+        return manager.getAllRecipesFor(type).stream().map(net.minecraft.world.item.crafting.RecipeHolder::value).toList();
+    }
 }

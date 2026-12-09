@@ -88,6 +88,7 @@ public class HiveCategory extends BaseCategory<HiveCategory.Recipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 11, 3)
                 .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(recipe.entityType, 45.0f))
                 .setSlotName("bee");
+        JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, recipe.entityType);
     }
 
     @Override

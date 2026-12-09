@@ -15,6 +15,7 @@ public final class BeepediaTextures {
     public static final ResourceLocation HONEYCOMB = ResourceLocation.tryParse("textures/item/honeycomb.png");
     public static final ResourceLocation RECIPE_BOOK = ResourceLocation.tryParse("textures/item/knowledge_book.png");
     public static final ResourceLocation HONEY = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/item/catnip_honey_bottle.png");
+    public static final ResourceLocation MUTATION = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/beepedia/mutation_icon.png");
     public static final ResourceLocation BEE = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/item/bee_jar_filled.png");
 
     public static final ResourceLocation HUNGER_BAR = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/beepedia/hunger_bar.png");

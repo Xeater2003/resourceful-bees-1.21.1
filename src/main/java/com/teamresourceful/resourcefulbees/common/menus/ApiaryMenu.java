@@ -2,7 +2,6 @@ package com.teamresourceful.resourcefulbees.common.menus;
 
 import com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BlockBee;
-import com.teamresourceful.resourcefulbees.common.menus.base.AutomationSensitiveSlot;
 import com.teamresourceful.resourcefulbees.common.menus.content.PositionContent;
 import com.teamresourceful.resourcefulbees.common.networking.NetworkHandler;
 import com.teamresourceful.resourcefulbees.common.networking.packets.client.LockBeePacket;
@@ -10,10 +9,13 @@ import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModMenuTy
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
+/** The finished walk-in apiary, as in 1.16: the bees inside, and jar slots to put bees in and take them out. */
 public class ApiaryMenu extends AbstractModContainerMenu<ApiaryBlockEntity> {
 
     public ApiaryMenu(int id, Inventory inv, Optional<PositionContent> content) {
@@ -26,31 +28,30 @@ public class ApiaryMenu extends AbstractModContainerMenu<ApiaryBlockEntity> {
 
     @Override
     protected void addMenuSlots() {
-        for (int i = 0; i < 3; ++i) {
-            for (int j = 0; j < 9; ++j) {
-                this.addSlot(new AutomationSensitiveSlot(entity.getContainer(), j + i * 9, 56 + j * 18, 18 + i * 18));
+        addSlot(new SlotItemHandler(entity.getJars(), ApiaryBlockEntity.IMPORT, 74, 37));
+        addSlot(new SlotItemHandler(entity.getJars(), ApiaryBlockEntity.EMPTY_JAR, 128, 37));
+        addSlot(new SlotItemHandler(entity.getJars(), ApiaryBlockEntity.EXPORT, 182, 37) {
+            @Override
+            public boolean mayPlace(@NotNull ItemStack stack) {
+                return false;
             }
-        }
+        });
     }
 
     @Override
-    public boolean stillValid(@NotNull Player playerIn) {
-        return true;
+    public boolean stillValid(@NotNull Player player) {
+        return this.entity != null && !this.entity.isRemoved() && this.entity.isValid()
+                && player.distanceToSqr(this.entity.getBlockPos().getCenter()) <= 64;
     }
 
     @Override
     public int getContainerInputEnd() {
-        return 27;
+        return 2;
     }
 
     @Override
     public int getInventoryStart() {
-        return 27;
-    }
-
-    @Override
-    public int startIndex() {
-        return 27;
+        return 3;
     }
 
     @Override
@@ -60,7 +61,7 @@ public class ApiaryMenu extends AbstractModContainerMenu<ApiaryBlockEntity> {
 
     @Override
     public int getPlayerInvYOffset() {
-        return 86;
+        return 70;
     }
 
     public void lockOrUnlockBee(int id) {

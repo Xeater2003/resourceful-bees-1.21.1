@@ -6,6 +6,8 @@
     "resourcefulbees:t4_apiary",
     "resourcefulbees:beehouse_top",
     "resourcefulbees:breeder",
-    "resourcefulbees:flow_hive"
+    "resourcefulbees:flow_hive",
+    "resourcefulbees:apiary_storage",
+    "resourcefulbees:apiary_breeder"
   ]
 }

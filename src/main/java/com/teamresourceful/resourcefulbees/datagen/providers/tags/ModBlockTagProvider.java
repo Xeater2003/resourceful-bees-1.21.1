@@ -38,6 +38,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         IntrinsicTagAppender<Block> axeTagBuilder = tag(BlockTags.MINEABLE_WITH_AXE);
         ModBlocks.APIARIES.getEntries().stream().map(RegistryEntry::get).forEach(axeTagBuilder::add);
         axeTagBuilder.add(ModBlocks.BEEHOUSE_TOP.get(), ModBlocks.BREEDER_BLOCK.get(), ModBlocks.FLOW_HIVE.get());
+        axeTagBuilder.add(ModBlocks.APIARY_STORAGE.get(), ModBlocks.APIARY_BREEDER.get());
 
         IntrinsicTagAppender<Block> pickaxeTagBuilder = tag(BlockTags.MINEABLE_WITH_PICKAXE);
         ModBlocks.CENTRIFUGE_BLOCKS.getEntries().stream().map(RegistryEntry::get).forEach(pickaxeTagBuilder::add);
@@ -50,7 +51,10 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         );
 
         IntrinsicTagAppender<Block> centrifugeTagBuilder = tag(ModBlockTags.CENTRIFUGE_PICKABLE);
-        //CentrifugeBlocks.CENTRIFUGE_BLOCKS.getEntries().stream().map(RegistryEntry::get).forEach(centrifugeTagBuilder::add);
+        centrifugeTagBuilder.add(ModBlocks.CENTRIFUGE_CASING.get(), ModBlocks.CENTRIFUGE_CONTROLLER.get(),
+                ModBlocks.ELITE_CENTRIFUGE_CASING.get(), ModBlocks.ELITE_CENTRIFUGE_CONTROLLER.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.CENTRIFUGE_CASING.get(), ModBlocks.CENTRIFUGE_CONTROLLER.get());
+        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(ModBlocks.ELITE_CENTRIFUGE_CASING.get(), ModBlocks.ELITE_CENTRIFUGE_CONTROLLER.get());
 
         pickaxeTagBuilder.addOptionalTag(ModBlockTags.CENTRIFUGE_PICKABLE.location());
 

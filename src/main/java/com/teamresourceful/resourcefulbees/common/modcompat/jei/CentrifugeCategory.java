@@ -85,7 +85,7 @@ public class CentrifugeCategory extends BaseCategory<CentrifugeCategory.Centrifu
     private static <T> IRecipeSlotBuilder addFluids(IRecipeSlotBuilder builder, IPlatformFluidHelper<T> helper, List<RecipeFluid> input) {
         List<T> fluids = new ArrayList<>();
         for (RecipeFluid fluid : input) {
-            fluids.add(helper.create(fluid.fluid(), fluid.amount(), fluid.tag()));
+            fluids.add(helper.create(fluid.fluid().builtInRegistryHolder(), fluid.amount()));
         }
         return builder.addIngredients(helper.getFluidIngredientType(), fluids);
     }
@@ -183,7 +183,7 @@ public class CentrifugeCategory extends BaseCategory<CentrifugeCategory.Centrifu
             for (int i = 0; i < fluidOutputList.size(); i++) {
                 Object2DoubleMap<T> weights = new Object2DoubleOpenHashMap<>();
                 fluidOutputList.get(i).pool().forEachWithSelf((pool, output) -> {
-                    T fluid = helper.create(output.fluid().fluid(), output.fluid().amount(), output.fluid().tag());
+                    T fluid = helper.create(output.fluid().fluid().builtInRegistryHolder(), output.fluid().amount());
                     weights.put(fluid, pool.getAdjustedWeight(output.weight()));
                 });
                 fluidWeights.put("fluid_output_"+i, weights);

@@ -19,12 +19,10 @@ import java.util.function.Function;
 
 public abstract class BaseBlockLootTable extends BlockLootSubProvider {
 
-    protected static final LootItemCondition.Builder HAS_SILK_TOUCH = MatchTool.toolMatches(ItemPredicate.Builder.item().hasEnchantment(new EnchantmentPredicate(Enchantments.SILK_TOUCH, MinMaxBounds.Ints.atLeast(1))));
-
     private final Set<Block> knownBlocks = new HashSet<>();
 
-    protected BaseBlockLootTable() {
-        super(Set.of(), FeatureFlags.DEFAULT_FLAGS);
+    protected BaseBlockLootTable(net.minecraft.core.HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.DEFAULT_FLAGS, registries);
     }
 
     @Override

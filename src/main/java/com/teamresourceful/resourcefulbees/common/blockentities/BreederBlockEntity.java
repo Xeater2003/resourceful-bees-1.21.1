@@ -197,6 +197,11 @@ public class BreederBlockEntity extends BlockEntity implements ContentMenuProvid
     @Override
     public boolean canPlaceItem(int index, @NotNull ItemStack stack) {
         if (index >= 0 && index < 11) {
+            // bee jars never go in the food slots
+            if (com.teamresourceful.resourcefulbees.common.lib.constants.BreederConstants.FEED_1_SLOTS.contains(index)
+                    || com.teamresourceful.resourcefulbees.common.lib.constants.BreederConstants.FEED_2_SLOTS.contains(index)) {
+                return !stack.is(com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems.BEE_JAR.get());
+            }
             return index != 0 || stack.getItem() instanceof Upgrade upgrade && upgrade.isType(UpgradeType.BREEDER);
         }
         return false;

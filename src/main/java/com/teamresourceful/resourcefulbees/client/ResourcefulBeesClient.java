@@ -61,6 +61,7 @@ public class ResourcefulBeesClient {
         ModelBakingCompletedEvent.EVENT.addListener(ModelHandler::onModelBake);
         ModelModifyResultEvent.EVENT.addListener(ModelHandler::onModifyModel);
         UpdateEvent.EVENT.addListener(ClientDataSetup::onUpdates);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.teamresourceful.resourcefulbees.client.screen.apiary.ApiaryPreview::render);
 
         Color.initRainbow();
 
@@ -96,7 +97,10 @@ public class ResourcefulBeesClient {
     }
 
     public static void registerScreens(RegisterScreensEvent event) {
-        event.register(ModMenuTypes.APIARY.get(), ApiaryScreen::new);
+        event.register(ModMenuTypes.APIARY.get(), com.teamresourceful.resourcefulbees.client.screen.apiary.ApiaryScreen::new);
+        event.register(ModMenuTypes.APIARY_SETUP.get(), com.teamresourceful.resourcefulbees.client.screen.apiary.ApiarySetupScreen::new);
+        event.register(ModMenuTypes.APIARY_STORAGE.get(), com.teamresourceful.resourcefulbees.client.screen.apiary.ApiaryStorageScreen::new);
+        event.register(ModMenuTypes.APIARY_BREEDER.get(), com.teamresourceful.resourcefulbees.client.screen.apiary.ApiaryBreederScreen::new);
         event.register(ModMenuTypes.BREEDER.get(), BreederScreen::new);
         event.register(ModMenuTypes.HONEY_GENERATOR.get(), HoneyGeneratorScreen::new);
         event.register(ModMenuTypes.ENDER_BEECON.get(), EnderBeeconScreen::new);
@@ -104,6 +108,7 @@ public class ResourcefulBeesClient {
         event.register(ModMenuTypes.FAKE_FLOWER.get(), FakeFlowerScreen::new);
         event.register(ModMenuTypes.HONEY_POT.get(), HoneyPotScreen::new);
         event.register(ModMenuTypes.CENTRIFUGE.get(), NormalCentrifugeScreen::new);
+        event.register(ModMenuTypes.MULTIBLOCK_CENTRIFUGE.get(), com.teamresourceful.resourcefulbees.client.screen.MultiblockCentrifugeScreen::new);
     }
 
     @SuppressWarnings("unchecked")

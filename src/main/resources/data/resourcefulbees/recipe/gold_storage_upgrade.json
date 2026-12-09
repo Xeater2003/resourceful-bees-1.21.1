@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "I": {
+      "item": "resourcefulbees:iron_storage_upgrade"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "CIC",
+    "GCG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:gold_storage_upgrade"
+  }
+}

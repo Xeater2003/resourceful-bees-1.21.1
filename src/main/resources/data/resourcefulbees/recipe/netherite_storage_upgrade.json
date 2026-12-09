@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "I": {
+      "item": "resourcefulbees:emerald_storage_upgrade"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "pattern": [
+    "NCN",
+    "CIC",
+    "NCN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:netherite_storage_upgrade"
+  }
+}

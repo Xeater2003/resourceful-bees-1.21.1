@@ -10,8 +10,6 @@ import com.teamresourceful.resourcefulbees.common.recipes.centrifuge.outputs.Flu
 import com.teamresourceful.resourcefulbees.common.recipes.centrifuge.outputs.ItemOutput;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModRecipeSerializers;
 import com.teamresourceful.resourcefullib.common.collections.WeightedCollection;
-import net.minecraft.advancements.CriterionTriggerInstance;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -40,7 +38,7 @@ public class CentrifugeRecipeBuilder implements RecipeBuilder {
     private Integer rfPerTick;
     private Integer uses;
 
-    private final List<JsonObject> conditions = new ArrayList<>();
+    private final List<net.neoforged.neoforge.common.conditions.ICondition> conditions = new ArrayList<>();
 
     private CentrifugeRecipeBuilder(Ingredient ingredient, ResourceLocation id, int inputAmount) {
         this.ingredient = ingredient;
@@ -77,23 +75,13 @@ public class CentrifugeRecipeBuilder implements RecipeBuilder {
         return this;
     }
 
-    public CentrifugeRecipeBuilder addCondition(String id) {
-        JsonObject object = new JsonObject();
-        object.addProperty("type", id);
-        conditions.add(object);
-        return this;
-    }
-
-    public CentrifugeRecipeBuilder addCondition(String id, JsonObject json) {
-        JsonObject object = new JsonObject();
-        object.addProperty("type", id);
-        json.entrySet().forEach(entry -> object.add(entry.getKey(), entry.getValue()));
-        conditions.add(object);
+    public CentrifugeRecipeBuilder addCondition(net.neoforged.neoforge.common.conditions.ICondition condition) {
+        conditions.add(condition);
         return this;
     }
 
     @Override
-    public @NotNull RecipeBuilder unlockedBy(@NotNull String name, @NotNull CriterionTriggerInstance trigger) {
+    public @NotNull RecipeBuilder unlockedBy(@NotNull String name, @NotNull net.minecraft.advancements.Criterion<?> criterion) {
         return this;
     }
 
@@ -108,54 +96,10 @@ public class CentrifugeRecipeBuilder implements RecipeBuilder {
     }
 
     @Override
-    public void save(@NotNull Consumer<FinishedRecipe> consumer, @NotNull ResourceLocation id) {
-        consumer.accept(new CentrifugeFinishedRecipe(this.ingredient, this.id, inputAmount, itemOutputs, fluidOutputs, time, rfPerTick, Optional.ofNullable(uses), conditions));
-    }
-
-    public record CentrifugeFinishedRecipe(Ingredient ingredient, ResourceLocation id,
-                                           int inputAmount,
-                                           List<CentrifugeRecipe.Output<ItemOutput, ItemStack>> itemOutputs,
-                                           List<CentrifugeRecipe.Output<FluidOutput, RecipeFluid>> fluidOutputs,
-                                           Integer time, Integer rfPerTick, Optional<Integer> uses,
-                                           List<JsonObject> conditions) implements FinishedRecipe {
-
-        @Override
-        public void serializeRecipeData(@NotNull JsonObject json) {
-            CentrifugeRecipe recipe = new CentrifugeRecipe(id(), ingredient(), inputAmount(), itemOutputs(), fluidOutputs(), time(), rfPerTick(), uses());
-            CentrifugeRecipe.codec(id())
-                    .encodeStart(JsonOps.INSTANCE, recipe)
-                    .getOrThrow()
-                    .getAsJsonObject()
-                    .entrySet()
-                    .forEach(entry -> json.add(entry.getKey(), entry.getValue()));
-            JsonArray jsonConditions = new JsonArray();
-            conditions.forEach(jsonConditions::add);
-            json.add("conditions", jsonConditions);
-        }
-
-        @Override
-        public @NotNull
-        ResourceLocation getId() {
-            return id;
-        }
-
-        @Override
-        public @NotNull
-        RecipeSerializer<?> getType() {
-            return ModRecipeSerializers.CENTRIFUGE_RECIPE.get();
-        }
-
-        @Nullable
-        @Override
-        public JsonObject serializeAdvancement() {
-            return null;
-        }
-
-        @Nullable
-        @Override
-        public ResourceLocation getAdvancementId() {
-            return null;
-        }
+    public void save(@NotNull net.minecraft.data.recipes.RecipeOutput output, @NotNull ResourceLocation id) {
+        // The builder keeps the id it was created with, like in 1.20.
+        CentrifugeRecipe recipe = new CentrifugeRecipe(ingredient, inputAmount, itemOutputs, fluidOutputs, time, rfPerTick, Optional.ofNullable(uses));
+        output.accept(this.id, recipe, null, conditions.toArray(new net.neoforged.neoforge.common.conditions.ICondition[0]));
     }
 
     public record ItemOutputBuilder(double chance, List<ItemOutput> itemOutputs) {

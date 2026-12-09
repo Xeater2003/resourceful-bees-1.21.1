@@ -45,7 +45,7 @@ public class TraitPage extends HistoryScreen {
 
     @Override
     protected void init() {
-        addRenderableOnly(new ItemSlotWidget(2, 0, new ItemStack(this.data.displayItem()), false));
+        addRenderableWidget(new ItemSlotWidget(2, 0, new ItemStack(this.data.displayItem()), false));
 
         this.list = addRenderableOnly(new SelectionList<>(1, 22, 182, 141, 30, ignored -> {}));
         int x = 184;

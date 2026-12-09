@@ -27,6 +27,9 @@ public final class NetworkHandler {
         NETWORK.register(SelectFluidPacket.PACKET_TYPE);
         NETWORK.register(FindBeePacket.PACKET_TYPE);
         NETWORK.register(LockBeePacket.PACKET_TYPE);
+        NETWORK.register(com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugeActionPacket.PACKET_TYPE);
+        NETWORK.register(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryPackets.Action.TYPE);
+        NETWORK.register(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryPackets.Structure.TYPE);
 
         //clientbound
         NETWORK.register(DimensionalBeesPacket.PACKET_TYPE);

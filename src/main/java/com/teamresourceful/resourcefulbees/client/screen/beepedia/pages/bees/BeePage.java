@@ -57,10 +57,17 @@ public class BeePage extends SubdividedScreen {
                     () -> this.setSubScreen(new HoneycombPage(honeycomb.get(), data.getCoreData().maxTimeInHive()))))
                     .setTooltipProvider(() -> List.of(BeepediaTranslations.Honeycombs.TITLE));
         }
+        Level level = Minecraft.getInstance().level;
+        if (level != null && data.getMutationData().hasMutation(level)) {
+            x+=22;
+            addRenderableWidget(new SlotButton(x, 25, BeepediaTextures.MUTATION, () -> false,
+                    () -> this.setSubScreen(new MutationsPage(this.data))))
+                    .setTooltipProvider(() -> List.of(net.minecraft.network.chat.Component.literal("Mutations")));
+        }
 
-        // TODO phase 3: JEI compat is not ported yet, so the "open in JEI" button stays disabled
-        addRenderableWidget(new SlotButton(160, 25, BeepediaTextures.RECIPE_BOOK, () -> false, () -> {
-        })).setTooltipProvider(() -> List.of(BeepediaTranslations.OPEN_JEI));
+        addRenderableWidget(new SlotButton(160, 25, BeepediaTextures.RECIPE_BOOK, com.teamresourceful.resourcefulbees.client.util.JeiBridge::isAvailable,
+                () -> com.teamresourceful.resourcefulbees.client.util.JeiBridge.showEntity(this.data.entityType())))
+                .setTooltipProvider(() -> List.of(BeepediaTranslations.OPEN_JEI));
     }
 
     @Override

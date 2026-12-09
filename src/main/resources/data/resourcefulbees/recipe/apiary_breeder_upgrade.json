@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "minecraft:flowers"
+    },
+    "I": {
+      "item": "resourcefulbees:gold_storage_upgrade"
+    },
+    "J": {
+      "item": "resourcefulbees:bee_jar"
+    }
+  },
+  "pattern": [
+    "JFJ",
+    "FIF",
+    "JFJ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:apiary_breeder_upgrade"
+  }
+}

@@ -163,9 +163,15 @@ public class ResourcefulBees {
                 }
             }))
         );
-        // TODO phase 3: The One Probe compat (InterModEnqueueEvent -> TopCompat)
+        // The One Probe compat: only touched when TOP is installed, so TOP stays optional.
+        modEventBus.addListener((net.neoforged.fml.event.lifecycle.InterModEnqueueEvent event) -> {
+            if (net.neoforged.fml.ModList.get().isLoaded("theoneprobe")) {
+                net.neoforged.fml.InterModComms.sendTo("theoneprobe", "getTheOneProbe", com.teamresourceful.resourcefulbees.common.top.TopCompat::new);
+            }
+        });
 
         // game bus
+        com.teamresourceful.resourcefulbees.common.multiblock.MultiblockManager.init();
         NeoForge.EVENT_BUS.addListener(PotionRegistryImpl::onRegisterBrewingRecipes);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) ->
             GameServerStartedEvent.EVENT.fire(new GameServerStartedEvent(event.getServer()))

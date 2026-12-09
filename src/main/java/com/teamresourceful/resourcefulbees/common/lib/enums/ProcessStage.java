@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.lib.enums;
 
+import net.minecraft.network.chat.Component;
 import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import net.minecraft.nbt.CompoundTag;
 
@@ -25,6 +26,11 @@ public enum ProcessStage {
 
     public boolean isCompleted() {
         return this == COMPLETED;
+    }
+
+    /** The stage's name as shown in the centrifuge terminal. */
+    public Component getDisplayName() {
+        return Component.translatable("gui.resourcefulbees.centrifuge.process_stage." + name().toLowerCase(Locale.ROOT));
     }
 
     public static ProcessStage deserialize(CompoundTag tag) {

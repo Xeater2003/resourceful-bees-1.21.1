@@ -217,6 +217,11 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
         components.add(Component.translatable(BeehiveTranslations.MAX_BEES, tier.maxBees()).withStyle(ChatFormatting.GOLD));
         components.add(Component.translatable(BeehiveTranslations.MAX_COMBS, tier.maxCombs()).withStyle(ChatFormatting.GOLD));
         components.add(Component.translatable(BeehiveTranslations.HIVE_TIME, tier.getTimeModificationAsPercent()).withStyle(ChatFormatting.GOLD));
+        // Port addition: a nest picked up with silk touch says it has bees without needing shift.
+        int bees = getBees(stack).size();
+        if (bees > 0) {
+            components.add(Component.literal("Bees inside: " + bees + "/" + tier.maxBees()).withStyle(ChatFormatting.YELLOW));
+        }
         setupTooltip(stack, context.level(), components, flag);
     }
 
@@ -242,30 +247,26 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
         }
     }
 
-    private void createBeesTooltip(@NotNull List<Component> tooltip, CompoundTag blockEntityTag) {
+    /** 1.21: a beehive item keeps its bees in the minecraft:bees component. */
+    private static List<net.minecraft.world.level.block.entity.BeehiveBlockEntity.Occupant> getBees(ItemStack stack) {
+        return stack.getOrDefault(net.minecraft.core.component.DataComponents.BEES, List.of());
+    }
+
+    private void createBeesTooltip(@NotNull List<Component> tooltip, ItemStack stack) {
         tooltip.add(BeehiveTranslations.BEES.withStyle(ChatFormatting.GOLD));
-        if (blockEntityTag.contains("Bees", Tag.TAG_LIST)) {
-            HashMap<String, Integer> bees = new HashMap<>();
-            ListTag beeList = blockEntityTag.getList(NBTConstants.NBT_BEES, Tag.TAG_COMPOUND);
-
-            for (int i = 0; i < beeList.size(); i++) {
-                CompoundTag entityData = beeList.getCompound(i).getCompound("EntityData");
-                String id = entityData.getString("id");
-                String beeType = id.substring(id.indexOf(":") + 1).replace("_", " ");
-                if (beeType.length() == 3 && beeType.matches("Bee")) {
-                    bees.merge("Minecraft Bee", 1, Integer::sum);
-                } else {
-                    bees.merge(beeType, 1, Integer::sum);
-                }
-            }
-
-            //noinspection deprecation
-            bees.forEach((name, count) -> tooltip.add(Component.literal("     ")
-                    .append(String.valueOf(count))
-                    .append("x ")
-                    .append(WordUtils.capitalize(name))));
-        } else {
+        java.util.Map<String, Integer> bees = new java.util.LinkedHashMap<>();
+        java.util.Map<String, Component> names = new HashMap<>();
+        for (var occupant : getBees(stack)) {
+            String id = occupant.entityData().copyTag().getString("id");
+            bees.merge(id, 1, Integer::sum);
+            names.computeIfAbsent(id, key -> net.minecraft.world.entity.EntityType.byString(key)
+                    .<Component>map(net.minecraft.world.entity.EntityType::getDescription)
+                    .orElse(Component.literal(key)));
+        }
+        if (bees.isEmpty()) {
             tooltip.add(BeehiveTranslations.NONE_TEXT);
+        } else {
+            bees.forEach((id, count) -> tooltip.add(Component.literal("     " + count + "x ").append(names.get(id))));
         }
         tooltip.add(Component.empty());
     }
@@ -277,17 +278,11 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
 
     @Override
     public void appendShiftTooltip(@NotNull ItemStack stack, @Nullable BlockGetter level, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
-        if (ItemTag.has(stack)) {
-            CompoundTag stackTag = ItemTag.get(stack);
-            if (stackTag != null && !stackTag.isEmpty() && stackTag.contains(NBTConstants.NBT_BLOCK_ENTITY_TAG)) {
-                CompoundTag blockEntityTag = stackTag.getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG);
-                createBeesTooltip(components, blockEntityTag);
-                createHoneycombsTooltip(components, blockEntityTag);
-            }
+        createBeesTooltip(components, stack);
+        CompoundTag stackTag = ItemTag.has(stack) ? ItemTag.get(stack) : null;
+        if (stackTag != null && stackTag.contains(NBTConstants.NBT_BLOCK_ENTITY_TAG)) {
+            createHoneycombsTooltip(components, stackTag.getCompound(NBTConstants.NBT_BLOCK_ENTITY_TAG));
         } else {
-            components.add(BeehiveTranslations.BEES.withStyle(ChatFormatting.GOLD));
-            components.add(BeehiveTranslations.NONE_TEXT);
-            components.add(Component.empty());
             components.add(BeehiveTranslations.HONEYCOMBS.withStyle(ChatFormatting.GOLD));
             components.add(BeehiveTranslations.NONE_TEXT);
         }

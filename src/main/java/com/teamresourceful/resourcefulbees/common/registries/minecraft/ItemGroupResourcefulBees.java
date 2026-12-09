@@ -56,6 +56,15 @@ public final class ItemGroupResourcefulBees {
                 list.add(new ItemStack(ModItems.T2_APIARY_ITEM.get()));
                 list.add(new ItemStack(ModItems.T3_APIARY_ITEM.get()));
                 list.add(new ItemStack(ModItems.T4_APIARY_ITEM.get()));
+                list.add(new ItemStack(ModItems.APIARY_STORAGE_ITEM.get()));
+                list.add(new ItemStack(ModItems.APIARY_BREEDER_ITEM.get()));
+                list.add(new ItemStack(ModItems.IRON_STORAGE_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.GOLD_STORAGE_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.DIAMOND_STORAGE_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.EMERALD_STORAGE_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.NETHERITE_STORAGE_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.APIARY_BREEDER_UPGRADE.get()));
+                list.add(new ItemStack(ModItems.APIARY_BREED_TIME_UPGRADE.get()));
 
                 list.add(new ItemStack(ModItems.HONEY_GENERATOR_ITEM.get()));
                 list.add(new ItemStack(ModItems.ENDER_BEECON_ITEM.get()));
@@ -63,6 +72,10 @@ public final class ItemGroupResourcefulBees {
                 list.add(new ItemStack(ModItems.HONEY_POT_ITEM.get()));
                 list.add(new ItemStack(ModItems.CENTRIFUGE_CRANK.get()));
                 list.add(new ItemStack(ModItems.CENTRIFUGE.get()));
+                list.add(new ItemStack(ModItems.CENTRIFUGE_CASING.get()));
+                list.add(new ItemStack(ModItems.CENTRIFUGE_CONTROLLER.get()));
+                list.add(new ItemStack(ModItems.ELITE_CENTRIFUGE_CASING.get()));
+                list.add(new ItemStack(ModItems.ELITE_CENTRIFUGE_CONTROLLER.get()));
                 list.add(new ItemStack(ModItems.WAXED_MACHINE_BLOCK.get()));
                 list.add(new ItemStack(ModItems.FAKE_FLOWER.get()));
 

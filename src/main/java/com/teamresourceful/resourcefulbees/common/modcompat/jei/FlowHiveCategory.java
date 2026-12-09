@@ -64,7 +64,7 @@ public class FlowHiveCategory extends BaseCategory<FlowHiveCategory.Recipe> {
     @Override
     public void setRecipe(@NotNull IRecipeLayoutBuilder builder, @NotNull FlowHiveCategory.Recipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.OUTPUT, 139, 5)
-            .addFluidStack(recipe.fluid().fluid(), recipe.fluid().amount(), recipe.fluid().tag())
+            .addFluidStack(recipe.fluid().fluid(), recipe.fluid().amount())
             .setFluidRenderer(recipe.fluid().amount(), false, 16, 16)
             .setSlotName("honey");
         builder.addSlot(RecipeIngredientRole.INPUT, 63, 5)
@@ -73,6 +73,7 @@ public class FlowHiveCategory extends BaseCategory<FlowHiveCategory.Recipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 11, 3)
             .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(recipe.bee(), 45.0f))
             .setSlotName("bee");
+        JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, recipe.bee());
     }
 
     @Override

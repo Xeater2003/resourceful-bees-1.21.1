@@ -76,6 +76,9 @@ public class MutationCategory extends BaseCategory<MutationRecipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 17, 8)
             .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(recipe.bee(), 45f))
             .setSlotName("bee");
+        JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, recipe.bee());
+        if (recipe.input() instanceof EntityDisplay entityIn) JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, entityIn.displayedEntity());
+        if (recipe.output() instanceof EntityDisplay entityOut) JEICompat.addSpawnEgg(builder, RecipeIngredientRole.OUTPUT, entityOut.displayedEntity());
 
         IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.OUTPUT, 90, 48)
             .setSlotName("output")

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "@": {
+      "item": "resourcefulbees:centrifuge_casing"
+    },
+    "B": {
+      "item": "resourcefulbees:centrifuge"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "S": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "@B@",
+    "SCS",
+    "@R@"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:centrifuge_controller"
+  }
+}

@@ -24,15 +24,15 @@ import java.util.function.UnaryOperator;
 
 public class ModAdvancementProvider extends BaseAdvancementProvider {
 
-    public ModAdvancementProvider(DataGenerator generator, CompletableFuture<HolderLookup.Provider> provider) {
-        super(generator, provider, List.of(new Generator()));
+    public ModAdvancementProvider(net.minecraft.data.PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+        super(output, provider, List.of(new Generator()));
     }
 
     private static class Generator implements AdvancementGenerator {
 
         @Override
-        public void generate(HolderLookup.Provider registries, UnaryOperator<Advancement> writer) {
-            Advancement root = writer.apply(createRootAdvancement(ModItems.GOLD_FLOWER_ITEM,
+        public void generate(HolderLookup.Provider registries, UnaryOperator<net.minecraft.advancements.AdvancementHolder> writer) {
+            net.minecraft.advancements.AdvancementHolder root = writer.apply(createRootAdvancement(ModItems.GOLD_FLOWER_ITEM,
                 Component.translatable("advancements.resourcefulbees.root.title"),
                 Component.translatable("advancements.resourcefulbees.root.description"),
                 ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/advancements/backgrounds/resourcefulbees.png"),
@@ -40,25 +40,25 @@ public class ModAdvancementProvider extends BaseAdvancementProvider {
             ));
 
             writer.apply(createSimpleAdvancement(ModItems.WAX, "wax", root));
-            Advancement scraper = writer.apply(createSimpleAdvancement(ModItems.SCRAPER, "scraper", root));
-            Advancement beeJar = writer.apply(createSimpleAdvancement(ModItems.BEE_JAR, "bee_jar", root));
-            Advancement beepedia = writer.apply(createSimpleAdvancement(ModItems.BEEPEDIA, "beepedia", root));
+            net.minecraft.advancements.AdvancementHolder scraper = writer.apply(createSimpleAdvancement(ModItems.SCRAPER, "scraper", root));
+            net.minecraft.advancements.AdvancementHolder beeJar = writer.apply(createSimpleAdvancement(ModItems.BEE_JAR, "bee_jar", root));
+            net.minecraft.advancements.AdvancementHolder beepedia = writer.apply(createSimpleAdvancement(ModItems.BEEPEDIA, "beepedia", root));
             writer.apply(createSimpleAdvancement(ModItems.ENDER_BEECON_ITEM, "ender_beecon", root));
             writer.apply(createSimpleAdvancement(ModItems.HONEY_GENERATOR_ITEM, "honey_generator", root));
-            Advancement nest = writer.apply(createAdvancement(ModItems.OAK_BEE_NEST_ITEM, "obtain_bee_nest", root)
+            net.minecraft.advancements.AdvancementHolder nest = writer.apply(createAdvancement(ModItems.OAK_BEE_NEST_ITEM, "obtain_bee_nest", root)
                 .addCriterion("has_nest", has(ModItemTags.BEEHIVES))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/obtain_bee_nest")));
 
-            Advancement t2HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T2_NEST_UPGRADE, "t2_hive_upgrade", nest));
-            Advancement t3HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T3_NEST_UPGRADE, "t3_hive_upgrade", t2HiveUpgrade));
-            Advancement t4HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T4_NEST_UPGRADE, "t4_hive_upgrade", t3HiveUpgrade));
+            net.minecraft.advancements.AdvancementHolder t2HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T2_NEST_UPGRADE, "t2_hive_upgrade", nest));
+            net.minecraft.advancements.AdvancementHolder t3HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T3_NEST_UPGRADE, "t3_hive_upgrade", t2HiveUpgrade));
+            net.minecraft.advancements.AdvancementHolder t4HiveUpgrade = writer.apply(createSimpleAdvancement(ModItems.T4_NEST_UPGRADE, "t4_hive_upgrade", t3HiveUpgrade));
 
-            Advancement t1ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T1_APIARY_ITEM, "t1_apiary", t4HiveUpgrade));
-            Advancement t2ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T2_APIARY_ITEM, "t2_apiary", t1ApiaryUpgrade));
-            Advancement t3ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T3_APIARY_ITEM, "t3_apiary", t2ApiaryUpgrade));
+            net.minecraft.advancements.AdvancementHolder t1ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T1_APIARY_ITEM, "t1_apiary", t4HiveUpgrade));
+            net.minecraft.advancements.AdvancementHolder t2ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T2_APIARY_ITEM, "t2_apiary", t1ApiaryUpgrade));
+            net.minecraft.advancements.AdvancementHolder t3ApiaryUpgrade = writer.apply(createSimpleAdvancement(ModItems.T3_APIARY_ITEM, "t3_apiary", t2ApiaryUpgrade));
             writer.apply(createSimpleAdvancement(ModItems.T4_APIARY_ITEM, "t4_apiary", t3ApiaryUpgrade));
 
-            Advancement beeBox = writer.apply(createSimpleAdvancement(ModItems.BEE_BOX, "bee_box", beeJar));
+            net.minecraft.advancements.AdvancementHolder beeBox = writer.apply(createSimpleAdvancement(ModItems.BEE_BOX, "bee_box", beeJar));
             writer.apply(createSimpleChallengeAchievement(ModItems.BEE_BOX_TEMP, "crafting_bee_box", beeBox));
             writer.apply(createSimpleAdvancement(ModItems.HONEY_DIPPER, "honey_dipper", nest));
             writer.apply(createSimpleAdvancement(ModItems.SMOKER, "smoker", scraper));
@@ -71,9 +71,9 @@ public class ModAdvancementProvider extends BaseAdvancementProvider {
             CompoundTag beepediaNbt = new CompoundTag();
             beepediaNbt.putBoolean("Complete", false);
 
-            Advancement beeUnlockedBeepedia = writer.apply(createAdvancement(ModItems.BEEPEDIA, "beepedia_unlock_bee", beepedia)
+            net.minecraft.advancements.AdvancementHolder beeUnlockedBeepedia = writer.apply(createAdvancement(ModItems.BEEPEDIA, "beepedia_unlock_bee", beepedia)
                 .addCriterion("has_unlocked_beepedia", InventoryChangeTrigger.TriggerInstance.hasItems(
-                    ItemPredicate.Builder.item().of(ModItems.BEEPEDIA.get()).hasNbt(beepediaNbt).build()
+                    hasCustomData(ModItems.BEEPEDIA.get(), beepediaNbt)
                 ))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/beepedia_unlock_bee")));
 
@@ -83,15 +83,15 @@ public class ModAdvancementProvider extends BaseAdvancementProvider {
 
             writer.apply(createAdvancement(ModItems.BEEPEDIA, "beepedia_complete", beeUnlockedBeepedia)
                 .addCriterion("has_completed_beepedia", InventoryChangeTrigger.TriggerInstance.hasItems(
-                    ItemPredicate.Builder.item().of(ModItems.BEEPEDIA.get()).hasNbt(completeBeepedia).build()
+                    hasCustomData(ModItems.BEEPEDIA.get(), completeBeepedia)
                 ))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/beepedia_complete")));
 
             ItemStack filledJar =  BeeJarItem.createFilledJar(ResourceLocation.bySeparator("minecraft:bee", ':'), Color.parseColor("#edc343"));
 
-            Advancement collectBee = writer.apply(createAdvancement(filledJar, "collect_bee", beeJar)
+            net.minecraft.advancements.AdvancementHolder collectBee = writer.apply(createAdvancement(filledJar, "collect_bee", beeJar)
                 .addCriterion("has_filled_jar", InventoryChangeTrigger.TriggerInstance.hasItems(
-                    ItemPredicate.Builder.item().of(filledJar.getItem()).hasNbt(filledJar.serializeNBT()).build()
+                    hasCustomData(filledJar)
                 ))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/collect_bee"))
             );
@@ -100,7 +100,7 @@ public class ModAdvancementProvider extends BaseAdvancementProvider {
 
             writer.apply(createChallengeAchievement(kittenJar, "kitten_bee", collectBee)
                 .addCriterion("has_kitten_jar", InventoryChangeTrigger.TriggerInstance.hasItems(
-                    ItemPredicate.Builder.item().of(kittenJar.getItem()).hasNbt(kittenJar.serializeNBT()).build()
+                    hasCustomData(kittenJar)
                 ))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/kitten_bee"))
             );
@@ -109,15 +109,11 @@ public class ModAdvancementProvider extends BaseAdvancementProvider {
 
             writer.apply(createChallengeAchievement(oreoJar, "oreo_bee", collectBee)
                 .addCriterion("has_oreo_jar", InventoryChangeTrigger.TriggerInstance.hasItems(
-                    ItemPredicate.Builder.item().of(oreoJar.getItem()).hasNbt(oreoJar.serializeNBT()).build()
+                    hasCustomData(oreoJar)
                 ))
                 .build(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees/oreo_bee"))
             );
         }
 
-        @Override
-        public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
-
-        }
     }
 }

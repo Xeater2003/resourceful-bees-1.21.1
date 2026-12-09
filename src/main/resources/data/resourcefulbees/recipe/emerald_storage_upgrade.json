@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "E": {
+      "tag": "c:gems/emerald"
+    },
+    "I": {
+      "item": "resourcefulbees:diamond_storage_upgrade"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "CIC",
+    "ECE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:emerald_storage_upgrade"
+  }
+}

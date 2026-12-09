@@ -1,5 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugeTier;
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugeControllerBlock;
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugeCasingBlock;
 import com.teamresourceful.resourcefulbees.api.tiers.BeehiveTier;
 import com.teamresourceful.resourcefulbees.common.blockentities.TieredBeehiveBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.*;
@@ -180,6 +183,8 @@ public final class ModBlocks {
     public static final RegistryEntry<Block> T2_APIARY_BLOCK = APIARIES.register("t2_apiary", () -> new ApiaryBlock(DefaultApiaryTiers.T2_APIARY));
     public static final RegistryEntry<Block> T3_APIARY_BLOCK = APIARIES.register("t3_apiary", () -> new ApiaryBlock(DefaultApiaryTiers.T3_APIARY));
     public static final RegistryEntry<Block> T4_APIARY_BLOCK = APIARIES.register("t4_apiary", () -> new ApiaryBlock(DefaultApiaryTiers.T4_APIARY));
+    public static final RegistryEntry<Block> APIARY_STORAGE = BLOCKS.register("apiary_storage", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD), false));
+    public static final RegistryEntry<Block> APIARY_BREEDER = BLOCKS.register("apiary_breeder", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryPartBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD), true));
     public static final RegistryEntry<Block> FLOW_HIVE = BLOCKS.register("flow_hive", FlowHiveBlock::new);
 
     public static final RegistryEntry<Block> WAX_BLOCK = BLOCKS.register("wax_block", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.SNOW).strength(0.3F)));
@@ -245,6 +250,12 @@ public final class ModBlocks {
     public static final RegistryEntry<Block> SOLIDIFICATION_CHAMBER = BLOCKS.register("solidification_chamber", () -> new SolidificationChamberBlock(BlockBehaviour.Properties.of().sound(SoundType.GLASS).strength(1.5f).requiresCorrectToolForDrops()));
     public static final RegistryEntry<Block> BASIC_CENTRIFUGE = CENTRIFUGE_BLOCKS.register("centrifuge", () -> new CentrifugeBlock(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL).noOcclusion()));
     public static final RegistryEntry<Block> CENTRIFUGE_CRANK = CENTRIFUGE_BLOCKS.register("centrifuge_crank", () -> new CentrifugeCrankBlock(BlockBehaviour.Properties.of().strength(2).sound(SoundType.WOOD).noOcclusion()));
+
+    // the 1.16-style multiblock centrifuge: 3x4x3 of casings with a controller on one side
+    public static final RegistryEntry<Block> CENTRIFUGE_CASING = CENTRIFUGE_BLOCKS.register("centrifuge_casing", () -> new CentrifugeCasingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL), CentrifugeTier.NORMAL));
+    public static final RegistryEntry<Block> CENTRIFUGE_CONTROLLER = CENTRIFUGE_BLOCKS.register("centrifuge_controller", () -> new CentrifugeControllerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL), CentrifugeTier.NORMAL));
+    public static final RegistryEntry<Block> ELITE_CENTRIFUGE_CASING = CENTRIFUGE_BLOCKS.register("elite_centrifuge_casing", () -> new CentrifugeCasingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5, 1200).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK), CentrifugeTier.ELITE));
+    public static final RegistryEntry<Block> ELITE_CENTRIFUGE_CONTROLLER = CENTRIFUGE_BLOCKS.register("elite_centrifuge_controller", () -> new CentrifugeControllerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5, 1200).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK), CentrifugeTier.ELITE));
     public static final RegistryEntry<Block> HONEY_GENERATOR = BLOCKS.register("honey_generator", () -> new HoneyGenerator(CENTRIFUGE_PROPERTIES));
 
     public static final RegistryEntry<Block> HONEY_FLUID_BLOCK = HONEY_FLUID_BLOCKS.register("honey", () -> new LiquidBlock(ModFluidProperties.HONEY.still(), HONEY_FLUID_BLOCK_PROPERTIES));

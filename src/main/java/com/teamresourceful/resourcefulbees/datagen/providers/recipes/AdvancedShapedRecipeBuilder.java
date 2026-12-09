@@ -1,7 +1,5 @@
 package com.teamresourceful.resourcefulbees.datagen.providers.recipes;
 
-import net.minecraft.advancements.CriterionTriggerInstance;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -51,7 +49,7 @@ public class AdvancedShapedRecipeBuilder {
         return this;
     }
 
-    public AdvancedShapedRecipeBuilder unlockedBy(String id, CriterionTriggerInstance instance) {
+    public AdvancedShapedRecipeBuilder unlockedBy(String id, net.minecraft.advancements.Criterion<?> instance) {
         builder.unlockedBy(id, instance);
         return this;
     }
@@ -61,15 +59,15 @@ public class AdvancedShapedRecipeBuilder {
         return this;
     }
 
-    public void save(Consumer<FinishedRecipe> recipeConsumer, String modid, String path){
+    public void save(net.minecraft.data.recipes.RecipeOutput recipeConsumer, String modid, String path){
         builder.save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(modid, path));
     }
 
-    public void save(Consumer<FinishedRecipe> recipeConsumer, String modid){
+    public void save(net.minecraft.data.recipes.RecipeOutput recipeConsumer, String modid){
         builder.save(recipeConsumer, ResourceLocation.fromNamespaceAndPath(modid, RecipeBuilder.getDefaultRecipeId(builder.getResult()).getPath()));
     }
 
-    public void save(Consumer<FinishedRecipe> recipeConsumer){
+    public void save(net.minecraft.data.recipes.RecipeOutput recipeConsumer){
         builder.save(recipeConsumer);
     }
 

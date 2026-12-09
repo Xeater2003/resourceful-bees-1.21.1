@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugeControllerEntity;
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugePartEntity;
 import com.teamresourceful.resourcefulbees.common.blockentities.*;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.lib.defaults.DefaultApiaryTiers;
@@ -201,6 +203,10 @@ public final class ModBlockEntityTypes {
             .of((pos, state) -> new ApiaryBlockEntity(DefaultApiaryTiers.T3_APIARY, pos, state), ModBlocks.T3_APIARY_BLOCK.get())));
     public static final RegistryEntry<BlockEntityType<? extends ApiaryBlockEntity>> T4_APIARY_ENTITY = BLOCK_ENTITY_TYPES.register("t4_apiary", () -> build(BlockEntityType.Builder
             .of((pos, state) -> new ApiaryBlockEntity(DefaultApiaryTiers.T4_APIARY, pos, state), ModBlocks.T4_APIARY_BLOCK.get())));
+
+    public static java.util.List<BlockEntityType<? extends ApiaryBlockEntity>> APIARIES_ENTITIES() {
+        return java.util.List.of(T1_APIARY_ENTITY.get(), T2_APIARY_ENTITY.get(), T3_APIARY_ENTITY.get(), T4_APIARY_ENTITY.get());
+    }
     //endregion
 
     public static final RegistryEntry<BlockEntityType<BreederBlockEntity>> BREEDER_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("breeder", () -> build(BlockEntityType.Builder
@@ -238,6 +244,16 @@ public final class ModBlockEntityTypes {
 
     public static final RegistryEntry<BlockEntityType<CentrifugeCrankBlockEntity>> CENTRIFUGE_CRANK_ENTITY = BLOCK_ENTITY_TYPES.register("centrifuge_crank", () -> build(BlockEntityType.Builder
             .of((pos, state) -> new CentrifugeCrankBlockEntity(ModBlockEntityTypes.CENTRIFUGE_CRANK_ENTITY.get(), pos, state), ModBlocks.CENTRIFUGE_CRANK.get())));
+
+    public static final RegistryEntry<BlockEntityType<CentrifugePartEntity>> CENTRIFUGE_CASING_ENTITY = BLOCK_ENTITY_TYPES.register("centrifuge_casing", () -> build(BlockEntityType.Builder
+            .of(CentrifugePartEntity::new, ModBlocks.CENTRIFUGE_CASING.get(), ModBlocks.ELITE_CENTRIFUGE_CASING.get())));
+    public static final RegistryEntry<BlockEntityType<CentrifugeControllerEntity>> CENTRIFUGE_CONTROLLER_ENTITY = BLOCK_ENTITY_TYPES.register("centrifuge_controller", () -> build(BlockEntityType.Builder
+            .of(CentrifugeControllerEntity::new, ModBlocks.CENTRIFUGE_CONTROLLER.get(), ModBlocks.ELITE_CENTRIFUGE_CONTROLLER.get())));
+
+    public static final RegistryEntry<BlockEntityType<com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryStorageBlockEntity>> APIARY_STORAGE_ENTITY = BLOCK_ENTITY_TYPES.register("apiary_storage", () -> build(BlockEntityType.Builder
+            .of(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryStorageBlockEntity::new, ModBlocks.APIARY_STORAGE.get())));
+    public static final RegistryEntry<BlockEntityType<com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryBreederBlockEntity>> APIARY_BREEDER_ENTITY = BLOCK_ENTITY_TYPES.register("apiary_breeder", () -> build(BlockEntityType.Builder
+            .of(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryBreederBlockEntity::new, ModBlocks.APIARY_BREEDER.get())));
 
     public static final RegistryEntry<BlockEntityType<HoneyGeneratorBlockEntity>> HONEY_GENERATOR_ENTITY = BLOCK_ENTITY_TYPES.register("honey_generator", () -> build(BlockEntityType.Builder
             .of(HoneyGeneratorBlockEntity::new, ModBlocks.HONEY_GENERATOR.get())));

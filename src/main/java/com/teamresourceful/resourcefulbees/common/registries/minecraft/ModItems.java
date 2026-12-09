@@ -167,6 +167,17 @@ public final class ModItems {
     public static final RegistryEntry<Item> HONEY_DIPPER = ITEMS.register("honey_dipper", () -> new HoneyDipperItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryEntry<Item> BEE_JAR = ITEMS.register("bee_jar", () -> new BeeJarItem(new Item.Properties().stacksTo(16)));
+
+    // walk-in apiary parts and upgrades (1.16)
+    public static final RegistryEntry<Item> APIARY_STORAGE_ITEM = ITEMS.register("apiary_storage", () -> new BlockItem(ModBlocks.APIARY_STORAGE.get(), new Item.Properties()));
+    public static final RegistryEntry<Item> APIARY_BREEDER_ITEM = ITEMS.register("apiary_breeder", () -> new BlockItem(ModBlocks.APIARY_BREEDER.get(), new Item.Properties()));
+    public static final RegistryEntry<Item> IRON_STORAGE_UPGRADE = ITEMS.register("iron_storage_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.STORAGE, 27));
+    public static final RegistryEntry<Item> GOLD_STORAGE_UPGRADE = ITEMS.register("gold_storage_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.STORAGE, 54));
+    public static final RegistryEntry<Item> DIAMOND_STORAGE_UPGRADE = ITEMS.register("diamond_storage_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.STORAGE, 81));
+    public static final RegistryEntry<Item> EMERALD_STORAGE_UPGRADE = ITEMS.register("emerald_storage_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.STORAGE, 108));
+    public static final RegistryEntry<Item> NETHERITE_STORAGE_UPGRADE = ITEMS.register("netherite_storage_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16).fireResistant(), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.STORAGE, 216));
+    public static final RegistryEntry<Item> APIARY_BREEDER_UPGRADE = ITEMS.register("apiary_breeder_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.BREEDER, 1));
+    public static final RegistryEntry<Item> APIARY_BREED_TIME_UPGRADE = ITEMS.register("apiary_breed_time_upgrade", () -> new com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem(new Item.Properties().stacksTo(16), com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryUpgradeItem.Kind.BREED_TIME, 300));
     public static final RegistryEntry<Item> POLLEN_SPREADER_FAN = ITEMS.register("pollen_spreader_fan", () -> new BlockItem(ModBlocks.POLLEN_SPREADER_FAN.get(), new Item.Properties()));
     public static final RegistryEntry<Item> POLLEN_SPREADER = ITEMS.register("pollen_spreader", () -> new BlockItem(ModBlocks.POLLEN_SPREADER.get(), new Item.Properties()));
     public static final RegistryEntry<Item> MUTATED_POLLEN = ITEMS.register("mutated_pollen", () -> new MutatedPollenItem(new Item.Properties()));
@@ -213,6 +224,10 @@ public final class ModItems {
     public static final RegistryEntry<Item> SOLIDIFICATION_CHAMBER_ITEM = ITEMS.register("solidification_chamber", () -> new BlockItem(ModBlocks.SOLIDIFICATION_CHAMBER.get(), new Item.Properties()));
     public static final RegistryEntry<Item> CENTRIFUGE_CRANK = ITEMS.register("centrifuge_crank", () -> new CrankItem(ModBlocks.CENTRIFUGE_CRANK.get(), new Item.Properties()));
     public static final RegistryEntry<Item> CENTRIFUGE = ITEMS.register("centrifuge", () -> new ManualCentrifugeItem(ModBlocks.BASIC_CENTRIFUGE.get(), new Item.Properties()));
+    public static final RegistryEntry<Item> CENTRIFUGE_CASING = ITEMS.register("centrifuge_casing", () -> new BlockItem(ModBlocks.CENTRIFUGE_CASING.get(), new Item.Properties()));
+    public static final RegistryEntry<Item> CENTRIFUGE_CONTROLLER = ITEMS.register("centrifuge_controller", () -> new BlockItem(ModBlocks.CENTRIFUGE_CONTROLLER.get(), new Item.Properties()));
+    public static final RegistryEntry<Item> ELITE_CENTRIFUGE_CASING = ITEMS.register("elite_centrifuge_casing", () -> new BlockItem(ModBlocks.ELITE_CENTRIFUGE_CASING.get(), new Item.Properties().fireResistant()));
+    public static final RegistryEntry<Item> ELITE_CENTRIFUGE_CONTROLLER = ITEMS.register("elite_centrifuge_controller", () -> new BlockItem(ModBlocks.ELITE_CENTRIFUGE_CONTROLLER.get(), new Item.Properties().fireResistant()));
     public static final RegistryEntry<Item> HONEY_GENERATOR_ITEM = ITEMS.register("honey_generator", () -> new BlockItem(ModBlocks.HONEY_GENERATOR.get(), new Item.Properties()));
     //endregion
 

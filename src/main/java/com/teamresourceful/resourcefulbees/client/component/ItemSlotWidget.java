@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-public class ItemSlotWidget implements Renderable {
+public class ItemSlotWidget implements Renderable, net.minecraft.client.gui.components.events.GuiEventListener, net.minecraft.client.gui.narration.NarratableEntry {
 
     public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/beepedia/list_button.png");
 
@@ -34,8 +34,33 @@ public class ItemSlotWidget implements Renderable {
         graphics.renderItem(this.stack, this.x + 2, this.y + 2);
 
         if (mouseX >= this.x && mouseX <= this.x + 20 && mouseY >= this.y && mouseY <= this.y + 20 && this.tooltip) {
-            ScreenUtils.setTooltip(stack.getHoverName());
+            ScreenUtils.setTooltip(com.teamresourceful.resourcefulbees.client.util.JeiBridge.withHint(java.util.List.of(stack.getHoverName())));
         }
     }
 
+
+    // Port addition: clicking the slot opens JEI (left: recipes, right: uses) when JEI is installed.
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        return isMouseOver(mouseX, mouseY) && com.teamresourceful.resourcefulbees.client.util.JeiBridge.showItem(this.stack, button);
+    }
+
+    @Override
+    public boolean isMouseOver(double mouseX, double mouseY) {
+        return mouseX >= this.x && mouseX <= this.x + 20 && mouseY >= this.y && mouseY <= this.y + 20;
+    }
+
+    private boolean focused;
+
+    @Override
+    public void setFocused(boolean focused) { this.focused = focused; }
+
+    @Override
+    public boolean isFocused() { return this.focused; }
+
+    @Override
+    public @NotNull NarrationPriority narrationPriority() { return NarrationPriority.NONE; }
+
+    @Override
+    public void updateNarration(@NotNull net.minecraft.client.gui.narration.NarrationElementOutput output) {}
 }

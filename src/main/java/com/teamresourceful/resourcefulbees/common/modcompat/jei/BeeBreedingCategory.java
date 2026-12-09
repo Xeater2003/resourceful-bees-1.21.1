@@ -56,19 +56,28 @@ public class BeeBreedingCategory extends BaseCategory<BeeBreedingCategory.Breedi
                 .setSlotName("output_item");
 
         recipe.parent1.displayEntity().flatMap(EntityType::byString)
-                .ifPresent(entityType -> builder.addSlot(RecipeIngredientRole.OUTPUT, 56, 30)
-                        .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
-                        .setSlotName("parent_1_entity_display"));
+                .ifPresent(entityType -> {
+                    builder.addSlot(RecipeIngredientRole.INPUT, 56, 30)
+                            .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
+                            .setSlotName("parent_1_entity_display");
+                    JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, entityType);
+                });
 
         recipe.parent2.displayEntity().flatMap(EntityType::byString)
-                .ifPresent(entityType -> builder.addSlot(RecipeIngredientRole.OUTPUT, 56, 102)
-                        .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
-                        .setSlotName("parent_2_entity_display"));
+                .ifPresent(entityType -> {
+                    builder.addSlot(RecipeIngredientRole.INPUT, 56, 102)
+                            .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
+                            .setSlotName("parent_2_entity_display");
+                    JEICompat.addSpawnEgg(builder, RecipeIngredientRole.INPUT, entityType);
+                });
 
         recipe.output.displayEntity().flatMap(EntityType::byString)
-                .ifPresent(entityType -> builder.addSlot(RecipeIngredientRole.OUTPUT, 138, 67)
-                        .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
-                        .setSlotName("output_entity"));
+                .ifPresent(entityType -> {
+                    builder.addSlot(RecipeIngredientRole.OUTPUT, 138, 67)
+                            .addIngredient(JEICompat.ENTITY_INGREDIENT, new EntityIngredient(entityType, 45f))
+                            .setSlotName("output_entity");
+                    JEICompat.addSpawnEgg(builder, RecipeIngredientRole.OUTPUT, entityType);
+                });
 
     }
 

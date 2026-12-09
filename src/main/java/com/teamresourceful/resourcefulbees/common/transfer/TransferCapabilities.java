@@ -47,6 +47,29 @@ public final class TransferCapabilities {
             });
         }
 
+        // the multiblock centrifuge: every part of an assembled one reaches the controller's machine
+        for (var type : java.util.List.of(ModBlockEntityTypes.CENTRIFUGE_CASING_ENTITY.get(), ModBlockEntityTypes.CENTRIFUGE_CONTROLLER_ENTITY.get())) {
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (part, side) -> {
+                var machine = ((com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugePartEntity) part).machine();
+                return machine == null ? null : machine.getAutomationHandler();
+            });
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (part, side) -> {
+                var machine = ((com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugePartEntity) part).machine();
+                return machine == null ? null : machine.getFluidTanks();
+            });
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (part, side) -> {
+                var machine = ((com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.CentrifugePartEntity) part).machine();
+                return machine == null ? null : machine.getEnergy();
+            });
+        }
+
+        // the walk-in apiary: jars in and out of the apiary, combs out of the storage, bees and food into breeders
+        for (var type : ModBlockEntityTypes.APIARIES_ENTITIES()) {
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (apiary, side) -> ((com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity) apiary).getAutomationHandler());
+        }
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntityTypes.APIARY_STORAGE_ENTITY.get(), (storage, side) -> storage.getAutomationHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntityTypes.APIARY_BREEDER_ENTITY.get(), (breeder, side) -> breeder.getAutomationHandler());
+
         // NeoForge only adds the bucket fluid handler to the vanilla BucketItem class itself
         Item[] buckets = ModItems.HONEY_BUCKET_ITEMS.boundStream().toArray(Item[]::new);
         if (buckets.length > 0) {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "rbees_common:storage_blocks/honeycombs"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "CHC",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "resourcefulbees:apiary_storage"
+  }
+}

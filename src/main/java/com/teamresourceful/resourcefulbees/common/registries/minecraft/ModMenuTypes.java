@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefulbees.common.multiblock.centrifuge.MultiblockCentrifugeMenu;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.menus.*;
 import com.teamresourceful.resourcefulbees.common.menus.content.PositionContent;
@@ -18,6 +19,12 @@ public class ModMenuTypes {
             () -> MenuContentHelper.create(FakeFlowerMenu::new, PositionContent.SERIALIZER));
     public static final RegistryEntry<MenuType<ApiaryMenu>> APIARY = MENUS.register("apiary",
             () -> MenuContentHelper.create(ApiaryMenu::new, PositionContent.SERIALIZER));
+    public static final RegistryEntry<MenuType<com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiarySetupMenu>> APIARY_SETUP = MENUS.register("apiary_setup",
+            () -> MenuContentHelper.create(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiarySetupMenu::new, PositionContent.SERIALIZER));
+    public static final RegistryEntry<MenuType<com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryStorageMenu>> APIARY_STORAGE = MENUS.register("apiary_storage",
+            () -> MenuContentHelper.create(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryStorageMenu::new, com.teamresourceful.resourcefulbees.common.multiblock.apiary.SizedContent.SERIALIZER));
+    public static final RegistryEntry<MenuType<com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryBreederMenu>> APIARY_BREEDER = MENUS.register("apiary_breeder",
+            () -> MenuContentHelper.create(com.teamresourceful.resourcefulbees.common.multiblock.apiary.ApiaryBreederMenu::new, com.teamresourceful.resourcefulbees.common.multiblock.apiary.SizedContent.SERIALIZER));
     public static final RegistryEntry<MenuType<BreederMenu>> BREEDER = MENUS.register("breeder",
             () -> MenuContentHelper.create(BreederMenu::new, PositionContent.SERIALIZER));
     public static final RegistryEntry<MenuType<EnderBeeconMenu>> ENDER_BEECON = MENUS.register("ender_beecon", () -> MenuContentHelper
@@ -28,6 +35,8 @@ public class ModMenuTypes {
             .create(SolidificationChamberMenu::new, PositionContent.SERIALIZER));
     public static final RegistryEntry<MenuType<CentrifugeMenu>> CENTRIFUGE = MENUS.register("centrifuge", () -> MenuContentHelper
             .create(CentrifugeMenu::new, PositionContent.SERIALIZER));
+    public static final RegistryEntry<MenuType<MultiblockCentrifugeMenu>> MULTIBLOCK_CENTRIFUGE = MENUS.register("multiblock_centrifuge", () -> MenuContentHelper
+            .create(MultiblockCentrifugeMenu::new, PositionContent.SERIALIZER));
     public static final RegistryEntry<MenuType<HoneyGeneratorMenu>> HONEY_GENERATOR = MENUS.register("honey_generator", () -> MenuContentHelper
             .create(HoneyGeneratorMenu::new, PositionContent.SERIALIZER));
 }

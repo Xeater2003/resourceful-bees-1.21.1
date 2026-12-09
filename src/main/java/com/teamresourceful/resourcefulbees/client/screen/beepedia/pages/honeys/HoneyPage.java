@@ -40,7 +40,7 @@ public class HoneyPage extends HistoryScreen {
 
     @Override
     protected void init() {
-        addRenderableOnly(new ItemSlotWidget(2, 0, this.honeyBottle));
+        addRenderableWidget(new ItemSlotWidget(2, 0, this.honeyBottle));
         SelectionList<ListEntry> list = addRenderableOnly(new SelectionList<>(1, 22, 182, 140, 20, ignored -> {}));
         list.updateEntries(this.data.getBottleData().food().effects().stream().map(EffectEntry::new).toList());
     }
