@@ -59,7 +59,7 @@ public class EffectEntry extends BaseListEntry {
             Font font = instance.font;
             MobEffectTextureManager textureManager = instance.getMobEffectTextures();
 
-            TextureAtlasSprite sprite = textureManager.get(Holder.direct(this.effect));
+            TextureAtlasSprite sprite = textureManager.get(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(this.effect));
             graphics.blit(2, 1, 0, 18, 18, sprite);
             graphics.blit(SLOT_TEXTURE, 1, 0, 0, 0, 20, 20, 20, 60);
 

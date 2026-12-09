@@ -47,6 +47,7 @@ public final class ItemGroupResourcefulBees {
                 list.add(new ItemStack(ModItems.SMOKERCAN.get()));
                 list.add(new ItemStack(ModItems.WAX.get()));
                 list.add(new ItemStack(ModItems.WAX_BLOCK_ITEM.get()));
+                list.add(new ItemStack(ModItems.HONEY_BUCKET.get()));
                 list.add(new ItemStack(ModItems.GOLD_FLOWER_ITEM.get()));
 
                 list.add(new ItemStack(ModItems.FLOW_HIVE.get()));

@@ -33,7 +33,7 @@ public class BeeconEffectWidget extends AbstractWidget {
         super(x, y, 88, 22, BeeconTranslations.BEECON_EFFECT_BUTTON);
         this.tile = tile;
         this.effect = effect;
-        this.effectSprite = Minecraft.getInstance().getMobEffectTextures().get(Holder.direct(effect));
+        this.effectSprite = Minecraft.getInstance().getMobEffectTextures().get(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
     }
 
     public boolean isSelected() {
@@ -60,11 +60,18 @@ public class BeeconEffectWidget extends AbstractWidget {
     public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float pPartialTicks) {
         Minecraft mc = Minecraft.getInstance();
         graphics.blit(this.getX() + 2, this.getY() + 2, 0, 18, 18, this.effectSprite);
-        graphics.drawString(mc.font, Component.literal("x" + tile.getEffectValue(effect)), this.getX() + 24, this.getY() + 6, 14737632);
+        // Port change: show the whole mB/s this effect costs at the current range instead of the raw formula weight ("x2.5").
+        graphics.drawString(mc.font, Component.literal("+" + tile.getEffectCost(effect, tile.getRange())), this.getX() + 24, this.getY() + 6, 14737632);
 
         boolean buttonHover = MathUtils.inRangeInclusive(mouseX, getX() + 60, getX() + 85) && MathUtils.inRangeInclusive(mouseY, getY() + 4, getY() + 19);
 
         graphics.blit(BACKGROUND, getX() + 59, getY() + 3, isSelected() ? 0 : 26, buttonHover ? 216 : 200, 26, 16);
+
+        if (MathUtils.inRangeInclusive(mouseX, getX() + 24, getX() + 56) && MathUtils.inRangeInclusive(mouseY, getY() + 4, getY() + 19)) {
+            ScreenUtils.setTooltip(java.util.List.of(
+                    Component.literal("Costs " + tile.getEffectCost(effect, tile.getRange()) + " mB/s at range " + tile.getRange()),
+                    Component.literal("Plus " + tile.getBaseCost(tile.getRange()) + " mB/s base while any effect is on").withStyle(net.minecraft.ChatFormatting.GRAY)));
+        }
 
         if (buttonHover) {
             ScreenUtils.setTooltip(this.selected ? BeeconTranslations.EFFECT_ACTIVE : BeeconTranslations.EFFECT_INACTIVE);

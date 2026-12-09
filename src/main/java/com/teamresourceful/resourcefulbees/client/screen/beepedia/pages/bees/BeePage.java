@@ -32,7 +32,7 @@ public class BeePage extends SubdividedScreen {
     private final Entity bee;
 
     public BeePage(CustomBeeData data, Consumer<Trait> traitOpener) {
-        super(CommonComponents.EMPTY, 186, 163, 0, 51, screen -> new InfoPage());
+        super(CommonComponents.EMPTY, 186, 163, 0, 51, screen -> new InfoPage(data));
         this.data = data;
         this.traitOpener = traitOpener;
         Level level = Minecraft.getInstance().level;
@@ -42,7 +42,7 @@ public class BeePage extends SubdividedScreen {
     @Override
     protected void init() {
         int x = 50;
-        addRenderableWidget(new SlotButton(x, 25, BeepediaTextures.BOOK, () -> false, () -> {}))
+        addRenderableWidget(new SlotButton(x, 25, BeepediaTextures.BOOK, () -> false, () -> this.setSubScreen(new InfoPage(this.data))))
                 .setTooltipProvider(() -> List.of(BeepediaTranslations.Info.TITLE));
         if (this.data.getTraitData().hasTraits()) {
             x+=22;
@@ -54,7 +54,7 @@ public class BeePage extends SubdividedScreen {
         if (honeycomb.isPresent()) {
             x+=22;
             addRenderableWidget(new SlotButton(x, 25, BeepediaTextures.HONEYCOMB, () -> false,
-                    () -> this.setSubScreen(new HoneycombPage(honeycomb.get()))))
+                    () -> this.setSubScreen(new HoneycombPage(honeycomb.get(), data.getCoreData().maxTimeInHive()))))
                     .setTooltipProvider(() -> List.of(BeepediaTranslations.Honeycombs.TITLE));
         }
 

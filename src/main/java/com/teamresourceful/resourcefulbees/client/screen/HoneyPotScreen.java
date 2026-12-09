@@ -27,7 +27,6 @@ public class HoneyPotScreen extends AbstractContainerScreen<HoneyPotMenu> {
 
     @Override
     protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-        this.renderBackground(graphics, x, y, partialTicks);
 
         if (this.minecraft == null) return;
         graphics.blit(BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);

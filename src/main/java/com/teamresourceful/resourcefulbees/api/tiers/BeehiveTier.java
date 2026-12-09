@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 
 public record BeehiveTier(ResourceLocation id, int maxBees, int maxCombs, double timeModifier, Supplier<Collection<Item>> displayItems) {
 
-    private static final Map<ResourceLocation, BeehiveTier> TIERS = new HashMap<>();
+    private static final Map<ResourceLocation, BeehiveTier> TIERS = new java.util.LinkedHashMap<>(); // insertion order = T1..T4 for display
     public static final Codec<BeehiveTier> CODEC = ResourceLocation.CODEC.comapFlatMap(BeehiveTier::get, BeehiveTier::id);
 
     public BeehiveTier {

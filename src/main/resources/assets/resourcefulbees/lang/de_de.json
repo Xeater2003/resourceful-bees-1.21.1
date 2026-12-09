@@ -82,7 +82,7 @@
 	"block.resourcefulbees.honey_generator": "Honig Generator",
 	"block.resourcefulbees.beehive.tooltip.max_bees": "Maximale Bienen: %s",
 	"block.resourcefulbees.beehive.tooltip.max_combs": "Maximale Bienenwaben: %s",
-	"block.resourcefulbees.beehive.tooltip.hive_time": "Bienen Nest Zeit Modifikation: %s%s%%",
+	"block.resourcefulbees.beehive.tooltip.hive_time": "Bienen Nest Zeit Modifikation: %s%%",
 	"block.resourcefulbees.beehive.tooltip.unique_bees": "EINZIGARTIG",
 	"block.resourcefulbees.apiary.tooltip.output_type": "Output Typ: %s",
 	"block.resourcefulbees.apiary.tooltip.output_quantity": "Output Menge: %s",

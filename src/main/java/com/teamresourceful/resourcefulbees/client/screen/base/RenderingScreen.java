@@ -11,6 +11,10 @@ import java.util.List;
 
 public class RenderingScreen extends Screen {
 
+    // 1.21: Screen.render draws the world background; nested Beepedia pages must not (they have no minecraft field).
+    @Override
+    public void renderBackground(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {}
+
     private final List<Renderable> renderables = new ArrayList<>();
 
     protected RenderingScreen(Component component) {

@@ -23,11 +23,14 @@ public class HoneycombEntry extends BaseListEntry {
     private final CycleableList<ItemStack> hives;
     private final ItemStack honeycomb;
     private final boolean apiary;
+    private final String time;
 
-    public HoneycombEntry(CycleableList<ItemStack> hives, ItemStack honeycomb, boolean apiary) {
+    /** @param time how long the bee stays in this hive tier, drawn over the arrow (port addition); may be empty */
+    public HoneycombEntry(CycleableList<ItemStack> hives, ItemStack honeycomb, boolean apiary, String time) {
         this.hives = hives;
         this.honeycomb = honeycomb;
         this.apiary = apiary;
+        this.time = time;
     }
 
     @Override
@@ -35,7 +38,10 @@ public class HoneycombEntry extends BaseListEntry {
         boolean slotHovered = false;
         if (hovered) {
             if (MathUtils.inRangeInclusive(mouseX, left, left + 20)) {
-                ScreenUtils.setTooltip(this.hives.getSelected().getHoverName());
+                // Port change: show the full item tooltip so nest/apiary tier stats (bees, combs, speed) are visible.
+                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                ScreenUtils.setTooltip(this.hives.getSelected().getTooltipLines(
+                        net.minecraft.world.item.Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL));
                 slotHovered = true;
             } else if (MathUtils.inRangeInclusive(mouseX, left + 75, left + 95)) {
                 ScreenUtils.setTooltip(this.honeycomb.getHoverName());
@@ -53,8 +59,18 @@ public class HoneycombEntry extends BaseListEntry {
             graphics.blit(SLOT_TEXTURE, 75, 2, 0, slotHovered ? 20 : 0, 20, 20, 20, 60);
             graphics.renderItem(this.honeycomb, 77, 4);
 
+            if (!this.time.isEmpty()) {
+                Font font = Minecraft.getInstance().font;
+                try (var timeStack = new CloseablePoseStack(graphics)) {
+                    timeStack.translate(49, 2, 0);
+                    timeStack.scale(0.75f, 0.75f, 1f);
+                    graphics.drawString(font, this.time, -font.width(this.time) / 2, 0, 0xFFFFFF, false);
+                }
+            }
+
             if (this.honeycomb.getCount() != 1) {
-                ignored.translate(0, 0, 1000);
+                // Port fix: was z 1000, which drew the count over tooltips; 200 is vanilla's item-count depth.
+                ignored.translate(0, 0, 200);
                 String s = String.valueOf(this.honeycomb.getCount());
                 Font font = Minecraft.getInstance().font;
                 graphics.drawString(font, s, 93 - font.width(s), 21 - font.lineHeight, 0xffffff);

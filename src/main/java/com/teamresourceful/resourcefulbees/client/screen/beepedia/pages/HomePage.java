@@ -24,6 +24,10 @@ import java.util.Optional;
 
 public class HomePage extends Screen {
 
+    // 1.21: Screen.render draws the world background; nested Beepedia pages must not (they have no minecraft field).
+    @Override
+    public void renderBackground(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {}
+
     public static final ResourceLocation LOGO = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/beepedia/logo.png");
 
     private final CycleableList<Entity> bees;

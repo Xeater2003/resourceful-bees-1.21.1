@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "inspirations"
@@ -13,6 +13,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "resourcefulbees:honey_fluid_bucket"
+    "id": "resourcefulbees:honey_bucket"
   }
 }

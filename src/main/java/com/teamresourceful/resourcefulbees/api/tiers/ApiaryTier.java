@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 
 public record ApiaryTier(ResourceLocation id, int maxBees, double timeMod, Supplier<ApiaryOutputType> outputType, IntSupplier outputAmount, Supplier<BlockEntityType<? extends BlockEntity>> blockEntity, Supplier<? extends Item> item) {
 
-    private static final Map<ResourceLocation, ApiaryTier> TIERS = new HashMap<>();
+    private static final Map<ResourceLocation, ApiaryTier> TIERS = new java.util.LinkedHashMap<>(); // insertion order = T1..T4 for display
     public static final Codec<ApiaryTier> CODEC = ResourceLocation.CODEC.comapFlatMap(ApiaryTier::get, ApiaryTier::id);
 
     public ApiaryTier {

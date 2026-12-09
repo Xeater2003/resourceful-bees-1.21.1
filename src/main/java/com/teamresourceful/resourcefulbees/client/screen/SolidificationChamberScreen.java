@@ -49,7 +49,6 @@ public class SolidificationChamberScreen extends AbstractContainerScreen<Solidif
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
         if (this.tileEntity != null) {
-            this.renderBackground(graphics, mouseX, mouseY, partialTicks);
             super.render(graphics, mouseX, mouseY, partialTicks);
             this.renderProgressBar(graphics);
             this.renderTooltip(graphics, mouseX, mouseY);

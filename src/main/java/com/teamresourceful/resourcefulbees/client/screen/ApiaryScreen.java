@@ -50,7 +50,6 @@ public class ApiaryScreen extends AbstractContainerScreen<ApiaryMenu> {
             } else {
                 beeIndexOffset = 0;
             }
-            this.renderBackground(graphics, mouseX, mouseY, partialTicks);
             super.render(graphics, mouseX, mouseY, partialTicks);
             this.renderTooltip(graphics, mouseX, mouseY);
             int l = this.leftPos + 5;

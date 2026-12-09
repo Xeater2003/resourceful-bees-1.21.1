@@ -43,7 +43,7 @@ public interface SyncableGUI extends MenuProvider {
      */
     default void sendToPlayer(ServerPlayer player) {
         if (getLvl() == null || getLvl().isClientSide) return;
-        //todo NetworkHandler.CHANNEL.sendToPlayer(new SyncGuiPacket(this), player);
+        com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToPlayer(new com.teamresourceful.resourcefulbees.common.networking.packets.server.SyncGuiPacket(getBlkPos(), getSyncData()), player);
     }
 
     /**
@@ -51,7 +51,7 @@ public interface SyncableGUI extends MenuProvider {
      */
     default void sendToPlayersTrackingChunk(){
         if (getLvl() == null || getLvl().isClientSide) return;
-        //todo NetworkHandler.CHANNEL.sendToAllLoaded(new SyncGuiPacket(this), getLvl(), getBlkPos());
+        com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToAllLoaded(new com.teamresourceful.resourcefulbees.common.networking.packets.server.SyncGuiPacket(getBlkPos(), getSyncData()), getLvl(), getBlkPos());
     }
 
     /**
@@ -60,7 +60,7 @@ public interface SyncableGUI extends MenuProvider {
      */
     default void sendToPlayersInRange(double range){
         if (getLvl() == null || getLvl().isClientSide) return;
-        //todo NetworkHandler.CHANNEL.sendToPlayersInRange(new SyncGuiPacket(this), getLvl(), getBlkPos(), range);
+        com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToPlayersInRange(new com.teamresourceful.resourcefulbees.common.networking.packets.server.SyncGuiPacket(getBlkPos(), getSyncData()), getLvl(), getBlkPos(), range);
     }
 
     /**
@@ -69,7 +69,7 @@ public interface SyncableGUI extends MenuProvider {
      */
     default void sendToListeningPlayers() {
         if (getLvl() == null || getLvl().isClientSide) return;
-        //todo NetworkHandler.CHANNEL.sendToPlayers(new SyncGuiPacket(this), getListeners());
+        com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToPlayers(new com.teamresourceful.resourcefulbees.common.networking.packets.server.SyncGuiPacket(getBlkPos(), getSyncData()), getListeners());
     }
 
     default void addListeningPlayer(@NotNull ServerPlayer player) {

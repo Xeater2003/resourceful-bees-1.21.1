@@ -63,6 +63,7 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
 
     private Set<MobEffect> effects = new LinkedHashSet<>();
     private int range = 10;
+    private double drainRemainder = 0;
 
     public EnderBeeconBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.ENDER_BEECON_TILE_ENTITY.get(), pos, state);
@@ -135,12 +136,17 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
 
         // do drain tank
         if (this.doEffects()) {
-            FluidHolder holder = this.getFluid().copyWithAmount(this.getDrain());
-            this.tank.internalExtract(holder, false);
+            // Port change: the drain is priced in whole mB per second; spread it over the 20 ticks and carry the remainder.
+            this.drainRemainder += this.getDrain() / 20.0;
+            int amount = (int) this.drainRemainder;
+            if (amount > 0) {
+                this.drainRemainder -= amount;
+                this.tank.internalExtract(this.getFluid().copyWithAmount(amount), false);
+            }
         }
 
         // give effects
-        if (level.getGameTime() % 80L == 0L && !this.tank.isEmpty()) {
+        if (level.getGameTime() % 80L == 0L && this.isRunning() && !this.tank.isEmpty()) {
             List<Bee> bees = level.getEntitiesOfClass(Bee.class, getEffectBox(level, pos, this.range));
             bees.stream().filter(CustomBeeEntity.class::isInstance).map(CustomBeeEntity.class::cast).forEach(CustomBeeEntity::setDisruptorInRange);
             this.effects
@@ -217,7 +223,13 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
     }
 
     public boolean doEffects() {
-        return !tank.isEmpty() && !effects.isEmpty();
+        return isRunning() && !tank.isEmpty() && !effects.isEmpty();
+    }
+
+    /** Port change: the beam button is the Beecon's on/off switch. Beam off pauses draining, effects and ambient sound. */
+    public boolean isRunning() {
+        BlockState state = getBlockState();
+        return !state.hasProperty(EnderBeeconBlock.BEAM) || state.getValue(EnderBeeconBlock.BEAM);
     }
 
     public void handleBeeconUpdate(Option option, int value) {
@@ -245,12 +257,33 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
     }
 
     public int getDrain() {
-        double base = EnderBeeconConfig.beeconBaseDrain;
-        for (MobEffect e : effects) {
-            base += getEffectValue(e);
-        }
-        base = (base * (range * EnderBeeconConfig.beeconRangeMultiplier * 0.10d));
-        return (int) base;
+        return getDrain(effects, range);
+    }
+
+    // Port change: 1.20 drained (base + weights) * rangeFactor mB per tick, truncated, so one effect at range 10 was
+    // free and the screen needed decimals to explain the price. Prices are now whole mB per SECOND: the same formula
+    // times 20, each part rounded on its own, so an effect's cost never depends on the others and the total is
+    // base + active effects (within rounding of 1.20's untruncated rate).
+    private static double perSecond(double weight, int atRange) {
+        return weight * atRange * EnderBeeconConfig.beeconRangeMultiplier * 0.10d * 20d;
+    }
+
+    /** Total drain in mB per second. */
+    public int getDrain(Set<MobEffect> active, int atRange) {
+        if (active.isEmpty()) return 0;
+        int total = getBaseCost(atRange);
+        for (MobEffect e : active) total += getEffectCost(e, atRange);
+        return total;
+    }
+
+    /** Whole mB/s charged while at least one effect is on. */
+    public int getBaseCost(int atRange) {
+        return Math.max(1, (int) Math.round(perSecond(EnderBeeconConfig.beeconBaseDrain, atRange)));
+    }
+
+    /** Whole mB/s this effect adds at the given range; independent of the other effects. */
+    public int getEffectCost(MobEffect effect, int atRange) {
+        return Math.max(1, (int) Math.round(perSecond(getEffectValue(effect), atRange)));
     }
 
     public boolean hasEffect(MobEffect effect) {
@@ -282,9 +315,9 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
 
     public double getEffectValue(MobEffect effect) {
         if (ModEffects.CALMING.get().equals(effect)) return EnderBeeconConfig.beeconCalmingValue;
-        else if (MobEffects.WATER_BREATHING.equals(effect)) return EnderBeeconConfig.beeconWaterBreathingValue;
-        else if (MobEffects.FIRE_RESISTANCE.equals(effect)) return EnderBeeconConfig.beeconFireResistanceValue;
-        else if (MobEffects.REGENERATION.equals(effect)) return EnderBeeconConfig.beeconRegenerationValue;
+        else if (MobEffects.WATER_BREATHING.value().equals(effect)) return EnderBeeconConfig.beeconWaterBreathingValue;
+        else if (MobEffects.FIRE_RESISTANCE.value().equals(effect)) return EnderBeeconConfig.beeconFireResistanceValue;
+        else if (MobEffects.REGENERATION.value().equals(effect)) return EnderBeeconConfig.beeconRegenerationValue;
 
         ModConstants.LOGGER.error("Effect {} does not have an effect value", effect.getDescriptionId());
         return 1D;

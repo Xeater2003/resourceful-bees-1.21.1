@@ -16,6 +16,6 @@ public interface HoneyBottleEffectData {
     float chance();
 
     default MobEffectInstance getInstance() {
-        return new MobEffectInstance(Holder.direct(effect().get()), duration(), strength());
+        return new MobEffectInstance(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect().get()), duration(), strength());
     }
 }

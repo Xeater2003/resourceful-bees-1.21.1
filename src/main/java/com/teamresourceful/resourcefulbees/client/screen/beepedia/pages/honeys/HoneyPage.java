@@ -23,6 +23,10 @@ import static com.teamresourceful.resourcefulbees.client.screen.beepedia.pages.b
 
 public class HoneyPage extends HistoryScreen {
 
+    // 1.21: Screen.render draws the world background; nested Beepedia pages must not (they have no minecraft field).
+    @Override
+    public void renderBackground(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {}
+
     private final List<Renderable> renderables = new ArrayList<>();
 
     private final CustomHoneyData data;

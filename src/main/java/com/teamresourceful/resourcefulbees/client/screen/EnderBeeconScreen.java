@@ -55,16 +55,16 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
             @Override
             public void setSelected(boolean selected) {
                 super.setSelected(selected);
-                // TODO NetworkHandler.CHANNEL.sendToServer(new BeeconChangePacket(BeeconChangePacket.Option.SOUND, !selected, menu.getEntity().getBlockPos()));
+                com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToServer(new com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket(com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket.Option.SOUND, selected ? 0 : 1, menu.getEntity().getBlockPos()));
             }
-        });
+        }).setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.resourcefulbees.beecon.button.sound")));
         addRenderableWidget(new BasicImageButton(leftPos+132, topPos+84, 92, 200, state.hasProperty(EnderBeeconBlock.BEAM) && !state.getValue(EnderBeeconBlock.BEAM), BACKGROUND) {
             @Override
             public void setSelected(boolean selected) {
                 super.setSelected(selected);
-                //TODO NetworkHandler.CHANNEL.sendToServer(new BeeconChangePacket(BeeconChangePacket.Option.BEAM, !selected, menu.getEntity().getBlockPos()));
+                com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToServer(new com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket(com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket.Option.BEAM, selected ? 0 : 1, menu.getEntity().getBlockPos()));
             }
-        });
+        }).setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.resourcefulbees.beecon.button.beam")));
         addRenderableWidget(new RangeSlider(leftPos + 155, topPos + 84, (menu.getEntity().getRange() - 10f) / 40f));
     }
 
@@ -72,7 +72,6 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
     protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
         if (tileEntity != null) {
             graphics.blit(BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
-            graphics.blit(BACKGROUND, this.leftPos+100, this.topPos+17, 138, 200, 6, 27);
         }
         drawButtons();
     }
@@ -97,7 +96,7 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
         graphics.drawString(font, BeeconTranslations.ACTIVE_LABEL, 110, 20, 14737632);
         graphics.drawString(font, tileEntity.doEffects() ? "Yes" : "No", 160, 20, tileEntity.doEffects() ? 47104 : 12320768);
         graphics.drawString(font, BeeconTranslations.DRAIN_LABEL, 110, 32, 14737632);
-        graphics.drawString(font, tileEntity.getDrain() + " mb/t", 141, 32, 16751628);
+        graphics.drawString(font, (tileEntity.isRunning() ? tileEntity.getDrain() : 0) + " mB/s", 141, 32, 16751628);
         graphics.drawString(font, BeeconTranslations.RANGE_LABEL, 110, 44, 14737632);
         graphics.drawString(font, tileEntity.getRange() + " blocks", 145, 44, 34815);
         //TODO FLUID SHIT
@@ -111,7 +110,6 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
 
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        this.renderBackground(graphics, mouseX, mouseY, partialTicks);
         super.render(graphics, mouseX, mouseY, partialTicks);
         this.renderTooltip(graphics, mouseX, mouseY);
         for (BeeconEffectWidget widget : this.powerButtons) {
@@ -145,7 +143,7 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
         @Override
         protected void applyValue() {
             int range = (int)(value * 40)+10;
-            //TODO NetworkHandler.CHANNEL.sendToServer(new BeeconChangePacket(BeeconChangePacket.Option.RANGE, range, EnderBeeconScreen.this.menu.getEntity().getBlockPos()));
+            com.teamresourceful.resourcefulbees.common.networking.NetworkHandler.NETWORK.sendToServer(new com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket(com.teamresourceful.resourcefulbees.common.networking.packets.client.BeeconChangePacket.Option.RANGE, range, EnderBeeconScreen.this.menu.getEntity().getBlockPos()));
         }
     }
 }

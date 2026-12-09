@@ -20,7 +20,8 @@ public record LayerTexture(ResourceLocation texture, ResourceLocation angryTextu
 
     public static final Codec<BeeLayerTexture> CODEC = Codec.STRING.comapFlatMap(LayerTexture::readTextureLocation, BeeLayerTexture::id);
 
-    private static DataResult<BeeLayerTexture> readTextureLocation(String s) {
+    private static DataResult<BeeLayerTexture> readTextureLocation(String raw) {
+        String s = raw.replaceFirst("^/+", ""); // 1.21 rejects empty path segments; 1.20 data uses "/folder/name"
         ResourceLocation normalTexture = ResourceLocation.tryParse(ModConstants.MOD_ID + ":" + BeeConstants.ENTITY_TEXTURES_DIR + s + PNG_SUFFIX);
         ResourceLocation angryTexture = ResourceLocation.tryParse(ModConstants.MOD_ID + ":" + BeeConstants.ENTITY_TEXTURES_DIR + s + ANGRY_PNG_SUFFIX);
         return normalTexture != null && angryTexture != null

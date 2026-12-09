@@ -1,6 +1,6 @@
 {
   "type": "resourcefulbees:mutation",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
       "item": "resourcefulbees:starry_honey_block"

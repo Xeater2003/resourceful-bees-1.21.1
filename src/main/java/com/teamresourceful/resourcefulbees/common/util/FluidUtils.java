@@ -70,6 +70,34 @@ public final class FluidUtils {
         bottleAction(new ItemStack(Items.GLASS_BOTTLE), SoundEvents.BOTTLE_EMPTY, player, hand);
     }
 
+    // Port addition: buckets were bottle/pipe-only in 1.20, which leaves no way to fill machines without a pipe mod.
+    private static boolean isHoney(Fluid fluid) {
+        return fluid instanceof CustomHoneyFluid || fluid.is(ModFluidTags.HONEY);
+    }
+
+    public static void fillBucket(FluidContainer tank, Player player, InteractionHand hand) {
+        if (tank.getFluids().isEmpty()) return;
+        FluidHolder holder = tank.getFluids().get(0);
+        if (holder.isEmpty() || !isHoney(holder.getFluid())) return;
+        Item filled = holder.getFluid().getBucket();
+        if (filled == Items.AIR || holder.getFluidAmount() < FluidHooks.getBucketAmount()) return;
+
+        FluidHolder extracted = exactExtract(tank, holder.copyWithAmount(FluidHooks.getBucketAmount()));
+        if (extracted.isEmpty()) return;
+
+        bottleAction(new ItemStack(filled), SoundEvents.BUCKET_FILL, player, hand);
+    }
+
+    public static void emptyBucket(FluidContainer tank, Fluid fluid, Player player, InteractionHand hand) {
+        if (!isHoney(fluid)) return;
+        FluidHolder holder = FluidHolder.of(fluid, 1.0, null);
+        if (exactInsert(tank, holder) == 0) return;
+
+        ItemStack empty = player.getAbilities().instabuild ? player.getItemInHand(hand) : new ItemStack(Items.BUCKET);
+        if (player.getAbilities().instabuild) player.level().playSound(null, player.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+        else bottleAction(empty, SoundEvents.BUCKET_EMPTY, player, hand);
+    }
+
     private static void bottleAction(ItemStack returnStack, SoundEvent sound, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.getCount() > 1) {
@@ -113,6 +141,9 @@ public final class FluidUtils {
             fillBottle(tank, player, hand);
         } else if (item instanceof HoneyBottleItem) {
             emptyBottle(tank, player, hand);
+        } else if (item instanceof BucketItem bucket) {
+            if (bucket.content == Fluids.EMPTY) fillBucket(tank, player, hand);
+            else emptyBucket(tank, bucket.content, player, hand);
         } else if (!player.isShiftKeyDown() && !level.isClientSide() && player instanceof ServerPlayer serverPlayer && entity instanceof ContentMenuProvider<?> provider) {
             provider.openMenu(serverPlayer);
         }

@@ -1,6 +1,6 @@
 {
   "type": "interactio:item_fluid_transform",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "interactio"

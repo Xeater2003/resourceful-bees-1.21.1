@@ -70,7 +70,7 @@ public class BeepediaScreen extends SubdividedScreen {
 
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        renderBackground(graphics, mouseX, mouseY, partialTicks);
+        renderTransparentBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTicks);
     }
 
