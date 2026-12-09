@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
@@ -125,7 +126,7 @@ public class HoneyGeneratorBlockEntity extends GUISyncedBlockEntity implements I
             recipe = Optional.empty();
             validRecipe = true;
         } else if (validRecipe && recipe.isEmpty() && level != null) {
-            recipe = HoneyGenRecipe.findRecipe(level.getRecipeManager(), getFluid().getFluid(), getFluid().getCompound());
+            recipe = HoneyGenRecipe.findRecipe(level.getRecipeManager(), getFluid().getFluid(), getFluid().getCompound()).map(RecipeHolder::value);
             validRecipe = recipe.isPresent();
         }
     }

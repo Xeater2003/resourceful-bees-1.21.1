@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.recipes;
 
+import com.teamresourceful.resourcefulbees.common.recipes.base.ContainerRecipeInput;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -27,41 +29,23 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-public record BreederRecipe(ResourceLocation id, BreederPair parent1, BreederPair parent2, Optional<Ingredient> input, WeightedCollection<BreederOutput> outputs, int time) implements CodecRecipe<RecipeInput> {
+public record BreederRecipe(BreederPair parent1, BreederPair parent2, Optional<Ingredient> input, WeightedCollection<BreederOutput> outputs, int time) implements CodecRecipe<ContainerRecipeInput> {
 
     public static final Codec<WeightedCollection<BreederOutput>> RANDOM_COLLECTION_CODEC = CodecExtras.set(BreederOutput.CODEC).comapFlatMap(BreederOutput::convertToRandomCollection, BreederOutput::convertToSet);
-    public static final Codec<WeightedCollection<BreederOutput>> RANDOM_COLLECTION_NETWORK_CODEC = CodecExtras.set(BreederOutput.NETWORK_CODEC).comapFlatMap(BreederOutput::convertToRandomCollection, BreederOutput::convertToSet);
 
-    public static Codec<BreederRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-            RecordCodecBuilder.point(id),
+    public static MapCodec<BreederRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
             BreederPair.CODEC.fieldOf("parent1").forGetter(BreederRecipe::parent1),
             BreederPair.CODEC.fieldOf("parent2").forGetter(BreederRecipe::parent2),
-            IngredientCodec.CODEC.optionalFieldOf("input").forGetter(BreederRecipe::input),
+            Ingredient.CODEC.optionalFieldOf("input").forGetter(BreederRecipe::input),
             BreederRecipe.RANDOM_COLLECTION_CODEC.fieldOf("outputs").forGetter(BreederRecipe::outputs),
             Codec.intRange(100, 72000).fieldOf("time").orElse(BreederConstants.DEFAULT_BREEDER_TIME).forGetter(BreederRecipe::time)
         ).apply(instance, BreederRecipe::new));
     }
 
-    public static Codec<BreederRecipe> packetCodec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
-                BreederPair.NETWORK_CODEC.fieldOf("parent1").forGetter(BreederRecipe::parent1),
-                BreederPair.NETWORK_CODEC.fieldOf("parent2").forGetter(BreederRecipe::parent2),
-                IngredientCodec.NETWORK_CODEC.optionalFieldOf("input").forGetter(BreederRecipe::input),
-                BreederRecipe.RANDOM_COLLECTION_NETWORK_CODEC.fieldOf("outputs").forGetter(BreederRecipe::outputs),
-                Codec.intRange(100, 72000).fieldOf("time").orElse(BreederConstants.DEFAULT_BREEDER_TIME).forGetter(BreederRecipe::time)
-        ).apply(instance, BreederRecipe::new));
-    }
-
-/*    @Override
-    public boolean matches(@NotNull Container inventory, @NotNull Level level) {
-        final boolean hasInput = (input.isEmpty() || input.get().test(inventory.getItem(4)));
-        return ((parent1.matches(inventory, 0) && parent2.matches(inventory, 2)) || (parent1.matches(inventory, 2) && parent2.matches(inventory, 0))) && hasInput;
-    }*/
 
     @Override
-    public CodecRecipeSerializer<? extends CodecRecipe<RecipeInput>> serializer() {
+    public CodecRecipeSerializer<? extends CodecRecipe<ContainerRecipeInput>> serializer() {
         return ModRecipeSerializers.BREEDER_RECIPE.get();
     }
 
@@ -71,8 +55,9 @@ public record BreederRecipe(ResourceLocation id, BreederPair parent1, BreederPai
     }
 
     @Override
-    public boolean matches(RecipeInput recipeInput, Level level) {
-        return false;
+    public boolean matches(@NotNull ContainerRecipeInput inventory, @NotNull Level level) {
+        final boolean hasInput = (input.isEmpty() || input.get().test(inventory.getItem(4)));
+        return ((parent1.matches(inventory, 0) && parent2.matches(inventory, 2)) || (parent1.matches(inventory, 2) && parent2.matches(inventory, 0))) && hasInput;
     }
 
     @Override
@@ -82,22 +67,15 @@ public record BreederRecipe(ResourceLocation id, BreederPair parent1, BreederPai
 
     public record BreederPair(Ingredient parent, Optional<String> displayEntity, int feedAmount, Ingredient feedItem, Optional<ItemStack> returnItem){
         public static final Codec<BreederPair> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                IngredientCodec.CODEC.fieldOf("parent").forGetter(BreederPair::parent),
+                Ingredient.CODEC.fieldOf("parent").forGetter(BreederPair::parent),
                 Codec.STRING.optionalFieldOf("entity").forGetter(BreederPair::displayEntity),
                 Codec.INT.fieldOf("feedAmount").orElse(1).forGetter(BreederPair::feedAmount),
-                IngredientCodec.CODEC.fieldOf("feedItem").forGetter(BreederPair::feedItem),
+                Ingredient.CODEC.fieldOf("feedItem").forGetter(BreederPair::feedItem),
                 ItemStackCodec.CODEC.optionalFieldOf("returnItem").forGetter(BreederPair::returnItem)
         ).apply(instance, BreederPair::new));
 
-        public static final Codec<BreederPair> NETWORK_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                IngredientCodec.NETWORK_CODEC.fieldOf("parent").forGetter(BreederPair::parent),
-                Codec.STRING.optionalFieldOf("entity").forGetter(BreederPair::displayEntity),
-                Codec.INT.fieldOf("feedAmount").orElse(1).forGetter(BreederPair::feedAmount),
-                IngredientCodec.NETWORK_CODEC.fieldOf("feedItem").forGetter(BreederPair::feedItem),
-                ItemStackCodec.NETWORK_CODEC.optionalFieldOf("returnItem").forGetter(BreederPair::returnItem)
-        ).apply(instance, BreederPair::new));
 
-        public boolean matches(Container inventory, int offset) {
+        public boolean matches(ContainerRecipeInput inventory, int offset) {
             return parent.test(inventory.getItem(offset)) && feedItem.test(inventory.getItem(offset+1));
         }
     }
@@ -110,12 +88,6 @@ public record BreederRecipe(ResourceLocation id, BreederPair parent1, BreederPai
                 Codec.doubleRange(0.0d, 1.0d).fieldOf("chance").orElse(BeeConstants.DEFAULT_BREED_CHANCE).forGetter(BreederOutput::chance)
         ).apply(instance, BreederOutput::new));
 
-        public static final Codec<BreederOutput> NETWORK_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                ItemStackCodec.NETWORK_CODEC.fieldOf("output").forGetter(BreederOutput::output),
-                Codec.STRING.optionalFieldOf("entity").forGetter(BreederOutput::displayEntity),
-                Codec.doubleRange(0.0d, Double.MAX_VALUE).fieldOf("weight").orElse(BeeConstants.DEFAULT_BREED_WEIGHT).forGetter(BreederOutput::weight),
-                Codec.doubleRange(0.0d, 1.0d).fieldOf("chance").orElse(BeeConstants.DEFAULT_BREED_CHANCE).forGetter(BreederOutput::chance)
-        ).apply(instance, BreederOutput::new));
 
         private static DataResult<WeightedCollection<BreederOutput>> convertToRandomCollection(Set<BreederOutput> set) {
             return DataResult.success(set.stream().collect(WeightedCollection.getCollector(BreederOutput::weight)));

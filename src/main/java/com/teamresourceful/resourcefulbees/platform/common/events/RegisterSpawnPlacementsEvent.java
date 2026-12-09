@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.platform.common.events;
 
+import net.minecraft.world.entity.SpawnPlacementType;
 import com.teamresourceful.resourcefulbees.platform.common.events.base.EventHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -11,13 +12,13 @@ public record RegisterSpawnPlacementsEvent(Registry registry) {
 
     public static final EventHelper<RegisterSpawnPlacementsEvent> EVENT = new EventHelper<>();
 
-    public <T extends Mob> void register(EntityType<T> entityType, @NotNull SpawnPlacements.Type placementType, @NotNull Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
+    public <T extends Mob> void register(EntityType<T> entityType, @NotNull SpawnPlacementType placementType, @NotNull Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
         registry.register(entityType, placementType, heightmap, predicate);
     }
 
     @FunctionalInterface
     public interface Registry {
 
-        <T extends Mob> void register(EntityType<T> entityType, @NotNull SpawnPlacements.Type placementType, @NotNull Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate);
+        <T extends Mob> void register(EntityType<T> entityType, @NotNull SpawnPlacementType placementType, @NotNull Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate);
     }
 }

@@ -52,7 +52,7 @@ public class BasicEntry extends BaseListEntry {
 
     public static BasicEntry of(Aura aura) {
         return switch (aura.type()) {
-            case POTION -> new BasicEntry(Items.POTION.getDefaultInstance(), BeepediaTranslations.POTION_AURA, aura.potionEffect().effect().getDisplayName().copy().append(" " + MathUtils.createRomanNumeral(aura.potionEffect().strength())), auraColor(aura));
+            case POTION -> new BasicEntry(Items.POTION.getDefaultInstance(), BeepediaTranslations.POTION_AURA, aura.potionEffect().effect().value().getDisplayName().copy().append(" " + MathUtils.createRomanNumeral(aura.potionEffect().strength())), auraColor(aura));
             case BURNING -> new BasicEntry(Items.BLAZE_POWDER.getDefaultInstance(), BeepediaTranslations.BURN_AURA, BeepediaTranslations.BURN_AURA_DESC, auraColor(aura));
             case HEALING -> new BasicEntry(Items.GLISTERING_MELON_SLICE.getDefaultInstance(), BeepediaTranslations.HEAL_AURA, Component.translatable(BeepediaTranslations.HEAL_AURA_DESC, aura.modifier()), auraColor(aura));
             case DAMAGING -> new BasicEntry(Items.IRON_SWORD.getDefaultInstance(), BeepediaTranslations.DAMAGE_AURA, aura.damageEffect().getDisplayName(), auraColor(aura));

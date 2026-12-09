@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata;
 
+import net.minecraft.network.chat.ComponentSerialization;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -34,10 +35,10 @@ public record CoreData(
             HolderSetCodec.of(BuiltInRegistries.BLOCK).optionalFieldOf("flower", DEFAULT_FLOWERS).forGetter(BeeCoreData::flowers),
             HolderSetCodec.of(BuiltInRegistries.ENTITY_TYPE).optionalFieldOf("entityFlower", HolderSet.direct()).forGetter(BeeCoreData::entityFlowers),
             Codec.intRange(600, Integer.MAX_VALUE).optionalFieldOf("maxTimeInHive", 2400).forGetter(BeeCoreData::maxTimeInHive),
-            ExtraCodecs.COMPONENT.listOf().optionalFieldOf("lore", Lists.newArrayList()).forGetter(BeeCoreData::lore)
+            ComponentSerialization.CODEC.listOf().optionalFieldOf("lore", Lists.newArrayList()).forGetter(BeeCoreData::lore)
     ).apply(instance, CoreData::new));
 
-    public static final BeeDataSerializer<BeeCoreData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("core"), 1, id -> CODEC, DEFAULT);
+    public static final BeeDataSerializer<BeeCoreData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("core"), 1, id -> CODEC, DEFAULT);
 
     @Override
     public BeeDataSerializer<BeeCoreData> serializer() {

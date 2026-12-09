@@ -21,7 +21,7 @@ public class BlockBee {
     }
 
     public BlockBee(CompoundTag entityData, int ticksInHive, int minOccupationTicks, Component displayName, String color) {
-        BeehiveEntityAccessor.callRemoveIgnoredBeeTags(entityData);
+        BeehiveEntityAccessor.getIgnoredBeeTags().forEach(entityData::remove);
         this.entityData = entityData;
         this.ticksInHive = ticksInHive;
         this.minOccupationTicks = minOccupationTicks;

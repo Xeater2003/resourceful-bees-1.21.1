@@ -66,6 +66,6 @@ public interface BasicContainer extends Container {
     }
 
     default void deserializeContainer(CompoundTag tag) {
-        ContainerHelper.loadAllItems(tag, getItems());
+        ContainerHelper.loadAllItems(tag, getItems(), RegistryAccessUtils.provider());
     }
 }

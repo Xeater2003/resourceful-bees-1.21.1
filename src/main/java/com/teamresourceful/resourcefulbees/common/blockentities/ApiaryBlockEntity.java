@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerPlayer;
 
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
@@ -80,10 +81,8 @@ public class ApiaryBlockEntity extends BeeHolderBlockEntity implements ContentCo
 
     //region NBT HANDLING
     @Override
-    public void load(@NotNull CompoundTag tag) {
-        //todo super.load(tag);
-        getContainer().deserialize(tag);
-        //deserializeContainer(tag.getCompound(NBTConstants.NBT_INVENTORY));
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.loadAdditional(tag, provider); // also loads the inventory, see TransferSaving
         readSyncData(tag.getCompound(NBTConstants.SYNC_DATA));
     }
 
@@ -99,9 +98,8 @@ public class ApiaryBlockEntity extends BeeHolderBlockEntity implements ContentCo
     }
 
     @Override
-    protected void saveAdditional(@NotNull CompoundTag tag) {
-        //todo super.saveAdditional(tag);
-        //tag.put(NBTConstants.NBT_INVENTORY, serializeContainer());
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.saveAdditional(tag, provider); // also saves the inventory, see TransferSaving
         tag.put(NBTConstants.SYNC_DATA, getSyncData());
     }
     //endregion

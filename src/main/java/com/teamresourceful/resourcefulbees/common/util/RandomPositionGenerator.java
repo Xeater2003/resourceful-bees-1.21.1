@@ -84,7 +84,7 @@ public final class RandomPositionGenerator {
                     // if can travel through water or target pos is not tagged as water
                     if (pathOnWater || !bee.level().getFluidState(targetPos).is(FluidTags.WATER)) {
                         //set path node type based on target position
-                        PathType pathNodeType = WalkNodeEvaluator.getBlockPathTypeStatic(bee.level(), targetPos.mutable());
+                        PathType pathNodeType = WalkNodeEvaluator.getPathTypeStatic(bee, targetPos);
                         if (bee.getPathfindingMalus(pathNodeType) == 0.0F) {
                             //calculate if weight of new target position is better than previous target position
                             double d1 = blockWeightOfBeePOS.applyAsDouble(targetPos);

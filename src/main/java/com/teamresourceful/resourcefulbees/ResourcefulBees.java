@@ -1,9 +1,7 @@
 package com.teamresourceful.resourcefulbees;
 
-
 import com.mojang.logging.LogUtils;
 import com.teamresourceful.resourcefulbees.api.ResourcefulBeesAPI;
-import com.teamresourceful.resourcefulbees.common.config.Config;
 import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
 import com.teamresourceful.resourcefulbees.common.data.DataGen;
 import com.teamresourceful.resourcefulbees.common.items.BeeSpawnEggItem;
@@ -31,95 +29,74 @@ import com.teamresourceful.resourcefulbees.platform.common.events.lifecycle.Load
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
 import com.teamresourceful.resourcefullib.common.recipe.ingredient.IngredientHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
+import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
+import com.teamresourceful.resourcefulbees.common.forge.ForgeRegistrySubsystem;
+import com.teamresourceful.resourcefulbees.common.transfer.TransferCapabilities;
+import com.teamresourceful.resourcefulbees.forge.ConditionRegistryImpl;
+import com.teamresourceful.resourcefulbees.forge.PotionRegistryImpl;
+import com.teamresourceful.resourcefulbees.platform.common.events.*;
+import com.teamresourceful.resourcefulbees.platform.common.events.lifecycle.*;
+import com.teamresourceful.resourcefulbees.platform.common.events.registry.RegisterRepositorySourceEvent;
+import com.teamresourceful.resourcefulbees.platform.client.events.lifecycle.ClientLoadingCompletedEvent;
+import com.teamresourceful.resourcefulconfig.api.loader.Configurator;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnPlacementType;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.entity.player.BonemealEvent;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.village.VillagerTradesEvent;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import org.jetbrains.annotations.NotNull;
 
-// The value here should match an entry in the META-INF/neoforge.mods.toml file
+import java.util.concurrent.atomic.AtomicBoolean;
+
 @Mod(ModConstants.MOD_ID)
 public class ResourcefulBees {
 
-    //public static final Configurator CONFIGURATOR = Configurator.initialize();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    // Define mod id in a common place for everything to reference
-    public static final String MODID = "resourcefulbees";
-    // Directly reference a slf4j logger
+    public static final String MODID = ModConstants.MOD_ID;
     public static final Logger LOGGER = LogUtils.getLogger();
-    // Create a Deferred Register to hold Blocks which will all be registered under the "resourcefulbees" namespace
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    // Create a Deferred Register to hold Items which will all be registered under the "resourcefulbees" namespace
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "resourcefulbees" namespace
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final Configurator CONFIGURATOR = new Configurator(ModConstants.MOD_ID);
 
-    // Creates a new Block with the id "resourcefulbees:example_block", combining the namespace and path
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
-    // Creates a new BlockItem with the id "resourcefulbees:example_block", combining the namespace and path
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
-
-    // Creates a new food item with the id "resourcefulbees:example_id", nutrition 1 and saturation 2
-    public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
-            .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
-
-    // Creates a creative tab with the id "resourcefulbees:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
-            .title(Component.translatable("itemGroup.resourcefulbees")) //The language key for the title of your CreativeModeTab
-            .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
-            }).build());
-
-    // The constructor for the mod class is the first code that is run when your mod is loaded.
-    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
+    /**
+     * Merges the 1.20 common ResourcefulBees.init() with the Forge entry point (ResourcefulBeesForge),
+     * plus what Forge or Botarium used to do automatically (capabilities, brewing, conditions).
+     */
     public ResourcefulBees(IEventBus modEventBus, ModContainer modContainer) {
-        //CONFIGURATOR.registerConfig(GeneralConfig.class);
+        CONFIGURATOR.register(GeneralConfig.class);
+        ForgeRegistrySubsystem.setModBus(modEventBus);
+
         ModConstants.forceInit();
         RegistryHandler.init();
         GameSetup.initEvents();
@@ -154,56 +131,79 @@ public class ResourcefulBees {
         LoadingCompletedEvent.EVENT.addListener(ResourcefulBees::onLoadingCompleted);
         CommonSetupEvent.EVENT.addListener(ResourcefulBees::onCommonSetup);
 
+        Object2IntMap<Item> burnables = new Object2IntOpenHashMap<>();
 
+        // mod bus
+        modEventBus.addListener(TransferCapabilities::register);
+        modEventBus.addListener(ConditionRegistryImpl::onRegister);
+        modEventBus.addListener((EntityAttributeCreationEvent event) ->
+            RegisterEntityAttributesEvent.EVENT.fire(new RegisterEntityAttributesEvent(event::put))
+        );
+        modEventBus.addListener((FMLCommonSetupEvent event) -> {
+            event.enqueueWork(CommonSetupEvent::fire);
+            ConditionRegistryImpl.freeze();
+            RegisterBurnablesEvent.EVENT.fire(new RegisterBurnablesEvent((item, value) -> burnables.put(item.asItem(), value)));
+        });
+        modEventBus.addListener((FMLLoadCompleteEvent event) -> {
+            if (FMLLoader.getDist().isClient()) {
+                ClientLoadingCompletedEvent.fire();
+            }
+            LoadingCompletedEvent.fire();
+        });
+        modEventBus.addListener((AddPackFindersEvent event) ->
+            RegisterRepositorySourceEvent.EVENT.fire(new RegisterRepositorySourceEvent(event.getPackType(), event::addRepositorySource))
+        );
+        modEventBus.addListener((net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) ->
+            com.teamresourceful.resourcefulbees.platform.common.events.RegisterSpawnPlacementsEvent.EVENT.fire(new com.teamresourceful.resourcefulbees.platform.common.events.RegisterSpawnPlacementsEvent(new com.teamresourceful.resourcefulbees.platform.common.events.RegisterSpawnPlacementsEvent.Registry() {
+                @Override
+                public <T extends Mob> void register(EntityType<T> entityType, @NotNull SpawnPlacementType placementType, @NotNull Heightmap.Types heightmap, SpawnPlacements.SpawnPredicate<T> predicate) {
+                    event.register(entityType, placementType, heightmap, predicate, net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                }
+            }))
+        );
+        // TODO phase 3: The One Probe compat (InterModEnqueueEvent -> TopCompat)
 
-
-        // Register the commonSetup method for modloading
-        modEventBus.addListener(this::commonSetup);
-
-        // Register the Deferred Register to the mod event bus so blocks get registered
-        BLOCKS.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so items get registered
-        ITEMS.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so tabs get registered
-        CREATIVE_MODE_TABS.register(modEventBus);
-
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (ResourcefulBees) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
-        NeoForge.EVENT_BUS.register(this);
-
-        // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
-
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
-        // Some common setup code
-        LOGGER.info("HELLO FROM COMMON SETUP");
-
-        if (Config.LOG_DIRT_BLOCK.getAsBoolean()) {
-            LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));
-        }
-
-        LOGGER.info("{}{}", Config.MAGIC_NUMBER_INTRODUCTION.get(), Config.MAGIC_NUMBER.getAsInt());
-
-        Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
-    }
-
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(EXAMPLE_BLOCK_ITEM);
-        }
-    }
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        LOGGER.info("HELLO from server starting");
+        // game bus
+        NeoForge.EVENT_BUS.addListener(PotionRegistryImpl::onRegisterBrewingRecipes);
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) ->
+            GameServerStartedEvent.EVENT.fire(new GameServerStartedEvent(event.getServer()))
+        );
+        NeoForge.EVENT_BUS.addListener((ServerAboutToStartEvent event) ->
+            ServerGoingToStartEvent.EVENT.fire(new ServerGoingToStartEvent(event.getServer(), event.getServer().registryAccess()))
+        );
+        NeoForge.EVENT_BUS.addListener((VillagerTradesEvent event) ->
+            RegisterVillagerTradesEvent.EVENT.fire(new RegisterVillagerTradesEvent((listing, i) -> event.getTrades().get(i).add(listing), event.getType()))
+        );
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
+            if (event.getPlayer() == null) {
+                for (ServerPlayer player : event.getPlayerList().getPlayers()) {
+                    SyncedDatapackEvent.EVENT.fire(new SyncedDatapackEvent(player));
+                }
+            } else {
+                SyncedDatapackEvent.EVENT.fire(new SyncedDatapackEvent(event.getPlayer()));
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
+            CommandRegisterEvent.EVENT.fire(new CommandRegisterEvent(event.getDispatcher(), event.getCommandSelection(), event.getBuildContext()))
+        );
+        NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) ->
+            RegisterReloadListenerEvent.EVENT.fire(new RegisterReloadListenerEvent(event::addListener, event.getServerResources()))
+        );
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) ->
+            UpdateEvent.EVENT.fire(new UpdateEvent(UpdateEvent.UpdateType.TAG))
+        );
+        NeoForge.EVENT_BUS.addListener((FurnaceFuelBurnTimeEvent event) -> {
+            if (burnables.containsKey(event.getItemStack().getItem())) {
+                event.setBurnTime(burnables.getInt(event.getItemStack().getItem()));
+            }
+        });
+        NeoForge.EVENT_BUS.addListener((BonemealEvent event) -> {
+            BlockBonemealedEvent newEvent = new BlockBonemealedEvent(event.getPlayer(), event.getLevel(), event.getPos(), event.getState(), event.getStack(), new AtomicBoolean(event.isCanceled()));
+            BlockBonemealedEvent.EVENT.fire(newEvent);
+            if (newEvent.isCanceled()) {
+                event.setCanceled(true);
+            }
+        });
     }
 
     public static void onServerStarted(GameServerStartedEvent event) {
@@ -221,7 +221,7 @@ public class ResourcefulBees {
         MissingRegistrySetup.checkMissingRegistries();
         if (ModUtils.isProduction()) {
             GeneralConfig.generateDefaults = false;
-            //CONFIGURATOR.saveConfig(GeneralConfig.class);
+            CONFIGURATOR.saveConfig(GeneralConfig.class);
         }
     }
 

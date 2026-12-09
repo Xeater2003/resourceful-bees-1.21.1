@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.server.level.ServerPlayer;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
@@ -78,7 +79,7 @@ public class SolidificationChamberBlockEntity extends GUISyncedBlockEntity imple
         }
         ItemStack outputStack = getContainer().getItem(BLOCK_OUTPUT);
         final SolidificationRecipe recipe = holder.getFluid().equals(lastFluid) && cachedRecipe != null ?
-                cachedRecipe : SolidificationRecipe.findRecipe(level.getRecipeManager(), holder.getFluid(), holder.getCompound()).orElse(null);
+                cachedRecipe : SolidificationRecipe.findRecipe(level.getRecipeManager(), holder.getFluid(), holder.getCompound()).map(RecipeHolder::value).orElse(null);
         if (recipe == null) return false;
 
         boolean isTankReady = !holder.isEmpty() && holder.getFluidAmount() >= recipe.fluid().amount();

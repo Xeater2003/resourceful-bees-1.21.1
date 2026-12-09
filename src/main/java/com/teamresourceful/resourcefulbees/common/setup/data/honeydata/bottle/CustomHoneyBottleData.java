@@ -36,7 +36,7 @@ public record CustomHoneyBottleData(
                 TradeData.CODEC.optionalFieldOf("tradeData", TradeData.DEFAULT).forGetter(HoneyBottleData::tradeData)
         ).apply(instance, CustomHoneyBottleData::new));
     }
-    public static final HoneyDataSerializer<HoneyBottleData> SERIALIZER = HoneyDataSerializer.of(new ModResourceLocation("bottle"), 1, CustomHoneyBottleData::codec);
+    public static final HoneyDataSerializer<HoneyBottleData> SERIALIZER = HoneyDataSerializer.of(ModResourceLocation.of("bottle"), 1, CustomHoneyBottleData::codec);
 
     @Override
     public HoneyDataSerializer<HoneyBottleData> serializer() {

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.recipes;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.recipes.base.RecipeFluid;
@@ -17,11 +18,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
-public record HoneyGenRecipe(ResourceLocation id, RecipeFluid honey, int energyFillRate, int honeyDrainRate) implements CodecRecipe<RecipeInput> {
+public record HoneyGenRecipe(RecipeFluid honey, int energyFillRate, int honeyDrainRate) implements CodecRecipe<RecipeInput> {
 
-    public static Codec<HoneyGenRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
+    public static MapCodec<HoneyGenRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 RecipeFluid.CODEC.fieldOf("honey").forGetter(HoneyGenRecipe::honey),
                 CodecExtras.NON_NEGATIVE_INT.optionalFieldOf("energyFillRate", 125).forGetter(HoneyGenRecipe::energyFillRate),
                 CodecExtras.NON_NEGATIVE_INT.optionalFieldOf("honeyDrainRate", 5).forGetter(HoneyGenRecipe::honeyDrainRate)

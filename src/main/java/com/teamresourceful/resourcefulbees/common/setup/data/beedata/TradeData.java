@@ -1,5 +1,10 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata;
 
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.PatchedDataComponentMap;
+import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.world.item.trading.ItemCost;
+import java.util.Optional;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.BeekeeperTradeData;
@@ -25,11 +30,16 @@ public record TradeData(
 
     public MerchantOffer getMerchantOffer(RandomSource random, ItemStack product, int flowerMin, int flowerMax) {
         product.setCount(amount().sample(random));
-        ItemStack secondaryCost = secondaryItem().copy();
-        secondaryCost.setCount(secondaryItemCost().sample(random));
+        ItemStack secondaryCost = secondaryItem();
+        // 1.21 trades take ItemCost: the secondary item must match the configured item and its components
+        Optional<ItemCost> secondary = secondaryCost.isEmpty() ? Optional.empty() : Optional.of(new ItemCost(
+                secondaryCost.getItemHolder(),
+                secondaryItemCost().sample(random),
+                DataComponentPredicate.allOf(PatchedDataComponentMap.fromPatch(DataComponentMap.EMPTY, secondaryCost.getComponentsPatch()))
+        ));
         return new MerchantOffer(
-                new ItemStack(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(flowerMin, flowerMax)),
-                secondaryCost,
+                new ItemCost(ModItems.GOLD_FLOWER_ITEM.get(), random.nextIntBetweenInclusive(flowerMin, flowerMax)),
+                secondary,
                 product,
                 0, maxTrades, xp, priceMultiplier
         );
@@ -51,7 +61,7 @@ public record TradeData(
 
     public static final BeekeeperTradeData DEFAULT = new TradeData(UniformInt.of(0,0), ItemStack.EMPTY, UniformInt.of(0,0), 0, 0, 0);
 
-    public static final BeeDataSerializer<BeekeeperTradeData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("trade"), 1, id -> CODEC, DEFAULT);
+    public static final BeeDataSerializer<BeekeeperTradeData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("trade"), 1, id -> CODEC, DEFAULT);
 
     @Override
     public BeeDataSerializer<BeekeeperTradeData> serializer() {

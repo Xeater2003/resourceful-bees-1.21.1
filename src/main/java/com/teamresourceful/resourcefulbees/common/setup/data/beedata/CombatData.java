@@ -39,7 +39,7 @@ public record CombatData(
             Codec.BOOL.optionalFieldOf("isInvulnerable", false).forGetter(BeeCombatData::isInvulnerable),
             Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.holderByNameCodec(), Codec.DOUBLE).optionalFieldOf("attributes", DEFAULT_ATTRIBUTES).forGetter(BeeCombatData::attributes)
     ).apply(instance, CombatData::new));
-    public static final BeeDataSerializer<BeeCombatData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("combat"), 1, id -> CODEC, DEFAULT);
+    public static final BeeDataSerializer<BeeCombatData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("combat"), 1, id -> CODEC, DEFAULT);
 
     @Override
     public AttributeSupplier.Builder buildAttributes(AttributeSupplier.Builder builder) {

@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.recipes.ingredients;
 
+import net.minecraft.network.codec.ByteBufCodecs;
+import com.mojang.serialization.MapCodec;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,13 +24,14 @@ import java.util.stream.Stream;
 
 public record BeeJarIngredient(Set<String> ids) implements CodecIngredient<BeeJarIngredient> {
 
-    public static final Codec<BeeJarIngredient> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final MapCodec<BeeJarIngredient> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             CodecExtras.set(Codec.STRING).fieldOf("ids").orElse(Set.of()).forGetter(BeeJarIngredient::ids)
     ).apply(instance, BeeJarIngredient::new));
 
     public static final CodecIngredientSerializer<BeeJarIngredient> SERIALIZER = new CodecIngredientSerializer<>(
             ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "bee_jar"),
-            CODEC
+            CODEC,
+            ByteBufCodecs.fromCodecWithRegistries(CODEC.codec())
     );
 
 

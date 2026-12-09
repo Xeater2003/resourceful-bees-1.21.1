@@ -38,7 +38,7 @@ public class EffectEntry extends BaseListEntry {
     }
 
     public EffectEntry(PotionEffect effect) {
-        this.effect = effect.effect();
+        this.effect = effect.effect().value();
         this.strength = effect.strength();
         this.durationText = BeepediaTranslations.EFFECT_TIME;
         this.chance = 0f;

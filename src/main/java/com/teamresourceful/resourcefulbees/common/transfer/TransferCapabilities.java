@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.transfer;
 
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlockEntityTypes;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefulbees.common.transfer.energy.BotariumEnergyBlock;
@@ -34,6 +35,13 @@ public final class TransferCapabilities {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (blockEntity, side) -> {
                 if (blockEntity instanceof BotariumEnergyBlock<?> energyBlock && energyBlock.getEnergyStorage() != null) {
                     return new EnergyContainerHandler(energyBlock.getEnergyStorage().getContainer(side));
+                }
+                return null;
+            });
+            // Botarium exposed the whole inventory without sides, InvWrapper does the same
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (blockEntity, side) -> {
+                if (blockEntity instanceof ItemContainerBlock containerBlock && containerBlock.getContainer() != null) {
+                    return new InvWrapper(containerBlock.getContainer());
                 }
                 return null;
             });

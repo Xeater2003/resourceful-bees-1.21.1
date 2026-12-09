@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.forge;
 
+import net.neoforged.neoforge.common.ItemAbility;
 import com.teamresourceful.resourcefulbees.platform.common.item.ItemAction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -15,12 +16,12 @@ public class ForgeItemAction implements ItemAction {
 
     private final String id;
     private final TagKey<Item> tag;
-    private final ToolAction action;
+    private final ItemAbility action;
 
     public ForgeItemAction(String id) {
         this.id = id;
-        this.tag = ItemTags.create(ResourceLocation.fromNamespaceAndPath(ForgeVersion.MOD_ID, "actions/" + id));
-        this.action = ToolAction.get(id);
+        this.tag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("neoforge", "actions/" + id));
+        this.action = ItemAbility.get(id);
     }
 
     @Override

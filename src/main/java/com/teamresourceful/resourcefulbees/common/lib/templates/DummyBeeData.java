@@ -69,9 +69,9 @@ public final class DummyBeeData {
                 API.layer(ConstantColors.cyan, MISSING_LAYER, LayerEffect.GLOW, false, 5)
             ),
             API.color(ConstantColors.antiquewhite, ConstantColors.chocolate, ConstantColors.cadetblue),
-            new ModResourceLocation("geo/base.geo.json"),
+            ModResourceLocation.of("geo/base.geo.json"),
             MISSING_LAYER,
-            new ModResourceLocation("animations/bee.animation.json"),
+            ModResourceLocation.of("animations/bee.animation.json"),
             1.0f
     );
 

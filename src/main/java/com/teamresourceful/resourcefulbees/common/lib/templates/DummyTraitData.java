@@ -20,7 +20,7 @@ public final class DummyTraitData {
             Items.WITHER_ROSE,
             Sets.newHashSet(new PotionEffect(MobEffects.BLINDNESS, 3)),
             Sets.newHashSet("inFire", "wither"),
-            Sets.newHashSet(MobEffects.WEAKNESS, MobEffects.CONFUSION),
+            Sets.newHashSet(MobEffects.WEAKNESS.value(), MobEffects.CONFUSION.value()),
             Sets.newHashSet(new TraitDamageType("setOnFire", 4), new TraitDamageType("explosive", 3)),
             Sets.newHashSet("teleport"),
             Sets.newHashSet(ParticleTypes.SMOKE, ParticleTypes.SOUL_FIRE_FLAME),

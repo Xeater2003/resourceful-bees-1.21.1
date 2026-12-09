@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata.mutation.types;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.teamresourceful.resourcefulbees.api.data.bee.mutation.MutationType;
@@ -26,7 +27,7 @@ public final class MutationCodec {
     }
 
     public static final Codec<GenericSerializer<MutationType>> TYPE_CODEC = Codec.STRING.comapFlatMap(MutationCodec::decode, GenericSerializer::id);
-    public static final Codec<MutationType> CODEC = TYPE_CODEC.dispatch(MutationType::serializer, GenericSerializer::codec);
+    public static final Codec<MutationType> CODEC = TYPE_CODEC.dispatch(MutationType::serializer, serializer -> MapCodec.assumeMapUnsafe(serializer.codec()));
 
     private static DataResult<GenericSerializer<MutationType>> decode(String id) {
         return Optional.ofNullable(SERIALIZERS.get(id)).map(DataResult::success).orElse(DataResult.error(() -> "No mutation serializer found with id '" + id + "'."));

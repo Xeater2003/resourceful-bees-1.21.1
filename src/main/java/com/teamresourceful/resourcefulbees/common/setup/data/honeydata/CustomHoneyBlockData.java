@@ -34,7 +34,7 @@ public record CustomHoneyBlockData(
             LazyHolders.LAZY_BLOCK.optionalFieldOf("honeyBlock", LazyHolder.of(BuiltInRegistries.BLOCK, Blocks.HONEY_BLOCK)).forGetter(HoneyBlockData::block),
             TradeData.CODEC.optionalFieldOf("tradeData", TradeData.DEFAULT).forGetter(HoneyBlockData::tradeData)
     ).apply(instance, CustomHoneyBlockData::new));
-    public static final HoneyDataSerializer<HoneyBlockData> SERIALIZER = HoneyDataSerializer.of(new ModResourceLocation("block"), 1, id -> CODEC, DEFAULT);
+    public static final HoneyDataSerializer<HoneyBlockData> SERIALIZER = HoneyDataSerializer.of(ModResourceLocation.of("block"), 1, id -> CODEC, DEFAULT);
 
     @Override
     public HoneyDataSerializer<HoneyBlockData> serializer() {

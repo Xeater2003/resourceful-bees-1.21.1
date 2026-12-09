@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.recipes;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.recipes.base.RecipeFluid;
@@ -21,11 +22,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
-public record SolidificationRecipe(ResourceLocation id, RecipeFluid fluid, ItemStack stack) implements CodecRecipe<RecipeInput> {
+public record SolidificationRecipe(RecipeFluid fluid, ItemStack stack) implements CodecRecipe<RecipeInput> {
 
-    public static Codec<SolidificationRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
+    public static MapCodec<SolidificationRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 RecipeFluid.CODEC.fieldOf("fluid").forGetter(SolidificationRecipe::fluid),
                 ItemStackCodec.CODEC.fieldOf("result").forGetter(SolidificationRecipe::stack)
         ).apply(instance, SolidificationRecipe::new));

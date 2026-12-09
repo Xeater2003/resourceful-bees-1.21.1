@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.ExtractOnlyFluidContainer;
 import com.teamresourceful.resourcefulbees.common.transfer.fluid.BotariumFluidBlock;
 import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
 import com.teamresourceful.resourcefulbees.common.transfer.fluid.WrappedBlockFluidContainer;
@@ -53,9 +54,9 @@ public class FlowHiveBlockEntity extends BeeHolderBlockEntity implements Botariu
             FlowHiveRecipe.findRecipe(bee.level().getRecipeManager(), bee.getType())
                 .ifPresent(recipe -> {
                     if (!fluid().isEmpty() && recipe.value().fluid().matches(fluid().getFluid(), fluid().getCompound())) {
-                        tank.internalInsert(recipe.fluid().toHolder(), false);
-                    } else if (!recipe.fluid().isEmpty()) {
-                        tank.internalInsert(recipe.fluid().toHolder(), false);
+                        tank.internalInsert(recipe.value().fluid().toHolder(), false);
+                    } else if (!recipe.value().fluid().isEmpty()) {
+                        tank.internalInsert(recipe.value().fluid().toHolder(), false);
                     }
                 });
         }

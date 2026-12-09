@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.worldgen;
 
+import net.minecraft.world.item.component.CustomData;
 import com.mojang.serialization.Codec;
 import com.teamresourceful.resourcefulbees.common.blockentities.TieredBeehiveBlockEntity;
 import com.teamresourceful.resourcefulbees.common.config.WorldGenConfig;
@@ -222,7 +223,7 @@ public class BeeNestFeature extends Feature<NoneFeatureConfiguration> {
         if (id != BuiltInRegistries.ENTITY_TYPE.getDefaultKey()) {
             CompoundTag tag = TagUtils.tagWithData(NBTConstants.NBT_ID, StringTag.valueOf(id.toString()));
             int timeInHive = rand.nextInt(entity.getData().getCoreData().maxTimeInHive());
-            nest.getBees().add(new BeehiveBlockEntity.BeeData(tag, 0, timeInHive));
+            nest.storeBee(new BeehiveBlockEntity.Occupant(CustomData.of(tag), 0, timeInHive));
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.enchantments;
 
+import net.minecraft.core.registries.Registries;
 import com.google.common.base.Suppliers;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModEnchantments;
 import com.teamresourceful.resourcefulbees.platform.common.events.PlayerBrokeBlockEvent;
@@ -8,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,18 +20,20 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class HiveBreakEnchantment extends Enchantment {
+/** The Hive Break enchantment's behavior; the enchantment itself is data (see ModEnchantments). */
+public final class HiveBreakEnchantment {
     
     private static final Supplier<Map<Block, Block>> CONVERSIONS = Suppliers.memoize(HiveBreakEnchantment::createConversions);
 
-    public HiveBreakEnchantment() {
-        super(Rarity.RARE, EnchantmentCategory.DIGGER, new EquipmentSlot[]{EquipmentSlot.MAINHAND});
+    private HiveBreakEnchantment() {
     }
 
     public static void onBlockBreak(PlayerBrokeBlockEvent event) {
         Level level = event.level();
         if (!level.isClientSide() && level.getRandom().nextInt(10) == 0) {
-            int value = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.HIVE_BREAK.get(), event.player());
+            int value = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(ModEnchantments.HIVE_BREAK)
+                    .map(enchantment -> EnchantmentHelper.getEnchantmentLevel(enchantment, event.player()))
+                    .orElse(0);
             if (value > 0 && level.getRandom().nextInt(10 / value) == 0) {
                 Block nest = getConversion(event.state().getBlock());
                 if (nest == null) return;

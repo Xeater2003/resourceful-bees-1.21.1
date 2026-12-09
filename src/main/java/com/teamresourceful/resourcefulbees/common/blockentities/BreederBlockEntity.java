@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import com.teamresourceful.resourcefulbees.common.recipes.base.ContainerRecipeInput;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.BasicWorldlyContainer;
@@ -86,7 +88,7 @@ public class BreederBlockEntity extends BlockEntity implements ContentMenuProvid
                 getItem(BreederConstants.PARENT_2_SLOTS.get(i)), getItem(BreederConstants.FEED_2_SLOTS.get(i)),
                 getItem(BreederConstants.EMPTY_JAR_SLOTS.get(i))
         );
-        recipes[i] = level.getRecipeManager().getRecipeFor(ModRecipes.BREEDER_RECIPE_TYPE.get(), container, level).orElse(null);
+        recipes[i] = level.getRecipeManager().getRecipeFor(ModRecipes.BREEDER_RECIPE_TYPE.get(), new ContainerRecipeInput(container), level).map(RecipeHolder::value).orElse(null);
         if (recipes[i] != null) {
             endTimes.set(i, recipes[i].time()-timeReduction);
         }

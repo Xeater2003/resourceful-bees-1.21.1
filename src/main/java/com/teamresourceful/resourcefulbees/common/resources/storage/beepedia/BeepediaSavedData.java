@@ -1,6 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.resources.storage.beepedia;
 
-import com.teamresourceful.resourcefullib.common.utils.SaveHandler;
+import com.teamresourceful.resourcefulbees.common.util.SaveHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;

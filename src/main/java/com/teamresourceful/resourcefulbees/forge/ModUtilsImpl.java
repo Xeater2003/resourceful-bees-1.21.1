@@ -32,7 +32,8 @@ public class ModUtilsImpl {
 
     public static MobCategory createMobCategory(String name, String id, int max, boolean isFriendly, boolean isPersistent, int despawnDistance, MobCategory fallback) {
         try {
-            return MobCategory.create(name, id, max, isFriendly, isPersistent, despawnDistance);
+            // Declared in META-INF/enumextensions.json (NeoForge 1.21 can't add enum constants at runtime); the values there match the call in ModConstants
+            return MobCategory.valueOf("RESOURCEFULBEES_" + name);
         } catch (Throwable e) {
             e.printStackTrace();
             return fallback;

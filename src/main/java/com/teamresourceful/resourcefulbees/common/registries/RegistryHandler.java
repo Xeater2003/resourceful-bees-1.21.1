@@ -28,7 +28,6 @@ import com.teamresourceful.resourcefulbees.common.setup.data.honeydata.fluid.Cus
 import com.teamresourceful.resourcefulbees.common.subsystems.RegistrySubsystem;
 import com.teamresourceful.resourcefullib.common.codecs.maps.DispatchMapCodec;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
-import com.teamresourceful.resourcefullib.common.fluid.data.FluidData;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -63,7 +62,6 @@ public final class RegistryHandler {
         ModMenuTypes.MENUS.init();
         ModEffects.EFFECTS.init();
         ModArguments.ARGUMENTS.init();
-        ModEnchantments.ENCHANTMENTS.init();
         ModPOIs.POIS.init();
         ModPotions.POTIONS.init();
         ModVillagerProfessions.PROFESSIONS.init();

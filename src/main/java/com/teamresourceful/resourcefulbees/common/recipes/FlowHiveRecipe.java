@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.recipes;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.recipes.base.RecipeFluid;
@@ -18,11 +19,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
-public record FlowHiveRecipe(ResourceLocation id, HolderSet<EntityType<?>> bees, RecipeFluid fluid) implements CodecRecipe<RecipeInput> {
+public record FlowHiveRecipe(HolderSet<EntityType<?>> bees, RecipeFluid fluid) implements CodecRecipe<RecipeInput> {
 
-    public static Codec<FlowHiveRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
+    public static MapCodec<FlowHiveRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 HolderSetCodec.of(BuiltInRegistries.ENTITY_TYPE).fieldOf("bees").forGetter(FlowHiveRecipe::bees),
                 RecipeFluid.CODEC.fieldOf("fluid").forGetter(FlowHiveRecipe::fluid)
         ).apply(instance, FlowHiveRecipe::new));

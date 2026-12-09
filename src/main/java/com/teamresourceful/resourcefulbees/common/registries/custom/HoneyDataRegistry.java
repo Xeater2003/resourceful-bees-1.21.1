@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 public final class HoneyDataRegistry {
 
     public static final HoneyDataRegistry INSTANCE = new HoneyDataRegistry();
-    private static final HoneyDataSerializer<DummyHoneyData> DUMMY_SERIALIZER = HoneyDataSerializer.of(new ModResourceLocation("noop"), 0, id -> Codec.unit(DummyHoneyData::new), new DummyHoneyData());
+    private static final HoneyDataSerializer<DummyHoneyData> DUMMY_SERIALIZER = HoneyDataSerializer.of(ModResourceLocation.of("noop"), 0, id -> Codec.unit(DummyHoneyData::new), new DummyHoneyData());
 
     private final Map<ResourceLocation, HoneyDataSerializer<?>> serializers = new HashMap<>();
     private final Set<ResourceLocation> required = new HashSet<>();

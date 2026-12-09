@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata.mutation.types;
 
+import net.minecraft.core.component.DataComponents;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.bee.mutation.MutationType;
@@ -53,7 +54,7 @@ public record BlockMutation(RestrictedBlockPredicate predicate, double chance, d
         } else {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity != null && tag().isPresent()) {
-                entity.load(tag().get());
+                entity.loadWithComponents(tag().get(), level.registryAccess());
             }
         }
         level.blockUpdated(pos, blockState.getBlock());
@@ -75,7 +76,7 @@ public record BlockMutation(RestrictedBlockPredicate predicate, double chance, d
         ItemStack stack = new ItemStack(Items.BARRIER);
         Item item = predicate.block().asItem();
         if (item.equals(Items.AIR)) {
-            stack.setHoverName(Component.translatable(ModTranslations.MUTATION_BLOCK, BuiltInRegistries.BLOCK.getKey(predicate.block())));
+            stack.set(DataComponents.CUSTOM_NAME, Component.translatable(ModTranslations.MUTATION_BLOCK, BuiltInRegistries.BLOCK.getKey(predicate.block())));
         } else {
             stack = new ItemStack(item);
         }

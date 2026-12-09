@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.recipes;
 
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
@@ -26,17 +27,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-public record HiveRecipe(
-        ResourceLocation id,
-        HolderSet<EntityType<?>> bees,
+public record HiveRecipe(HolderSet<EntityType<?>> bees,
         Map<BeehiveTier, ItemStack> hiveCombs,
         Map<ApiaryTier,
         ItemStack> apiaryCombs
 ) implements CodecRecipe<RecipeInput> {
 
-    public static Codec<HiveRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
+    public static MapCodec<HiveRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 HolderSetCodec.of(BuiltInRegistries.ENTITY_TYPE).fieldOf("bees").forGetter(HiveRecipe::bees),
                 Codec.unboundedMap(BeehiveTier.CODEC, ItemStackCodec.CODEC).fieldOf("hiveCombs").orElseGet(HashMap::new).forGetter(HiveRecipe::hiveCombs),
                 Codec.unboundedMap(ApiaryTier.CODEC, ItemStackCodec.CODEC).fieldOf("apiaryCombs").orElseGet(HashMap::new).forGetter(HiveRecipe::apiaryCombs)

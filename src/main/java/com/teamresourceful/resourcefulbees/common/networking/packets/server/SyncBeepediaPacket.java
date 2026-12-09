@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.networking.packets.server;
 
+import net.minecraft.world.entity.player.Player;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.resources.storage.beepedia.BeepediaData;
 import com.teamresourceful.resourcefulbees.common.resources.storage.beepedia.BeepediaSavedData;
@@ -42,6 +43,10 @@ public record SyncBeepediaPacket(@NotNull CompoundTag data) implements Packet<Sy
                 BeepediaUtils.onClientUpdated(data);
             };
         }
+    }
+
+    public static SyncBeepediaPacket of(Player player) {
+        return new SyncBeepediaPacket(BeepediaSavedData.getBeepediaData(player).save());
     }
 
     /*public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "sync_beepedia");

@@ -23,7 +23,7 @@ public record Aura(AuraType type, DamageEffect damageEffect, PotionEffect potion
     ).apply(instance, Aura::new));
 
     public boolean isBeneficial() {
-        return type.isPotion() ? potionEffect.effect().isBeneficial() : type.isBeneficial();
+        return type.isPotion() ? potionEffect.effect().value().isBeneficial() : type.isBeneficial();
     }
 
     public void apply(ServerPlayer player, int interval) {

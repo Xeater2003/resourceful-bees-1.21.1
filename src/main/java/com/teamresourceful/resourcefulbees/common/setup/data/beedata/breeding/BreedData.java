@@ -30,7 +30,7 @@ public record BreedData(
 
     private static final HolderSet<Item> DEFAULT_FEED_ITEM = HolderSet.direct(Item::builtInRegistryHolder, Items.POPPY);
     private static final BeeBreedData DEFAULT = new BreedData(Collections.emptySet(), DEFAULT_FEED_ITEM, Optional.empty(), 0, 0, 0);
-    public static final BeeDataSerializer<BeeBreedData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("breeding"), 1, BreedData::codec, DEFAULT);
+    public static final BeeDataSerializer<BeeBreedData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("breeding"), 1, BreedData::codec, DEFAULT);
 
     private static Codec<BeeBreedData> codec(String name) {
         return RecordCodecBuilder.create(instance -> instance.group(

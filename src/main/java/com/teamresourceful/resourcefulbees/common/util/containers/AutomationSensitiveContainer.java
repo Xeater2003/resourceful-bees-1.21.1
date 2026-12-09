@@ -114,7 +114,7 @@ public abstract class AutomationSensitiveContainer implements SerializableContai
 
     @Override
     public CompoundTag serialize(CompoundTag nbt) {
-        return ContainerHelper.saveAllItems(nbt, items);
+        return ContainerHelper.saveAllItems(nbt, items, RegistryAccessUtils.provider());
     }
     //endregion
 

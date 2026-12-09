@@ -1,6 +1,8 @@
 
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.entity.animal.Bee;
 import com.teamresourceful.resourcefulbees.common.util.RegistryAccessUtils;
 import net.minecraft.core.HolderLookup;
 
@@ -135,9 +137,9 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
         if (shouldStayInHive(hive.level, beehiveState)) {
             return false;
         } else {
-            CompoundTag nbt = ((BeehiveBeeDataAccessor) tileBee).getEntityData();
-            BeehiveEntityAccessor.callRemoveIgnoredBeeTags(nbt);
-            nbt.put("HivePos", NbtUtils.writeBlockPos(hive.getBlockPos()));
+            CompoundTag nbt = ((BeehiveBeeDataAccessor) tileBee).getOccupant().entityData().copyTag();
+            BeehiveEntityAccessor.getIgnoredBeeTags().forEach(nbt::remove);
+            nbt.put(Bee.TAG_HIVE_POS, NbtUtils.writeBlockPos(hive.getBlockPos())); // was "HivePos" before 1.20.5
             nbt.putBoolean("NoGravity", true);
             Direction direction = state.getValue(BeehiveBlock.FACING);
             BlockPos relative = hive.worldPosition.relative(direction);
@@ -171,7 +173,10 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
     }
 
     @Override
-    public void addOccupantWithPresetTicks(@NotNull Entity bee, boolean hasNectar, int ticksInHive) {
+    public void addOccupant(@NotNull Entity bee) {
+        // 1.20.5 removed addOccupantWithPresetTicks; vanilla always entered with 0 ticks
+        boolean hasNectar = bee instanceof Bee vanillaBee && vanillaBee.hasNectar();
+        int ticksInHive = 0;
         if (!(bee instanceof BeeCompat compat)) return;
         if (getOccupantCount() < getBlock().getTier().maxBees()) {
             bee.ejectPassengers();
@@ -180,7 +185,7 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
 
             if (this.level != null) {
                 int maxTimeInHive = (int) (compat.getMaxTimeInHive() * getBlock().getTier().timeModifier());
-                getBees().add(new BeeData(nbt, ticksInHive, hasNectar ? maxTimeInHive : MIN_HIVE_TIME));
+                storeBee(new Occupant(CustomData.of(nbt), ticksInHive, hasNectar ? maxTimeInHive : MIN_HIVE_TIME));
                 BlockPos pos = this.getBlockPos();
                 this.level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.0F, 1.0F);
                 bee.discard();
@@ -225,8 +230,8 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
         BeehiveBlockEntity.BeeData bee;
         for (Iterator<BeeData> iterator = bees.iterator(); iterator.hasNext(); increaseTicksInHive(bee, 1)) {
             bee = iterator.next();
-            if (((BeehiveBeeDataAccessor) bee).getTicksInHive() > ((BeehiveBeeDataAccessor) bee).getMinOccupationTicks()) {
-                BeeReleaseStatus status = ((BeehiveBeeDataAccessor) bee).getEntityData().getBoolean("HasNectar") ? BeeReleaseStatus.HONEY_DELIVERED : BeeReleaseStatus.BEE_RELEASED;
+            if (((BeehiveBeeDataAccessor) bee).getTicksInHive() > ((BeehiveBeeDataAccessor) bee).getOccupant().minTicksInHive()) {
+                BeeReleaseStatus status = ((BeehiveBeeDataAccessor) bee).getOccupant().entityData().copyTag().getBoolean("HasNectar") ? BeeReleaseStatus.HONEY_DELIVERED : BeeReleaseStatus.BEE_RELEASED;
                 if (releaseBee(hive, state, bee, null, status)) {
                     iterator.remove();
                 }

@@ -34,7 +34,7 @@ public class BeeLocatorOverlay implements OverlayRenderer {
         if (player == null) return;
         ItemStack stack = player.getMainHandItem().getItem() instanceof BeeLocatorItem ? player.getMainHandItem() : player.getOffhandItem();
         if (stack.getItem() instanceof BeeLocatorItem && hasBeeAndPos(stack)) {
-            BlockPos pos = NbtUtils.readBlockPos(ItemTag.get(stack).getCompound(NBTConstants.BeeLocator.LAST_BIOME));
+            BlockPos pos = NbtUtils.readBlockPos(ItemTag.get(stack), NBTConstants.BeeLocator.LAST_BIOME).orElse(BlockPos.ZERO);
             pos = new BlockPos(pos.getX(), player.blockPosition().getY(), pos.getZ());
             String bee = ItemTag.get(stack).getString(NBTConstants.BeeLocator.LAST_BEE);
             ResourceLocation biome = ResourceLocation.tryParse(ItemTag.get(stack).getString(NBTConstants.BeeLocator.LAST_BIOME_ID));

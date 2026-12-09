@@ -1,8 +1,35 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "com.teamresourceful.resourcefulbees.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "client.PackRepositoryAccessor",
+    "common.BeeEntityAccessor",
+    "common.BeeGoToHiveGoalInvoker",
+    "common.BeehiveBeeDataAccessor",
+    "common.BeehiveEntityAccessor",
+    "common.BeeInvoker",
+    "common.DamageSourcesInvoker",
+    "common.MixinBee",
+    "common.MixinBeeEnterHiveGoal",
+    "common.MixinBlock",
+    "common.MixinDispenserBlock",
+    "common.ReloadableServerResourcesAccessor",
+    "common.ServerLevelAccessor",
+    "common.SpawnEggItemAccessor",
+    "common.StructureCheckAccessor",
+    "common.StructureTemplatePoolAccessor",
+    "common.TagManagerAccessor"
+  ],
+  "client": [
+    "CustomGeoBlockItemMixin",
+    "client.FontResourceManagerAccessor",
+    "client.LivingEntityRendererInvoker",
+    "client.MinecraftAccessor",
+    "client.ScreenAccessor",
+    "client.ScreenInvoker"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

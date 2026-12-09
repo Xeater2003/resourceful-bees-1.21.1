@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities.base;
 
+import com.teamresourceful.resourcefulbees.common.transfer.TransferSaving;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -36,6 +37,18 @@ public abstract class GUISyncedBlockEntity extends BlockEntity implements Syncab
     @Override
     public final List<ServerPlayer> getListeners() {
         return listeners;
+    }
+
+    @Override
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.saveAdditional(tag, provider);
+        TransferSaving.save(this, tag);
+    }
+
+    @Override
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.loadAdditional(tag, provider);
+        TransferSaving.load(this, tag);
     }
 
     @Override

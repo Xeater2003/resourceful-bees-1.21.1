@@ -9,7 +9,7 @@ import java.util.function.Function;
 public interface HoneyDataSerializer<T extends HoneyData<T>> {
 
     default ResourceLocation id() {
-        return ResourceLocation.parse(type().getNamespace(), type().getPath() + "/v" + version());
+        return ResourceLocation.fromNamespaceAndPath(type().getNamespace(), type().getPath() + "/v" + version());
     }
 
     ResourceLocation type();

@@ -24,7 +24,7 @@ import java.util.Set;
 
 public class PetModelData implements GeoAnimatable {
 
-    private static final ResourceLocation BASE_MODEL = new ModResourceLocation("geo/base.geo.json");
+    private static final ResourceLocation BASE_MODEL = ModResourceLocation.of("geo/base.geo.json");
     private static final RawAnimation ANIMATION = RawAnimation.begin().thenLoop("animation.bee.fly").thenLoop("animation.bee.fly.bobbing");
 
     public static final Codec<PetModelData> CODEC = RecordCodecBuilder.create(instance -> instance.group(

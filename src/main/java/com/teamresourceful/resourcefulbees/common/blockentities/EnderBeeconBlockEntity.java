@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.GUISyncedBlockEntity;
@@ -179,12 +180,14 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
         if (tileEntity == null) return;
 
         FluidHooks.safeGetBlockFluidManager(tileEntity, Direction.UP).ifPresent(manager -> {
-            for (FluidHolder fluidTank : manager.getFluidTanks()) {
+            // Same as Botarium's getFluidTanks/extractFluid loop, on NeoForge's IFluidHandler
+            for (int i = 0; i < manager.getTanks(); i++) {
+                FluidHolder fluidTank = FluidHooks.fromFluidStack(manager.getFluidInTank(i));
                 if (fluidTank.isEmpty()) continue;
                 FluidHolder holder = fluidTank.copyWithAmount(Math.min(fluidTank.getFluidAmount(), EnderBeeconConfig.beeconPullAmount));
-                FluidHolder extracted = manager.extractFluid(holder, true);
+                FluidHolder extracted = FluidHooks.fromFluidStack(manager.drain(FluidHooks.toFluidStack(holder), IFluidHandler.FluidAction.SIMULATE));
                 if (!extracted.isEmpty() && this.tank.internalInsert(extracted, true) > 0) {
-                    manager.extractFluid(extracted, false);
+                    manager.drain(FluidHooks.toFluidStack(extracted), IFluidHandler.FluidAction.EXECUTE);
                     this.tank.internalInsert(extracted, false);
                 }
             }

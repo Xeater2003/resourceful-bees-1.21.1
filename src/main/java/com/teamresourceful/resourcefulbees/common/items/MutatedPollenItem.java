@@ -44,7 +44,7 @@ public class MutatedPollenItem extends Item {
         if (recipe == null) return pollen;
         // add data
         CompoundTag tag = new CompoundTag();
-        tag.putString(NBTConstants.POLLEN_ID, recipe.id().toString());
+        tag.putString(NBTConstants.POLLEN_ID, id.toString());
         tag.putString(NBTConstants.POLLEN_BASE_COLOR, recipe.getPollenBaseColor().toString());
         tag.putString(NBTConstants.POLLEN_TOP_COLOR, recipe.getPollenTopColor().toString());
         ItemTag.set(pollen, tag);

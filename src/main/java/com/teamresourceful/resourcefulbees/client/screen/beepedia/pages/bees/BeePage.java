@@ -8,7 +8,6 @@ import com.teamresourceful.resourcefulbees.client.screen.beepedia.BeepediaTextur
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.BeepediaTranslations;
-import com.teamresourceful.resourcefulbees.common.modcompat.jei.JEICompat;
 import com.teamresourceful.resourcefullib.client.utils.RenderUtils;
 import com.teamresourceful.resourcefullib.common.utils.modinfo.ModInfoUtils;
 import net.minecraft.client.Minecraft;
@@ -59,10 +58,8 @@ public class BeePage extends SubdividedScreen {
                     .setTooltipProvider(() -> List.of(BeepediaTranslations.Honeycombs.TITLE));
         }
 
-        addRenderableWidget(new SlotButton(160, 25, BeepediaTextures.RECIPE_BOOK, () -> ModInfoUtils.isModLoaded("jei"), () -> {
-            if (ModInfoUtils.isModLoaded("jei")) {
-                JEICompat.searchEntity(this.data.entityType());
-            }
+        // TODO phase 3: JEI compat is not ported yet, so the "open in JEI" button stays disabled
+        addRenderableWidget(new SlotButton(160, 25, BeepediaTextures.RECIPE_BOOK, () -> false, () -> {
         })).setTooltipProvider(() -> List.of(BeepediaTranslations.OPEN_JEI));
     }
 

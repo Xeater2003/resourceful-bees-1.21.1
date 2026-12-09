@@ -35,7 +35,7 @@ public record TraitData(
             Codec.intRange(3, 20).optionalFieldOf("auraRange", BeeConfig.defaultAuraRange).forGetter(BeeTraitData::auraRange),
             CodecExtras.set(Codec.STRING).optionalFieldOf("traits", new HashSet<>()).forGetter(BeeTraitData::traits)
     ).apply(instance, TraitData::of));
-    public static final BeeDataSerializer<BeeTraitData> SERIALIZER = BeeDataSerializer.of(new ModResourceLocation("trait"), 1, id -> CODEC, DEFAULT);
+    public static final BeeDataSerializer<BeeTraitData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("trait"), 1, id -> CODEC, DEFAULT);
 
     public static TraitData of(int range, Set<String> traits) {
         Set<PotionEffect> potionDamageEffects = new HashSet<>();

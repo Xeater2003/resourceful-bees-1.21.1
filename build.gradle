@@ -212,6 +212,7 @@ sourceSets.main.java {
     exclude 'com/teamresourceful/resourcefulbees/common/modcompat/productivebees/**'
     exclude 'com/teamresourceful/resourcefulbees/common/modcompat/bumblezone/**'
     exclude 'com/teamresourceful/resourcefulbees/common/top/**'
+    exclude 'com/teamresourceful/resourcefulbees/common/subsystems/JeiSubsystem.java'
     exclude 'com/teamresourceful/resourcefulbees/mixin/ProductiveBeeMixin.java'
     // game tests (developer only)
     exclude 'com/teamresourceful/resourcefulbees/recipes/**'

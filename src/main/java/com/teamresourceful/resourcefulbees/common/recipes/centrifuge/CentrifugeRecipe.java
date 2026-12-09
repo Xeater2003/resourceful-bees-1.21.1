@@ -1,6 +1,8 @@
 
 package com.teamresourceful.resourcefulbees.common.recipes.centrifuge;
 
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.common.config.CentrifugeConfig;
@@ -25,9 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public record CentrifugeRecipe(
-        ResourceLocation id,
-        Ingredient ingredient,
+public record CentrifugeRecipe(Ingredient ingredient,
         int inputAmount,
         List<Output<ItemOutput, ItemStack>> itemOutputs,
         List<Output<FluidOutput, RecipeFluid>> fluidOutputs,
@@ -36,9 +36,8 @@ public record CentrifugeRecipe(
         Optional<Integer> rotations
 ) implements CodecRecipe<RecipeInput>, RecipeMatcher {
 
-    public static Codec<CentrifugeRecipe> codec(ResourceLocation id) {
-        return RecordCodecBuilder.create(instance -> instance.group(
-                RecordCodecBuilder.point(id),
+    public static MapCodec<CentrifugeRecipe> codec() {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Ingredient.CODEC.fieldOf("ingredient").forGetter(CentrifugeRecipe::ingredient),
                 Codec.INT.fieldOf("inputAmount").orElse(1).forGetter(CentrifugeRecipe::inputAmount),
                 Output.codec(ItemOutput.CODEC).listOf().fieldOf("itemOutputs").orElse(new ArrayList<>()).forGetter(CentrifugeRecipe::itemOutputs),
@@ -49,27 +48,22 @@ public record CentrifugeRecipe(
         ).apply(instance, CentrifugeRecipe::new));
     }
 
-    /*@Override
-    public boolean matches(Container inventory, @NotNull Level world) {
-        ItemStack stack = inventory.getItem(0);
-        return !stack.isEmpty() && ingredient.test(stack);
-    }*/
 
     @Override
     public boolean matches(RecipeInput inventory) {
         ItemStack stack = inventory.getItem(0);
-        return !stack.isEmpty() && ItemStack.isSameItemSameComponents(ingredient.getItems()[0], stack);
+        return !stack.isEmpty() && ingredient.test(stack);
     }
 
     public static Optional<RecipeHolder<CentrifugeRecipe>> getRecipe(Level level, ItemStack recipeStack) {
         return level != null
-                ? level.getRecipeManager().getRecipeFor(ModRecipes.CENTRIFUGE_RECIPE_TYPE.get(), CraftingInput.of(1,1,List.of(recipeStack)), level)
+                ? level.getRecipeManager().getRecipeFor(ModRecipes.CENTRIFUGE_RECIPE_TYPE.get(), new SingleRecipeInput(recipeStack), level)
                 : Optional.empty();
     }
 
     @Override
-    public boolean matches(RecipeInput recipeInput, Level level) {
-        return false;
+    public boolean matches(@NotNull RecipeInput recipeInput, @NotNull Level level) {
+        return matches(recipeInput);
     }
 
     @Override
@@ -85,21 +79,6 @@ public record CentrifugeRecipe(
 
     public int getRotations() {
         return rotations().orElse(((time / 20)/8) * 2);
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        return false;
-    }
-
-    @Override
-    public int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public @NotNull String toString() {
-        return "";
     }
 
     public record Output<T extends AbstractOutput<E>, E>(double chance, WeightedCollection<T> pool) {

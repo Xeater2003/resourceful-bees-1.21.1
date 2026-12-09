@@ -1,5 +1,12 @@
 package com.teamresourceful.resourcefulbees.common.data;
 
+import java.util.Optional;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ArrayList;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import com.teamresourceful.resourcefulbees.api.ResourcefulBeesAPI;
 import com.teamresourceful.resourcefulbees.api.data.bee.CustomBeeData;
 import com.teamresourceful.resourcefulbees.api.data.bee.breeding.BeeBreedData;
@@ -19,7 +26,6 @@ import com.teamresourceful.resourcefulbees.common.recipes.ingredients.BeeJarIngr
 import com.teamresourceful.resourcefulbees.common.registries.custom.BeeRegistry;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModItems;
 import com.teamresourceful.resourcefulbees.common.util.IngredientUtils;
-import com.teamresourceful.resourcefulbees.mixin.common.RecipeManagerAccessor;
 import com.teamresourceful.resourcefulbees.mixin.common.ReloadableServerResourcesAccessor;
 import com.teamresourceful.resourcefulbees.mixin.common.TagManagerAccessor;
 import com.teamresourceful.resourcefulbees.platform.common.events.RegisterReloadListenerEvent;
@@ -50,8 +56,11 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
         RecipeBuilder.recipeManager = recipeManager;
     }
 
+    private final List<RecipeHolder<?>> pending = new ArrayList<>();
+
     @Override
     public void onResourceManagerReload(@NotNull ResourceManager resourceManager) {
+        pending.clear();
 
         if (RecipeConfig.honeycombBlockRecipes) {
             ModConstants.LOGGER.info("Generating comb recipes for {} honeycombs...", ModItems.HONEYCOMB_ITEMS.getEntries().size());
@@ -87,13 +96,24 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
             .forEach(this::addRecipe);
 
         ResourcefulBeesAPI.getRegistry().getBeeRegistry().getFamilyTree().values().forEach(c -> c.forEach(f -> addRecipe(makeBreedingRecipe(c))));
+
+        // 1.21 RecipeManager maps are immutable; replaceRecipes rebuilds them. Generated recipes replace data ones with the same id, as before.
+        Map<ResourceLocation, RecipeHolder<?>> all = new LinkedHashMap<>();
+        recipeManager.getRecipes().forEach(recipe -> all.put(recipe.id(), recipe));
+        pending.forEach(recipe -> all.put(recipe.id(), recipe));
+        recipeManager.replaceRecipes(all.values());
+        pending.clear();
     }
 
-    public void addRecipe(Recipe<?> recipe) {
-        getRecipeManager().getRecipes().computeIfAbsent(recipe.getType(), t -> new HashMap<>()).put(recipe.getId(), recipe);
+    public void addRecipe(RecipeHolder<?> recipe) {
+        pending.add(recipe);
     }
 
-    private Recipe<?> makeBreedingRecipe(WeightedCollection<FamilyUnit> families) {
+    private static <T extends Recipe<?>> RecipeHolder<T> holder(ResourceLocation id, T recipe) {
+        return new RecipeHolder<>(id, recipe);
+    }
+
+    private RecipeHolder<?> makeBreedingRecipe(WeightedCollection<FamilyUnit> families) {
         Parents parents = families.get(0).getParents();
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, parents.getParent1() + "_" + parents.getParent2() + "_" + families.get(0).getChild());
         Ingredient beeJarParent1 = com.teamresourceful.resourcefullib.common.recipe.ingredient.IngredientHelper.getIngredient(new BeeJarIngredient(Set.of(parents.getParent1Data().id().toString())));
@@ -104,7 +124,7 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
         Ingredient beeJarParent2 = com.teamresourceful.resourcefullib.common.recipe.ingredient.IngredientHelper.getIngredient(new BeeJarIngredient(Set.of(parents.getParent2Data().id().toString())));
         var parent2FeedItems = IngredientUtils.of(parent2BreedData.feedItems());
         BreederRecipe.BreederPair parent2 = new BreederRecipe.BreederPair(beeJarParent2, Optional.of(parents.getParent2Data().id().toString()), parent2BreedData.feedAmount(), parent2FeedItems, parent2BreedData.feedReturnItem());
-        return new BreederRecipe(id, parent1, parent2, Optional.of(Ingredient.of(ModItems.BEE_JAR.get())), families.stream().map(this::makeOutput).collect(WeightedCollection.getCollector(BreederRecipe.BreederOutput::weight)), 2400);
+        return holder(id, new BreederRecipe(parent1, parent2, Optional.of(Ingredient.of(ModItems.BEE_JAR.get())), families.stream().map(this::makeOutput).collect(WeightedCollection.getCollector(BreederRecipe.BreederOutput::weight)), 2400));
     }
 
     private BreederRecipe.BreederOutput makeOutput(FamilyUnit family) {
@@ -112,55 +132,47 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
         return new BreederRecipe.BreederOutput(childBeeJar, Optional.of(family.getChildData().id().toString()), family.weight(), family.chance());
     }
 
-    private Recipe<?> makeHiveRecipe(CustomBeeData bee) {
+    private RecipeHolder<?> makeHiveRecipe(CustomBeeData bee) {
         var optData = bee.getCoreData().getHoneycombData();
         if (optData.isEmpty()) return null;
         var data = optData.get();
 
-        return new HiveRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, bee.name().toLowerCase(Locale.ROOT) + "_hive_output"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, bee.name().toLowerCase(Locale.ROOT) + "_hive_output"), new HiveRecipe(
             HolderSet.direct(EntityType::builtInRegistryHolder, bee.entityType()),
             data.hiveCombs(),
             data.apiaryCombs()
-        );
+        ));
     }
 
-    private Recipe<?> makeHoneycombRecipe(CustomHoneycombItem comb) {
+    private RecipeHolder<?> makeHoneycombRecipe(CustomHoneycombItem comb) {
         Ingredient honeycombItem = Ingredient.of(comb);
-        return new ShapedRecipe(
-            Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(comb.getStorageBlockItem())),
+        return holder(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(comb.getStorageBlockItem())), new ShapedRecipe(
             "",
             CraftingBookCategory.MISC,
-            2,
-            2,
-            NonNullList.of(Ingredient.EMPTY,
+            new ShapedRecipePattern(2, 2,NonNullList.of(Ingredient.EMPTY,
                 honeycombItem, honeycombItem,
                 honeycombItem, honeycombItem
-            ),
+            ), Optional.empty()),
             new ItemStack(comb.getStorageBlockItem())
-        );
+        ));
     }
 
-    private Recipe<?> makeHoneyBlockRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeHoneyBlockRecipe(CustomHoneyData info) {
         Ingredient honeyBottleItem = IngredientUtils.of(info.getBottleData().bottle());
-        return new ShapedRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_honey_block"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_honey_block"), new ShapedRecipe(
             "",
             CraftingBookCategory.MISC,
-            2,
-            2,
-            NonNullList.of(Ingredient.EMPTY,
+            new ShapedRecipePattern(2, 2,NonNullList.of(Ingredient.EMPTY,
                 honeyBottleItem, honeyBottleItem,
                 honeyBottleItem, honeyBottleItem
-            ),
+            ), Optional.empty()),
             new ItemStack(info.getBlockData().blockItem().get())
-        );
+        ));
     }
 
-    private Recipe<?> makeBottleToBucketRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeBottleToBucketRecipe(CustomHoneyData info) {
         Ingredient honeyBottleItem = IngredientUtils.of(info.getBottleData().bottle());
-        return new ShapelessRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bottle_to_bucket"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bottle_to_bucket"), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(info.getFluidData().fluidBucket().get()),
@@ -169,14 +181,13 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
                 honeyBottleItem, honeyBottleItem,
                 honeyBottleItem
             )
-        );
+        ));
     }
 
-    private Recipe<?> makeBucketToBottleRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeBucketToBottleRecipe(CustomHoneyData info) {
         Ingredient honeyBucketItem = IngredientUtils.of(info.getFluidData().fluidBucket());
         Ingredient bottleItem = Ingredient.of(Items.GLASS_BOTTLE);
-        return new ShapelessRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bucket_to_bottle"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bucket_to_bottle"), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(info.getBottleData().bottle().get(), 4),
@@ -185,47 +196,43 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
                 bottleItem, bottleItem,
                 honeyBucketItem
             )
-        );
+        ));
     }
 
-    private Recipe<?> makeBlockToBucketRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeBlockToBucketRecipe(CustomHoneyData info) {
         Ingredient honeyBlockItem = IngredientUtils.of(info.getBlockData().blockItem());
         Ingredient bucketItem = Ingredient.of(Items.BUCKET);
-        return new ShapelessRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_block_to_bucket"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_block_to_bucket"), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(info.getFluidData().fluidBucket().get()),
             NonNullList.of(Ingredient.EMPTY,
                 honeyBlockItem, bucketItem
             )
-        );
+        ));
     }
 
-    private Recipe<?> makeFluidToBlockRecipe(CustomHoneyData info) {
-        return new SolidificationRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_fluid_to_block"),
+    private RecipeHolder<?> makeFluidToBlockRecipe(CustomHoneyData info) {
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_fluid_to_block"), new SolidificationRecipe(
             new RecipeFluid(info.getFluidData().stillFluid().get()),
             new ItemStack(info.getBlockData().blockItem().get())
-        );
+        ));
     }
 
-    private Recipe<?> makeBucketToBlockRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeBucketToBlockRecipe(CustomHoneyData info) {
         Ingredient honeyBucketItem = IngredientUtils.of(info.getFluidData().fluidBucket());
-        return new ShapelessRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bucket_to_block"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_bucket_to_block"), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(info.getBlockData().blockItem().get()),
             NonNullList.of(Ingredient.EMPTY, honeyBucketItem)
-        );
+        ));
     }
 
-    private Recipe<?> makeHoneyBottleRecipe(CustomHoneyData info) {
+    private RecipeHolder<?> makeHoneyBottleRecipe(CustomHoneyData info) {
         Ingredient honeyBlockItem = IngredientUtils.of(info.getBlockData().blockItem());
         Ingredient bottleItem = Ingredient.of(Items.GLASS_BOTTLE);
-        return new ShapelessRecipe(
-            ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_honey_bottle"),
+        return holder(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, info.name() + "_honey_bottle"), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(info.getBottleData().bottle().get(), 4),
@@ -234,27 +241,16 @@ public final class RecipeBuilder implements ResourceManagerReloadListener {
                 bottleItem, bottleItem,
                 bottleItem
             )
-        );
+        ));
     }
 
-    private Recipe<?> makeCombBlockToCombRecipe(CustomHoneycombItem comb) {
-        return new ShapelessRecipe(
-            Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(comb)),
+    private RecipeHolder<?> makeCombBlockToCombRecipe(CustomHoneycombItem comb) {
+        return holder(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(comb)), new ShapelessRecipe(
             "",
             CraftingBookCategory.MISC,
             new ItemStack(comb, 4),
             NonNullList.of(Ingredient.EMPTY, Ingredient.of(comb.getStorageBlockItem()))
-        );
-    }
-
-    public static RecipeManagerAccessor getRecipeManager() {
-        RecipeManagerAccessor recipeManagerInvoker = (RecipeManagerAccessor) recipeManager;
-        if (!recipeManagerInvoker.getRecipes().getClass().equals(HashMap.class)) {
-            recipeManagerInvoker.setRecipes(new HashMap<>(recipeManagerInvoker.getRecipes()));
-            recipeManagerInvoker.getRecipes().replaceAll((t, v) -> new HashMap<>(recipeManagerInvoker.getRecipes().get(t)));
-        }
-
-        return recipeManagerInvoker;
+        ));
     }
 
     public static void registerReloadListeners(RegisterReloadListenerEvent event) {

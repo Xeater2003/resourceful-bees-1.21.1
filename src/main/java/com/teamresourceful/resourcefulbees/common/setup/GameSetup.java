@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup;
 
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import com.teamresourceful.resourcefulbees.api.registry.BeeRegistry;
 import com.teamresourceful.resourcefulbees.common.commands.ResourcefulBeesCommand;
 import com.teamresourceful.resourcefulbees.common.commands.arguments.BeeArgument;
@@ -93,7 +94,7 @@ public final class GameSetup {
     public static void initSpawns(RegisterSpawnPlacementsEvent event) {
         ModEntities.getModBees().forEach((s, entityType) ->
                 event.register(entityType.get(),
-                        SpawnPlacements.Type.ON_GROUND,
+                        SpawnPlacementTypes.ON_GROUND,
                         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         CustomBeeEntity::canBeeSpawn
                 )

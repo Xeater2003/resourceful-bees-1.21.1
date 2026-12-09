@@ -7,7 +7,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class PetBeeModel<T extends PetModelData> extends GeoModel<T> {
 
-    private static final ResourceLocation ANIMATION = new ModResourceLocation( "animations/bee.animation.json");
+    private static final ResourceLocation ANIMATION = ModResourceLocation.of( "animations/bee.animation.json");
 
     public BakedGeoModel getModel(PetModelData object){
         return this.getBakedModel(getModelResource(object));

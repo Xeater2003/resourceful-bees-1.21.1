@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.common.blockentities;
 
+import org.jetbrains.annotations.NotNull;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
+import com.teamresourceful.resourcefulbees.common.transfer.TransferSaving;
 import com.teamresourceful.resourcefulbees.common.blocks.base.InstanceBlockEntityTicker;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlockEntityTypes;
 import com.teamresourceful.resourcefulbees.common.transfer.energy.BotariumEnergyBlock;
@@ -38,5 +42,17 @@ public class CreativeGenBlockEntity extends BlockEntity implements InstanceBlock
             energy = new WrappedBlockEnergyContainer(this, new ExtractOnlyEnergyContainer(Integer.MAX_VALUE));
         }
         return null;
+    }
+
+    @Override
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.saveAdditional(tag, provider);
+        TransferSaving.save(this, tag);
+    }
+
+    @Override
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+        super.loadAdditional(tag, provider);
+        TransferSaving.load(this, tag);
     }
 }

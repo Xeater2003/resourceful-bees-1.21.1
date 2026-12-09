@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.registries.custom;
 
+import com.mojang.serialization.MapCodec;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -21,10 +22,10 @@ import java.util.Map;
 public final class LoadConditionRegistry {
 
     public static final LoadConditionRegistry INSTANCE = new LoadConditionRegistry();
-    private static final LoadConditionSerializer<FakeCondition> DUMMY_SERIALIZER = LoadConditionSerializer.of(new ModResourceLocation("noop"), Codec.unit(FakeCondition::new));
+    private static final LoadConditionSerializer<FakeCondition> DUMMY_SERIALIZER = LoadConditionSerializer.of(ModResourceLocation.of("noop"), Codec.unit(FakeCondition::new));
 
     private static final Codec<LoadConditionSerializer<?>> SERIALIZER_CODEC = ResourceLocation.CODEC.comapFlatMap(LoadConditionRegistry::decode, LoadConditionSerializer::id);
-    public static final Codec<LoadCondition<?>> CODEC = SERIALIZER_CODEC.dispatch(LoadCondition::serializer, LoadConditionSerializer::codec);
+    public static final Codec<LoadCondition<?>> CODEC = SERIALIZER_CODEC.dispatch(LoadCondition::serializer, serializer -> MapCodec.assumeMapUnsafe(serializer.codec()));
 
     private final Map<ResourceLocation, LoadConditionSerializer<?>> serializers = new HashMap<>();
     private boolean locked = false;

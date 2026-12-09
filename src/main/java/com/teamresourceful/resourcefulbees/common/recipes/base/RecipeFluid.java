@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.recipes.base;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefullib.common.codecs.CodecExtras;
@@ -64,7 +66,7 @@ public record RecipeFluid(Fluid fluid, int amount, CompoundTag tag) {
         return fluid == null || fluid == Fluids.EMPTY || amount <= 0;
     }
 
-    //todo public FluidHolder toHolder() {
-    //    return FluidHooks.newFluidHolder(fluid, amount, tag);
-    //}
+    public FluidHolder toHolder() {
+        return FluidHooks.newFluidHolder(fluid, amount, tag);
+    }
 }

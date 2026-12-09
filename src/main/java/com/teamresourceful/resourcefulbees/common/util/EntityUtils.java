@@ -37,7 +37,7 @@ public final class EntityUtils {
                     level.addFreshEntity(entity);
                     if (entity instanceof Bee bee) {
                         bee.setSavedFlowerPos(null);
-                        ((BeeEntityAccessor) bee).setHivePos(null);
+                        bee.setHivePos(null);
                         if (bee.isAngry()) {
                             bee.setTarget(player);
                         }
@@ -57,7 +57,7 @@ public final class EntityUtils {
         bee.saveAsPassenger(nbt);
         String beeColor = EntityUtils.getBeeColorOrDefault(bee);
         nbt.putString(NBTConstants.BeeJar.COLOR, beeColor);
-        BeehiveEntityAccessor.callRemoveIgnoredBeeTags(nbt);
+        BeehiveEntityAccessor.getIgnoredBeeTags().forEach(nbt::remove);
         return nbt;
     }
 

@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata.mutation.types;
 
+import net.minecraft.world.item.component.CustomData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.teamresourceful.resourcefulbees.api.data.bee.mutation.MutationType;
@@ -38,8 +39,8 @@ public record EntityMutation(RestrictedEntityPredicate predicate, double chance,
 
     @Override
     public boolean activate(ServerLevel level, BlockPos pos) {
-        CompoundTag entityTag = predicate().getTag().map(nbt -> TagUtils.tagWithData(NBTConstants.ENTITY_TAG, nbt)).orElse(new CompoundTag());
-        Entity entity = predicate().entityType().spawn(level, entityTag, null, pos, MobSpawnType.CONVERSION, false, false);
+        // 1.20 passed {EntityTag: nbt}; 1.21 takes the entity data as a consumer
+        Entity entity = spawnWithTag(predicate().entityType(), level, predicate().getTag().orElse(null), pos);
         if (entity != null) {
             level.levelEvent(2005, pos.below(1), 0);
         }
@@ -78,5 +79,11 @@ public record EntityMutation(RestrictedEntityPredicate predicate, double chance,
         public String id() {
             return "entity";
         }
+    }
+
+    private static <T extends Entity> T spawnWithTag(EntityType<T> type, ServerLevel level, @org.jetbrains.annotations.Nullable CompoundTag nbt, BlockPos pos) {
+        return type.spawn(level, spawned -> {
+            if (nbt != null) EntityType.updateCustomEntityTag(level, null, spawned, CustomData.of(nbt));
+        }, pos, MobSpawnType.CONVERSION, false, false);
     }
 }

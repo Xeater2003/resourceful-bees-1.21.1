@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.blockentities.base;
 
+import com.teamresourceful.resourcefulbees.common.transfer.ItemContainerBlock;
 import com.teamresourceful.resourcefullib.common.menu.ContentMenuProvider;
 import com.teamresourceful.resourcefullib.common.menu.MenuContent;
 

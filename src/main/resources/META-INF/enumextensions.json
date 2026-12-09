@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "RESOURCEFULBEES_RESOURCEFUL_BEES",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["resourcefulbees:resourceful_bees", 20, true, false, 128]
+    }
+  ]
+}

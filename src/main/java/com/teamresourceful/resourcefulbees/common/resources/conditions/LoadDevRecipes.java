@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class LoadDevRecipes implements Conditional {
 
-    private static final ResourceLocation ID = new ModResourceLocation("dev_recipes");
+    private static final ResourceLocation ID = ModResourceLocation.of("dev_recipes");
 
     @Override
     public ResourceLocation getId() {

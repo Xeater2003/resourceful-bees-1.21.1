@@ -52,8 +52,8 @@ public final class DummyHoneyData {
                 false,
                 false,
                 List.of(
-                        HONEY_API.effect(LazyHolder.of(BuiltInRegistries.MOB_EFFECT, MobEffects.WITHER), 25, 2, 0.75f),
-                        HONEY_API.effect(LazyHolder.of(BuiltInRegistries.MOB_EFFECT, MobEffects.INVISIBILITY), 50, 1, 1f)
+                        HONEY_API.effect(LazyHolder.of(BuiltInRegistries.MOB_EFFECT, MobEffects.WITHER.value()), 25, 2, 0.75f),
+                        HONEY_API.effect(LazyHolder.of(BuiltInRegistries.MOB_EFFECT, MobEffects.INVISIBILITY.value()), 50, 1, 1f)
                 )
             ),
             Rarity.EPIC,

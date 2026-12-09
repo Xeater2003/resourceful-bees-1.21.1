@@ -1,5 +1,10 @@
 package com.teamresourceful.resourcefulbees.common.data;
 
+import org.jetbrains.annotations.NotNull;
+import java.util.Optional;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackSelectionConfig;
+import net.minecraft.server.packs.PackLocationInfo;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import com.teamresourceful.resourcefulbees.platform.common.util.ModUtils;
@@ -39,13 +44,20 @@ public final class DataPackLoader implements RepositorySource {
             });
 
             onLoad.accept(Pack.readMetaAndCreate(
-                DATAPACK_NAME,
-                Component.empty(),
-                true,
-                (id) -> dataPack,
+                new PackLocationInfo(DATAPACK_NAME, Component.empty(), PackSource.BUILT_IN, Optional.empty()),
+                new Pack.ResourcesSupplier() {
+                    @Override
+                    public @NotNull PackResources openPrimary(@NotNull PackLocationInfo location) {
+                        return dataPack;
+                    }
+
+                    @Override
+                    public @NotNull PackResources openFull(@NotNull PackLocationInfo location, Pack.@NotNull Metadata metadata) {
+                        return dataPack;
+                    }
+                },
                 PackType.SERVER_DATA,
-                Pack.Position.BOTTOM,
-                PackSource.BUILT_IN
+                new PackSelectionConfig(true, Pack.Position.BOTTOM, false)
             ));
         }
     }
