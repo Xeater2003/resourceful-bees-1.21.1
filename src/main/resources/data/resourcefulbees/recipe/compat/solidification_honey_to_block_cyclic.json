@@ -1,0 +1,15 @@
+{
+  "type": "resourcefulbees:solidification",
+  "fluid": {
+    "id": "cyclic:honey"
+  },
+  "result": {
+    "id": "minecraft:honey_block"
+  },
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cyclic"
+    }
+  ]
+}

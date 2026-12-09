@@ -23,9 +23,9 @@ public record CustomHoneyRenderData(
 
     public static final Codec<HoneyRenderData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Color.CODEC.fieldOf("color").forGetter(HoneyRenderData::color),
-            ResourceLocation.CODEC.optionalFieldOf("still", CUSTOM_FLUID_STILL).forGetter(HoneyRenderData::still),
-            ResourceLocation.CODEC.optionalFieldOf("flowing", CUSTOM_FLUID_FLOWING).forGetter(HoneyRenderData::flowing),
-            ResourceLocation.CODEC.optionalFieldOf("face", CUSTOM_FLUID_FLOWING).forGetter(HoneyRenderData::face),
-            ResourceLocation.CODEC.optionalFieldOf("overlay", CUSTOM_FLUID_UNDERWATER).forGetter(HoneyRenderData::overlay)
+            ResourceLocation.CODEC.lenientOptionalFieldOf("still", CUSTOM_FLUID_STILL).forGetter(HoneyRenderData::still),
+            ResourceLocation.CODEC.lenientOptionalFieldOf("flowing", CUSTOM_FLUID_FLOWING).forGetter(HoneyRenderData::flowing),
+            ResourceLocation.CODEC.lenientOptionalFieldOf("face", CUSTOM_FLUID_FLOWING).forGetter(HoneyRenderData::face),
+            ResourceLocation.CODEC.lenientOptionalFieldOf("overlay", CUSTOM_FLUID_UNDERWATER).forGetter(HoneyRenderData::overlay)
     ).apply(instance, CustomHoneyRenderData::new));
 }

@@ -59,8 +59,8 @@ public record FluidMutation(Fluid fluid, double chance, double weight) implement
 
         public static final Codec<FluidMutation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.FLUID.byNameCodec().fieldOf("fluid").forGetter(FluidMutation::fluid),
-            CodecExtras.DOUBLE_UNIT_INTERVAL.optionalFieldOf("chance", 1D).forGetter(FluidMutation::chance),
-            CodecExtras.NON_NEGATIVE_DOUBLE.optionalFieldOf("weight", 10D).forGetter(FluidMutation::weight)
+            CodecExtras.DOUBLE_UNIT_INTERVAL.lenientOptionalFieldOf("chance", 1D).forGetter(FluidMutation::chance),
+            CodecExtras.NON_NEGATIVE_DOUBLE.lenientOptionalFieldOf("weight", 10D).forGetter(FluidMutation::weight)
         ).apply(instance, FluidMutation::new));
 
         @Override

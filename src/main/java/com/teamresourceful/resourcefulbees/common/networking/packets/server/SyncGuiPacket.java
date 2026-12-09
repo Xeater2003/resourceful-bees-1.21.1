@@ -8,7 +8,7 @@ import com.teamresourceful.resourcefullib.common.network.Packet;
 import com.teamresourceful.resourcefullib.common.network.base.ClientboundPacketType;
 import com.teamresourceful.resourcefullib.common.network.base.PacketType;
 import com.teamresourceful.resourcefullib.common.network.defaults.CodecPacketType;
-import net.minecraft.client.Minecraft;
+import com.teamresourceful.resourcefulbees.client.ClientPacketHandlers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -38,12 +38,7 @@ public record SyncGuiPacket(BlockPos pos, @NotNull CompoundTag tag) implements P
 
         @Override
         public Runnable handle(SyncGuiPacket message) {
-            return () -> {
-                assert Minecraft.getInstance().level != null;
-                if (Minecraft.getInstance().level.getBlockEntity(message.pos) instanceof SyncableGUI syncedBlockEntity) {
-                    syncedBlockEntity.readSyncData(message.tag);
-                }
-            };
+            return () -> ClientPacketHandlers.syncGui(message.pos, message.tag);
         }
     }
 

@@ -21,6 +21,7 @@ public class CreativeGenBlockEntity extends BlockEntity implements InstanceBlock
 
     public CreativeGenBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.CREATIVE_GEN_ENTITY.get(), pos, state);
+        getEnergyStorage();
     }
 
     @Override

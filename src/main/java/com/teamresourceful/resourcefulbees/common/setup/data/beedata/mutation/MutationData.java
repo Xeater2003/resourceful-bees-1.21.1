@@ -18,7 +18,7 @@ public record MutationData(int count, ResourceLocation id) implements BeeMutatio
 
     private static final BeeMutationData DEFAULT = new MutationData(0, ModResourceLocation.of("empty"));
     private static final Codec<BeeMutationData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ExtraCodecs.POSITIVE_INT.optionalFieldOf("count", 10).forGetter(BeeMutationData::count),
+            ExtraCodecs.POSITIVE_INT.lenientOptionalFieldOf("count", 10).forGetter(BeeMutationData::count),
             ResourceLocation.CODEC.fieldOf("mutation").forGetter(BeeMutationData::id)
     ).apply(instance, MutationData::new));
 

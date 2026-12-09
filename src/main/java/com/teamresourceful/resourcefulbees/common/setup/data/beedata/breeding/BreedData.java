@@ -34,12 +34,12 @@ public record BreedData(
 
     private static Codec<BeeBreedData> codec(String name) {
         return RecordCodecBuilder.create(instance -> instance.group(
-                CodecExtras.set(BeeFamilyUnit.codec(name)).optionalFieldOf("parents", new HashSet<>()).forGetter(BeeBreedData::families),
-                HolderSetCodec.of(BuiltInRegistries.ITEM).optionalFieldOf("feedItem", DEFAULT_FEED_ITEM).forGetter(BeeBreedData::feedItems),
-                ItemStackCodec.CODEC.optionalFieldOf("feedReturnItem").forGetter(BeeBreedData::feedReturnItem),
-                CodecExtras.POSITIVE_INT.optionalFieldOf("feedAmount", 1).forGetter(BeeBreedData::feedAmount),
-                CodecExtras.NON_POSITIVE_INT.optionalFieldOf("childGrowthDelay", BeeConstants.CHILD_GROWTH_DELAY).forGetter(BeeBreedData::childGrowthDelay),
-                ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("breedDelay", BeeConstants.BREED_DELAY).forGetter(BeeBreedData::breedDelay)
+                CodecExtras.set(BeeFamilyUnit.codec(name)).lenientOptionalFieldOf("parents", new HashSet<>()).forGetter(BeeBreedData::families),
+                HolderSetCodec.of(BuiltInRegistries.ITEM).lenientOptionalFieldOf("feedItem", DEFAULT_FEED_ITEM).forGetter(BeeBreedData::feedItems),
+                ItemStackCodec.CODEC.lenientOptionalFieldOf("feedReturnItem").forGetter(BeeBreedData::feedReturnItem),
+                CodecExtras.POSITIVE_INT.lenientOptionalFieldOf("feedAmount", 1).forGetter(BeeBreedData::feedAmount),
+                CodecExtras.NON_POSITIVE_INT.lenientOptionalFieldOf("childGrowthDelay", BeeConstants.CHILD_GROWTH_DELAY).forGetter(BeeBreedData::childGrowthDelay),
+                ExtraCodecs.NON_NEGATIVE_INT.lenientOptionalFieldOf("breedDelay", BeeConstants.BREED_DELAY).forGetter(BeeBreedData::breedDelay)
         ).apply(instance, BreedData::new));
     }
 

@@ -25,10 +25,11 @@ public class ForgeRegistrySubsystem implements RegistrySubsystem {
     /** Called from the mod constructor, the mod bus is no longer global in NeoForge. */
     public static void setModBus(IEventBus bus) {
         modBus = bus;
+        MODIFIERS.register(bus);
     }
 
     @Override
     public void init() {
-        MODIFIERS.register(modBus);
+        // registered in setModBus
     }
 }

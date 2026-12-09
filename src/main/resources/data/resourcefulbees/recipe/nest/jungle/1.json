@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:beehive"
+    },
+    "P": {
+      "item": "minecraft:jungle_planks"
+    },
+    "W": {
+      "item": "resourcefulbees:waxed_planks"
+    }
+  },
+  "pattern": [
+    "WPW",
+    "PHP",
+    "WPW"
+  ],
+  "result": {
+    "id": "resourcefulbees:nest/jungle/1"
+  },
+  "show_notification": true
+}

@@ -71,8 +71,9 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
     protected int ticksSinceBeesFlagged;
 
     public TieredBeehiveBlockEntity(Supplier<BlockEntityType<TieredBeehiveBlockEntity>> entityType, BlockPos pos, BlockState state) {
-        super(pos, state);
+        super(pos, constructing(state));
         this.entityType = entityType;
+        CONSTRUCTING_STATE.remove();
     }
 
     @NotNull
@@ -87,7 +88,16 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
      * we can not pass the type to the other constructor because it is not available because the bee hive already sets it, so we override it.
      */
     private BlockEntityType<?> getEntityType() {
-        return HIVE_TO_ENTITY.apply(getBlockState().getBlock());
+        // In 1.21 the BlockEntity constructor validates the state before assigning it, so getBlockState() is still null here.
+        BlockState state = getBlockState() != null ? getBlockState() : CONSTRUCTING_STATE.get();
+        return HIVE_TO_ENTITY.apply(state.getBlock());
+    }
+
+    private static final ThreadLocal<BlockState> CONSTRUCTING_STATE = new ThreadLocal<>();
+
+    private static BlockState constructing(BlockState state) {
+        CONSTRUCTING_STATE.set(state);
+        return state;
     }
 
 

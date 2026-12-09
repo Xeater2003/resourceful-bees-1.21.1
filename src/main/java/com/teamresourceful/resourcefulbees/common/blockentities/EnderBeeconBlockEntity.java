@@ -66,6 +66,7 @@ public class EnderBeeconBlockEntity extends GUISyncedBlockEntity implements Inst
 
     public EnderBeeconBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.ENDER_BEECON_TILE_ENTITY.get(), pos, state);
+        getFluidContainer();
     }
 
     //region MENU

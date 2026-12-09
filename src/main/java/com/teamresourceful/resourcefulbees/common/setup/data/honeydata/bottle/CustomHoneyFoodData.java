@@ -11,10 +11,10 @@ public record CustomHoneyFoodData(int hunger, float saturation, boolean canAlway
 
     public static final CustomHoneyFoodData DEFAULT = new CustomHoneyFoodData(1, 1f, false, false, List.of());
     public static final Codec<HoneyFoodData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.INT.optionalFieldOf("hunger", 1).forGetter(HoneyFoodData::hunger),
-            Codec.FLOAT.optionalFieldOf("saturation", 1f).forGetter(HoneyFoodData::saturation),
-            Codec.BOOL.optionalFieldOf("canAlwaysEat", false).forGetter(HoneyFoodData::canAlwaysEat),
-            Codec.BOOL.optionalFieldOf("fastFood", false).forGetter(HoneyFoodData::fastFood),
+            Codec.INT.lenientOptionalFieldOf("hunger", 1).forGetter(HoneyFoodData::hunger),
+            Codec.FLOAT.lenientOptionalFieldOf("saturation", 1f).forGetter(HoneyFoodData::saturation),
+            Codec.BOOL.lenientOptionalFieldOf("canAlwaysEat", false).forGetter(HoneyFoodData::canAlwaysEat),
+            Codec.BOOL.lenientOptionalFieldOf("fastFood", false).forGetter(HoneyFoodData::fastFood),
             CustomHoneyBottleEffectData.CODEC.listOf().fieldOf("effects").orElse(List.of()).forGetter(HoneyFoodData::effects)
     ).apply(instance, CustomHoneyFoodData::new));
 

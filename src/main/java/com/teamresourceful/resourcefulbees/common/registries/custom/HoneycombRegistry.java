@@ -110,7 +110,7 @@ public final class HoneycombRegistry implements com.teamresourceful.resourcefulb
     }
 
     private static void parseRegistryData(String s, JsonObject jsonObject) {
-        RegistryData.codec(s).optionalFieldOf("honeycomb").codec().parse(JsonOps.INSTANCE, jsonObject)
+        RegistryData.codec(s).lenientOptionalFieldOf("honeycomb").codec().parse(JsonOps.INSTANCE, jsonObject)
                 .getOrThrow();
     }
 

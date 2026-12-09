@@ -66,8 +66,8 @@ public record EntityMutation(RestrictedEntityPredicate predicate, double chance,
 
         public static final Codec<EntityMutation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 RestrictedEntityPredicate.CODEC.fieldOf("entity").forGetter(EntityMutation::predicate),
-                CodecExtras.DOUBLE_UNIT_INTERVAL.optionalFieldOf("chance", 1D).forGetter(EntityMutation::chance),
-                CodecExtras.NON_NEGATIVE_DOUBLE.optionalFieldOf("weight", 10D).forGetter(EntityMutation::weight)
+                CodecExtras.DOUBLE_UNIT_INTERVAL.lenientOptionalFieldOf("chance", 1D).forGetter(EntityMutation::chance),
+                CodecExtras.NON_NEGATIVE_DOUBLE.lenientOptionalFieldOf("weight", 10D).forGetter(EntityMutation::weight)
         ).apply(instance, EntityMutation::new));
 
         @Override

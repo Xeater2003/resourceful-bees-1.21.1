@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.client.screen;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.client.util.ClientFluidHooks;
+
 import com.teamresourceful.resourcefulbees.client.component.BasicImageButton;
 import com.teamresourceful.resourcefulbees.client.component.BeeconEffectWidget;
 import com.teamresourceful.resourcefulbees.common.blockentities.EnderBeeconBlockEntity;
@@ -97,12 +101,12 @@ public class EnderBeeconScreen extends AbstractContainerScreen<EnderBeeconMenu> 
         graphics.drawString(font, BeeconTranslations.RANGE_LABEL, 110, 44, 14737632);
         graphics.drawString(font, tileEntity.getRange() + " blocks", 145, 44, 34815);
         //TODO FLUID SHIT
-        /*FluidHolder holder = menu.getEntity().getFluid();
+        FluidHolder holder = menu.getEntity().getFluid();
 
         graphics.drawString(font, BeeconTranslations.FLUID_LABEL, 110, 56, 14737632);
         graphics.drawString(font, holder.isEmpty() ? BeeconTranslations.NO_FLUID_LABEL : ClientFluidHooks.getDisplayName(holder), 137, 56, 16751628);
         graphics.drawString(font, BeeconTranslations.FLUID_AMOUNT_LABEL, 110, 68, 14737632);
-        graphics.drawString(font, FluidHooks.toMillibuckets(holder.getFluidAmount()) +"mB", 148, 68, 47104);*/
+        graphics.drawString(font, FluidHooks.toMillibuckets(holder.getFluidAmount()) +"mB", 148, 68, 47104);
     }
 
     @Override

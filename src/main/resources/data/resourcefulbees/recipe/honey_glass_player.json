@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "resourcefulbees:honey_glass"
+    }
+  ],
+  "result": {
+    "id": "resourcefulbees:honey_glass_player"
+  }
+}

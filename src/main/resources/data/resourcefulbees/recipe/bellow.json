@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "LL ",
+    "L L",
+    " LL"
+  ],
+  "result": {
+    "id": "resourcefulbees:bellow"
+  },
+  "show_notification": true
+}

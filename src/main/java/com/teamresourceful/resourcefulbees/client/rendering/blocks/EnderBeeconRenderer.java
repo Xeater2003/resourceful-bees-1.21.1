@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.client.rendering.blocks;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.client.util.ClientFluidHooks;
+
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -25,7 +29,7 @@ public class EnderBeeconRenderer implements BlockEntityRenderer<EnderBeeconBlock
     @Override
     public void render(EnderBeeconBlockEntity tile, float partialTick, @NotNull PoseStack matrix, @NotNull MultiBufferSource renderer, int light, int overlayLight) {
         if (tile.getLevel() == null) return;
-        /*FluidHolder holder = tile.getFluid();
+        FluidHolder holder = tile.getFluid();
         long gameTime = tile.getLevel().getGameTime();
 
         if (!holder.isEmpty()) {
@@ -41,13 +45,8 @@ public class EnderBeeconRenderer implements BlockEntityRenderer<EnderBeeconBlock
             RenderCuboid.renderCube(box, ClientFluidHooks.getFluidSprite(holder), matrix, builder, color, light, overlayLight);
             // render beam
             if (!showBeam) return;
-            float red = (color >> 16 & 255) / 255f;
-            float green = (color >> 8 & 255) / 255f;
-            float blue = (color & 255) / 255f;
-            float alpha = (color >> 24 & 255) / 255f;
-            float[] afloats = {red, green, blue, alpha};
-            BeaconRenderer.renderBeaconBeam(matrix, renderer, TEXTURE_BEACON_BEAM, partialTick, 1.0F, gameTime, 0, 1024, afloats, 0.2F, 0.25F);
-        }*/
+            BeaconRenderer.renderBeaconBeam(matrix, renderer, TEXTURE_BEACON_BEAM, partialTick, 1.0F, gameTime, 0, 1024, color, 0.2F, 0.25F);
+        }
     }
 
     @Override

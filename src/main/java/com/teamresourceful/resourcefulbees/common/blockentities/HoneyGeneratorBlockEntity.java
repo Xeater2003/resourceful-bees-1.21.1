@@ -70,6 +70,9 @@ public class HoneyGeneratorBlockEntity extends GUISyncedBlockEntity implements I
 
     public HoneyGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.HONEY_GENERATOR_ENTITY.get(), pos, state);
+        // 1.21: nothing calls the getters before load/tick any more, so create the storages up front.
+        getEnergyStorage();
+        getFluidContainer();
     }
 
     @Override

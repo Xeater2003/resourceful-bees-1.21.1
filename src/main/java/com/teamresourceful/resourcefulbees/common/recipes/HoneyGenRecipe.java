@@ -23,8 +23,8 @@ public record HoneyGenRecipe(RecipeFluid honey, int energyFillRate, int honeyDra
     public static MapCodec<HoneyGenRecipe> codec() {
         return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 RecipeFluid.CODEC.fieldOf("honey").forGetter(HoneyGenRecipe::honey),
-                CodecExtras.NON_NEGATIVE_INT.optionalFieldOf("energyFillRate", 125).forGetter(HoneyGenRecipe::energyFillRate),
-                CodecExtras.NON_NEGATIVE_INT.optionalFieldOf("honeyDrainRate", 5).forGetter(HoneyGenRecipe::honeyDrainRate)
+                CodecExtras.NON_NEGATIVE_INT.lenientOptionalFieldOf("energyFillRate", 125).forGetter(HoneyGenRecipe::energyFillRate),
+                CodecExtras.NON_NEGATIVE_INT.lenientOptionalFieldOf("honeyDrainRate", 5).forGetter(HoneyGenRecipe::honeyDrainRate)
         ).apply(instance, HoneyGenRecipe::new));
     }
 

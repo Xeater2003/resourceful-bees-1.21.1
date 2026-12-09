@@ -50,7 +50,7 @@ public final class RegistryHandler {
                 .map(ServiceLoader.Provider::get)
                 .forEach(RegistrySubsystem::init);
 
-        //ItemGroupResourcefulBees.register();
+        ItemGroupResourcefulBees.TABS.init();
         ModFluidProperties.TYPES.init();
         ModFluids.FLUIDS.init();
         ModEntities.ENTITY_TYPES.init();

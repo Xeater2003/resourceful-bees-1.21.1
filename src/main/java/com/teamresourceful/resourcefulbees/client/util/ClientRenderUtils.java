@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.client.util;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.client.util.ClientFluidHooks;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
 import com.teamresourceful.resourcefullib.client.CloseablePoseStack;
@@ -43,10 +47,10 @@ public final class ClientRenderUtils {
         }
     }
 
-    /*todo public static void drawFluid(GuiGraphics graphics, int height, int width, FluidHolder holder, int x, int y) {
+    public static void drawFluid(GuiGraphics graphics, int height, int width, FluidHolder holder, int x, int y) {
         if (holder.isEmpty()) return;
         drawFluid(graphics, height, width, ClientFluidHooks.getFluidSprite(holder), ClientFluidHooks.getFluidColor(holder), x, y);
-    }*/
+    }
 
     public static void drawFluid(GuiGraphics graphics, int height, int width, TextureAtlasSprite sprite, int color, int x, int y) {
         int remainder = height % 16;

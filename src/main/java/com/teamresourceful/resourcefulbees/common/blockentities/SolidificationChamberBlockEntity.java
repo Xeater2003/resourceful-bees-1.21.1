@@ -49,6 +49,8 @@ public class SolidificationChamberBlockEntity extends GUISyncedBlockEntity imple
 
     public SolidificationChamberBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.SOLIDIFICATION_CHAMBER_TILE_ENTITY.get(), pos, state);
+        getFluidContainer();
+        getContainer();
     }
 
     public float getProcessPercent() {

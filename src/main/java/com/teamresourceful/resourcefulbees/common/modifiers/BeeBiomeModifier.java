@@ -82,7 +82,7 @@ public record BeeBiomeModifier(
                 Biome.LIST_CODEC.listOf().fieldOf("whitelist").forGetter(BeeBiomeModifier::whitelist),
                 Biome.LIST_CODEC.listOf().fieldOf("blacklist").orElse(new ArrayList<>()).forGetter(BeeBiomeModifier::blacklist),
                 MobSpawnSettings.SpawnerData.CODEC.fieldOf("spawns").forGetter(BeeBiomeModifier::spawns),
-                LocationPredicate.CODEC.optionalFieldOf("spawnPredicate").forGetter(BeeBiomeModifier::spawnPredicate),
+                LocationPredicate.CODEC.lenientOptionalFieldOf("spawnPredicate").forGetter(BeeBiomeModifier::spawnPredicate),
                 RecordCodecBuilder.point(type)
         ).apply(instance, BeeBiomeModifier::new));
     }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "resourcefulbees:waxed_planks"
+    }
+  ],
+  "result": {
+    "id": "resourcefulbees:waxed_button"
+  }
+}

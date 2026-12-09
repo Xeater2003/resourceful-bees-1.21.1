@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:gravel",
+    {
+      "id": "#c:gravels",
+      "required": false
+    },
+    {
+      "id": "#c:gravel",
+      "required": false
+    }
+  ]
+}

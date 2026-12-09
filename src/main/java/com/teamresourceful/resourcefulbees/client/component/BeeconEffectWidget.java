@@ -1,5 +1,6 @@
 package com.teamresourceful.resourcefulbees.client.component;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.teamresourceful.resourcefulbees.common.blockentities.EnderBeeconBlockEntity;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.BeeconTranslations;
@@ -46,12 +47,12 @@ public class BeeconEffectWidget extends AbstractWidget {
     @Override
     public void onClick(double mouseX, double mouseY) {
         if (MathUtils.inRangeInclusive((int) mouseX, getX() + 60, getX() + 85) && MathUtils.inRangeInclusive((int) mouseY, getY() + 4, getY() + 19)) {
-            /*NetworkHandler.CHANNEL.sendToServer(new BeeconChangePacket(
+            NetworkHandler.NETWORK.sendToServer(new BeeconChangePacket(
                     this.isSelected() ? BeeconChangePacket.Option.EFFECT_OFF : BeeconChangePacket.Option.EFFECT_ON,
-                    MobEffect.getId(effect),
+                    BuiltInRegistries.MOB_EFFECT.getId(effect),
                     tile.getBlockPos()
                 )
-            );*/
+            );
         }
     }
 

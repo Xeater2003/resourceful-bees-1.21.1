@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/orientable_vertical",
+  "textures": {
+    "front": "resourcefulbees:block/centrifuge/input/item/elite",
+    "side": "resourcefulbees:block/centrifuge/casing"
+  }
+}

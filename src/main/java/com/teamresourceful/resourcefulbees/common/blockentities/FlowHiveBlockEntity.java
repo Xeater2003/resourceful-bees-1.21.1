@@ -30,6 +30,7 @@ public class FlowHiveBlockEntity extends BeeHolderBlockEntity implements Botariu
 
     public FlowHiveBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.FLOW_HIVE_ENTITY.get(), pos, state);
+        getFluidContainer();
     }
 
     public WrappedBlockFluidContainer container() {

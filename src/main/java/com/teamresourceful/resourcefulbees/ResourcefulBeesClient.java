@@ -61,7 +61,9 @@ public final class ResourcefulBeesClient {
             ))
         );
         eventBus.addListener((RegisterColorHandlersEvent.Item event) ->
-            RegisterColorHandlerEvent.EVENT.fire(new RegisterColorHandlerEvent(event::register, null))
+            // 1.21 item tints are ARGB; the 1.20 handlers return RGB (alpha 0 = invisible), so force full alpha.
+            RegisterColorHandlerEvent.EVENT.fire(new RegisterColorHandlerEvent(
+                (color, items) -> event.register((stack, tint) -> color.getColor(stack, tint) | 0xFF000000, items), null))
         );
         eventBus.addListener((RegisterColorHandlersEvent.Block event) ->
             RegisterColorHandlerEvent.EVENT.fire(new RegisterColorHandlerEvent(null, event::register))

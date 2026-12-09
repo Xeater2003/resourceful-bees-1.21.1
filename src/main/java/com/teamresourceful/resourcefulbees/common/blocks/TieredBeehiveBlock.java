@@ -292,4 +292,10 @@ public class TieredBeehiveBlock extends BeehiveBlock implements ExpandableToolti
             components.add(BeehiveTranslations.NONE_TEXT);
         }
     }
+
+    @Override
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        BlockUtils.loadBlockEntityTag(level, pos, stack);
+    }
 }

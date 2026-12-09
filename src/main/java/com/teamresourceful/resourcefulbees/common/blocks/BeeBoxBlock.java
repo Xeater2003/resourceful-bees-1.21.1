@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
+import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
+import com.teamresourceful.resourcefulbees.common.util.ItemTag;
+import net.minecraft.world.entity.LivingEntity;
+import com.teamresourceful.resourcefulbees.common.blocks.base.BlockUtils;
 import com.teamresourceful.resourcefulbees.common.blockentities.BeeBoxBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.RenderingBaseEntityBlock;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModBlockEntityTypes;
@@ -26,7 +30,7 @@ public class BeeBoxBlock extends RenderingBaseEntityBlock {
         if (!level.isClientSide() && player.isCreative() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
             if (level.getBlockEntity(pos) instanceof BeeBoxBlockEntity beeBox && beeBox.hasBees()) {
                 ItemStack itemstack = new ItemStack(this);
-                BlockItem.setBlockEntityData(itemstack, beeBox.getType(), beeBox.saveWithFullMetadata(level.registryAccess()));
+                ItemTag.getOrCreate(itemstack).put(NBTConstants.NBT_BLOCK_ENTITY_TAG, beeBox.saveWithoutMetadata(level.registryAccess())); // same place the loot table and BeeBoxItem use
                 ItemEntity itementity = new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), itemstack);
                 itementity.setDefaultPickUpDelay();
                 level.addFreshEntity(itementity);
@@ -49,5 +53,11 @@ public class BeeBoxBlock extends RenderingBaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return ModBlockEntityTypes.BEE_BOX_ENTITY.get().create(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable LivingEntity placer, @NotNull ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        BlockUtils.loadBlockEntityTag(level, pos, stack);
     }
 }

@@ -33,11 +33,11 @@ public record CombatData(
     });
     private static final BeeCombatData DEFAULT = new CombatData(false, true, true, false, DEFAULT_ATTRIBUTES);
     private static final Codec<BeeCombatData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.BOOL.optionalFieldOf("isPassive", false).forGetter(BeeCombatData::isPassive),
-            Codec.BOOL.optionalFieldOf("removeStingerOnAttack", true).forGetter(BeeCombatData::removeStingerOnAttack),
-            Codec.BOOL.optionalFieldOf("inflictsPoison", true).forGetter(BeeCombatData::inflictsPoison),
-            Codec.BOOL.optionalFieldOf("isInvulnerable", false).forGetter(BeeCombatData::isInvulnerable),
-            Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.holderByNameCodec(), Codec.DOUBLE).optionalFieldOf("attributes", DEFAULT_ATTRIBUTES).forGetter(BeeCombatData::attributes)
+            Codec.BOOL.lenientOptionalFieldOf("isPassive", false).forGetter(BeeCombatData::isPassive),
+            Codec.BOOL.lenientOptionalFieldOf("removeStingerOnAttack", true).forGetter(BeeCombatData::removeStingerOnAttack),
+            Codec.BOOL.lenientOptionalFieldOf("inflictsPoison", true).forGetter(BeeCombatData::inflictsPoison),
+            Codec.BOOL.lenientOptionalFieldOf("isInvulnerable", false).forGetter(BeeCombatData::isInvulnerable),
+            Codec.unboundedMap(BuiltInRegistries.ATTRIBUTE.holderByNameCodec(), Codec.DOUBLE).lenientOptionalFieldOf("attributes", DEFAULT_ATTRIBUTES).forGetter(BeeCombatData::attributes)
     ).apply(instance, CombatData::new));
     public static final BeeDataSerializer<BeeCombatData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("combat"), 1, id -> CODEC, DEFAULT);
 

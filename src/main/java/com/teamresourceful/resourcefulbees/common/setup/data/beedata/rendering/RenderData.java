@@ -25,11 +25,11 @@ public record RenderData(Set<BeeLayerData> layers, BeeColorData colorData, Resou
 
     private static final Codec<BeeRenderData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             CodecExtras.linkedSet(LayerData.CODEC).fieldOf("layers").orElse(new HashSet<>()).forGetter(BeeRenderData::layers),
-            ColorData.CODEC.optionalFieldOf("ColorData", ColorData.DEFAULT).forGetter(BeeRenderData::colorData),
-            ResourceLocation.CODEC.optionalFieldOf("model", BASE_MODEL).forGetter(BeeRenderData::model),
-            LayerTexture.CODEC.optionalFieldOf("texture", LayerTexture.MISSING_TEXTURE).forGetter(BeeRenderData::texture),
-            ResourceLocation.CODEC.optionalFieldOf("animation", BASE_ANIMATION).forGetter(BeeRenderData::animations),
-            Codec.floatRange(0.5f, 2.0f).optionalFieldOf("sizeModifier", 1.0f).forGetter(BeeRenderData::sizeModifier)
+            ColorData.CODEC.lenientOptionalFieldOf("ColorData", ColorData.DEFAULT).forGetter(BeeRenderData::colorData),
+            ResourceLocation.CODEC.lenientOptionalFieldOf("model", BASE_MODEL).forGetter(BeeRenderData::model),
+            LayerTexture.CODEC.lenientOptionalFieldOf("texture", LayerTexture.MISSING_TEXTURE).forGetter(BeeRenderData::texture),
+            ResourceLocation.CODEC.lenientOptionalFieldOf("animation", BASE_ANIMATION).forGetter(BeeRenderData::animations),
+            Codec.floatRange(0.5f, 2.0f).lenientOptionalFieldOf("sizeModifier", 1.0f).forGetter(BeeRenderData::sizeModifier)
     ).apply(instance, RenderData::new));
 
     public static final BeeDataSerializer<BeeRenderData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("rendering"), 1, id -> CODEC, DEFAULT);

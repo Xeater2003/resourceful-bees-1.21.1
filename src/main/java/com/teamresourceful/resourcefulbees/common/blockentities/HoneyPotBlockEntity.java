@@ -30,6 +30,7 @@ public class HoneyPotBlockEntity extends GUISyncedBlockEntity implements Botariu
 
     public HoneyPotBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.HONEY_POT_TILE_ENTITY.get(), pos, state);
+        getFluidContainer();
     }
 
     @Nullable

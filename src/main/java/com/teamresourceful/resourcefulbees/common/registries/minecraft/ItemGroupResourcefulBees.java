@@ -1,7 +1,22 @@
 package com.teamresourceful.resourcefulbees.common.registries.minecraft;
 
+import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
+import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
+import com.teamresourceful.resourcefulbees.common.lib.constants.NBTConstants;
 import com.teamresourceful.resourcefulbees.common.util.ItemTag;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
+import com.teamresourceful.resourcefullib.common.item.tabs.ResourcefulCreativeModeTab;
+import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
+import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
+import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class ItemGroupResourcefulBees {
 
@@ -9,7 +24,9 @@ public final class ItemGroupResourcefulBees {
         throw new UtilityClassException();
     }
 
-/*    public static final Supplier<CreativeModeTab> RESOURCEFUL_BEES = new ResourcefulCreativeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees"))
+    public static final ResourcefulRegistry<CreativeModeTab> TABS = ResourcefulRegistries.create(BuiltInRegistries.CREATIVE_MODE_TAB, ModConstants.MOD_ID);
+
+    public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES = TABS.register("resourcefulbees", () -> new ResourcefulCreativeModeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "resourcefulbees"))
             .setItemIcon(ModItems.HONEY_DIPPER)
             .addContent(() -> {
                 List<ItemStack> list = new ArrayList<>();
@@ -72,33 +89,25 @@ public final class ItemGroupResourcefulBees {
                 list.add(new ItemStack(ModItems.WAXED_SIGN.get()));
                 list.add(new ItemStack(ModItems.WAXED_HANGING_SIGN.get()));
                 return list.stream();
-            })
-            .build();
+            }).build());
 
-    public static final Supplier<CreativeModeTab> RESOURCEFUL_BEES_HIVES = new ResourcefulCreativeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "hives"))
-            .setItemIcon(ModItems.OAK_BEE_NEST_ITEM)
-            .addRegistry(ModItems.NEST_ITEMS)
-            .build();
+    public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES_HIVES = TABS.register("hives", () -> new ResourcefulCreativeModeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "hives"))
+        .setItemIcon(ModItems.OAK_BEE_NEST_ITEM)
+        .addRegistry(ModItems.NEST_ITEMS).build());
 
-    public static final Supplier<CreativeModeTab> RESOURCEFUL_BEES_HONEY = new ResourcefulCreativeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey"))
+    public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES_HONEY = TABS.register("honey", () -> new ResourcefulCreativeModeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "honey"))
             .setItemIcon(() -> Items.HONEY_BOTTLE)
             .addRegistry(ModItems.HONEY_BOTTLE_ITEMS)
             .addRegistry(ModItems.HONEY_BLOCK_ITEMS)
-            .addRegistry(ModItems.HONEY_BUCKET_ITEMS)
-            .build();
+            .addRegistry(ModItems.HONEY_BUCKET_ITEMS).build());
 
-    public static final Supplier<CreativeModeTab> RESOURCEFUL_BEES_COMBS = new ResourcefulCreativeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "combs"))
+    public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES_COMBS = TABS.register("combs", () -> new ResourcefulCreativeModeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "combs"))
             .setItemIcon(() -> Items.HONEYCOMB)
             .addRegistry(ModItems.HONEYCOMB_ITEMS)
-            .addRegistry(ModItems.HONEYCOMB_BLOCK_ITEMS)
-            .build();
+            .addRegistry(ModItems.HONEYCOMB_BLOCK_ITEMS).build());
 
-    public static final Supplier<CreativeModeTab> RESOURCEFUL_BEES_BEES = new ResourcefulCreativeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "bees"))
+    public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES_BEES = TABS.register("bees", () -> new ResourcefulCreativeModeTab(ResourceLocation.fromNamespaceAndPath(ModConstants.MOD_ID, "bees"))
             .setItemIcon(() -> Items.BEE_SPAWN_EGG)
-            .addRegistry(ModItems.SPAWN_EGG_ITEMS)
-            .build();
+            .addRegistry(ModItems.SPAWN_EGG_ITEMS).build());
 
-    public static void register() {
-        // NO-OP
-    }*/
 }

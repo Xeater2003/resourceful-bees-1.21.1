@@ -67,10 +67,12 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
 
     public CentrifugeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+        getFluidContainer();
     }
 
     public CentrifugeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.BASIC_CENTRIFUGE_ENTITY.get(), pos, state);
+        getFluidContainer();
     }
 
     @Override

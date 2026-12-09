@@ -1,5 +1,10 @@
 package com.teamresourceful.resourcefulbees.client.component;
 
+import net.minecraft.ChatFormatting;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.client.util.ClientFluidHooks;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ModTranslations;
@@ -25,7 +30,7 @@ public class SelectableFluidWidget extends AbstractWidget {
 
     private final SelectableFluidContainer container;
     private final BlockPos pos;
-    //private FluidHolder lastHolder;
+    private FluidHolder lastHolder;
 
     public SelectableFluidWidget(SelectableFluidContainer container, BlockPos pos, int x, int y, int width, int height, Component text) {
         super(x, y, width, height, text);
@@ -35,7 +40,7 @@ public class SelectableFluidWidget extends AbstractWidget {
 
     @Override
     public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-/*        FluidHolder holder = container.getFluid();
+        FluidHolder holder = container.getFluid();
         if (!holder.isEmpty()) {
             int height = Math.round((holder.getFluidAmount() / (float)container.getTankCapacity(0)) * this.height);
             ClientRenderUtils.drawFluid(graphics, height, this.width, holder, this.getX(), this.getY() + this.height - height);
@@ -45,14 +50,14 @@ public class SelectableFluidWidget extends AbstractWidget {
         }
         if (!Screen.hasControlDown()) {
             sendToServer();
-        }*/
+        }
     }
 
     public void renderToolTip() {
         List<Component> tooltip = new ArrayList<>();
         tooltip.add(this.getMessage());
         tooltip.add(CommonComponents.EMPTY);
-        /*FluidHolder holder = container.getFluid();
+        FluidHolder holder = container.getFluid();
         if (holder.isEmpty()) {
             tooltip.add(ModTranslations.TANK_EMPTY);
         } else {
@@ -69,14 +74,14 @@ public class SelectableFluidWidget extends AbstractWidget {
                 line = line.append(Component.literal(" " + FluidHooks.toMillibuckets(tankFluid.getFluidAmount()) + "mb").withStyle(ChatFormatting.RESET));
                 tooltip.add(line);
             }
-        }*/
+        }
         ScreenUtils.setTooltip(tooltip);
     }
 
-    //@Override
-    public boolean mouseScrolled(double scrollX, double scrollY, double delta) {
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double delta) {
         if (this.isHoveredOrFocused() && Screen.hasControlDown()) {
-            //this.lastHolder = nextStack(this.lastHolder != null ? this.lastHolder : this.container.getFluid(), delta < 0 ? 1 : -1);
+            this.lastHolder = nextStack(this.lastHolder != null ? this.lastHolder : this.container.getFluid(), delta < 0 ? 1 : -1);
         }
         return false;
     }
@@ -84,18 +89,18 @@ public class SelectableFluidWidget extends AbstractWidget {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (this.isHoveredOrFocused() && Screen.hasControlDown()) {
-            /*if (keyCode == InputConstants.KEY_UP) {
+            if (keyCode == InputConstants.KEY_UP) {
                 this.lastHolder = nextStack(this.lastHolder != null ? this.lastHolder : this.container.getFluid(), -1);
                 return true;
             } else if (keyCode == InputConstants.KEY_DOWN) {
                 this.lastHolder = nextStack(this.lastHolder != null ? this.lastHolder : this.container.getFluid(), 1);
                 return true;
-            }*/
+            }
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
-/*    private FluidHolder nextStack(FluidHolder stack, int direction) {
+    private FluidHolder nextStack(FluidHolder stack, int direction) {
         SelectableList<FluidHolder> fluids = this.container.getFluids();
         int size = fluids.size();
         for (int i = 0; i < size; i++) {
@@ -107,7 +112,7 @@ public class SelectableFluidWidget extends AbstractWidget {
             }
         }
         return null;
-    }*/
+    }
 
     @Override
     public void setFocused(boolean focused) {
@@ -118,12 +123,12 @@ public class SelectableFluidWidget extends AbstractWidget {
     }
 
     private void sendToServer() {
-        /*if (lastHolder != null) {
+        if (lastHolder != null) {
             if (!this.container.getFluid().matches(lastHolder)) {
                 NetworkHandler.NETWORK.sendToServer(new SelectFluidPacket(pos, lastHolder));
             }
             lastHolder = null;
-        }*/
+        }
     }
 
     @Override

@@ -34,13 +34,13 @@ public record CustomHoneyFluidData(
     private static Codec<HoneyFluidData> codec(String id) {
         return RecordCodecBuilder.create(instance -> instance.group(
                 RecordCodecBuilder.point(id),
-                CustomHoneyRenderData.CODEC.optionalFieldOf("rendering", CustomHoneyRenderData.DEFAULT).forGetter(HoneyFluidData::renderData),
-                CustomHoneyFluidAttributesData.CODEC.optionalFieldOf("attributes", CustomHoneyFluidAttributesData.DEFAULT).forGetter(HoneyFluidData::fluidAttributesData),
+                CustomHoneyRenderData.CODEC.lenientOptionalFieldOf("rendering", CustomHoneyRenderData.DEFAULT).forGetter(HoneyFluidData::renderData),
+                CustomHoneyFluidAttributesData.CODEC.lenientOptionalFieldOf("attributes", CustomHoneyFluidAttributesData.DEFAULT).forGetter(HoneyFluidData::fluidAttributesData),
                 LazyHolders.LAZY_FLUID.fieldOf("stillFluid").forGetter(HoneyFluidData::stillFluid),
                 LazyHolders.LAZY_FLUID.fieldOf("flowingFluid").forGetter(HoneyFluidData::flowingFluid),
                 LazyHolders.LAZY_ITEM.fieldOf("fluidBucket").forGetter(HoneyFluidData::fluidBucket),
                 LazyHolders.LAZY_BLOCK.fieldOf("fluidBlock").forGetter(HoneyFluidData::fluidBlock),
-                TradeData.CODEC.optionalFieldOf("tradeData", TradeData.DEFAULT).forGetter(HoneyFluidData::tradeData)
+                TradeData.CODEC.lenientOptionalFieldOf("tradeData", TradeData.DEFAULT).forGetter(HoneyFluidData::tradeData)
         ).apply(instance, CustomHoneyFluidData::new));
     }
     public static final HoneyDataSerializer<HoneyFluidData> SERIALIZER = HoneyDataSerializer.of(ModResourceLocation.of("fluid"), 1, CustomHoneyFluidData::codec, DEFAULT);

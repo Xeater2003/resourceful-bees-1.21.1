@@ -1,0 +1,36 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/root",
+  "criteria": {
+    "has_nest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:beehives"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.resourcefulbees.obtain_bee_nest.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "resourcefulbees:nest/oak/1"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.resourcefulbees.obtain_bee_nest.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_nest"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

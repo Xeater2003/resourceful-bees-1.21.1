@@ -27,7 +27,7 @@ public record RecipeFluid(Fluid fluid, int amount, CompoundTag tag) {
     public static final Codec<RecipeFluid> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.FLUID.byNameCodec().fieldOf("id").forGetter(RecipeFluid::fluid),
             ExtraCodecs.POSITIVE_INT.fieldOf("amount").orElse(1000).forGetter(RecipeFluid::amount),
-            CompoundTag.CODEC.optionalFieldOf("nbt").forGetter(CodecExtras.optionalFor(RecipeFluid::tag))
+            CompoundTag.CODEC.lenientOptionalFieldOf("nbt").forGetter(CodecExtras.optionalFor(RecipeFluid::tag))
     ).apply(instance, (fluid, amount, tag) -> new RecipeFluid(fluid, amount, tag.orElse(null))));
 
     public RecipeFluid(Fluid fluid, int amount) {

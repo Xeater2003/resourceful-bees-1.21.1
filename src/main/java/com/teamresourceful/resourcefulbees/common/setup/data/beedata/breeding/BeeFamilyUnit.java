@@ -28,10 +28,10 @@ public record BeeFamilyUnit(
     @ApiStatus.Internal
     public static Codec<FamilyUnit> codec(String name) {
         return RecordCodecBuilder.create(instance -> instance.group(
-                Codec.doubleRange(0.0d, Double.MAX_VALUE).optionalFieldOf("weight", BeeConstants.DEFAULT_BREED_WEIGHT).forGetter(FamilyUnit::weight),
-                Codec.doubleRange(0.0d, 1.0d).optionalFieldOf("chance", BeeConstants.DEFAULT_BREED_CHANCE).forGetter(FamilyUnit::chance),
-                Codec.STRING.optionalFieldOf("parent1", "").forGetter(unit -> unit.getParents().getParent1()),
-                Codec.STRING.optionalFieldOf("parent2", "").forGetter(unit -> unit.getParents().getParent2()),
+                Codec.doubleRange(0.0d, Double.MAX_VALUE).lenientOptionalFieldOf("weight", BeeConstants.DEFAULT_BREED_WEIGHT).forGetter(FamilyUnit::weight),
+                Codec.doubleRange(0.0d, 1.0d).lenientOptionalFieldOf("chance", BeeConstants.DEFAULT_BREED_CHANCE).forGetter(FamilyUnit::chance),
+                Codec.STRING.lenientOptionalFieldOf("parent1", "").forGetter(unit -> unit.getParents().getParent1()),
+                Codec.STRING.lenientOptionalFieldOf("parent2", "").forGetter(unit -> unit.getParents().getParent2()),
                 RecordCodecBuilder.point(name)
         ).apply(instance, BeeFamilyUnit::of));
     }

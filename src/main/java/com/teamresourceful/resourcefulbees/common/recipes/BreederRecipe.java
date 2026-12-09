@@ -37,7 +37,7 @@ public record BreederRecipe(BreederPair parent1, BreederPair parent2, Optional<I
         return RecordCodecBuilder.mapCodec(instance -> instance.group(
             BreederPair.CODEC.fieldOf("parent1").forGetter(BreederRecipe::parent1),
             BreederPair.CODEC.fieldOf("parent2").forGetter(BreederRecipe::parent2),
-            Ingredient.CODEC.optionalFieldOf("input").forGetter(BreederRecipe::input),
+            Ingredient.CODEC.lenientOptionalFieldOf("input").forGetter(BreederRecipe::input),
             BreederRecipe.RANDOM_COLLECTION_CODEC.fieldOf("outputs").forGetter(BreederRecipe::outputs),
             Codec.intRange(100, 72000).fieldOf("time").orElse(BreederConstants.DEFAULT_BREEDER_TIME).forGetter(BreederRecipe::time)
         ).apply(instance, BreederRecipe::new));
@@ -68,10 +68,10 @@ public record BreederRecipe(BreederPair parent1, BreederPair parent2, Optional<I
     public record BreederPair(Ingredient parent, Optional<String> displayEntity, int feedAmount, Ingredient feedItem, Optional<ItemStack> returnItem){
         public static final Codec<BreederPair> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Ingredient.CODEC.fieldOf("parent").forGetter(BreederPair::parent),
-                Codec.STRING.optionalFieldOf("entity").forGetter(BreederPair::displayEntity),
+                Codec.STRING.lenientOptionalFieldOf("entity").forGetter(BreederPair::displayEntity),
                 Codec.INT.fieldOf("feedAmount").orElse(1).forGetter(BreederPair::feedAmount),
                 Ingredient.CODEC.fieldOf("feedItem").forGetter(BreederPair::feedItem),
-                ItemStackCodec.CODEC.optionalFieldOf("returnItem").forGetter(BreederPair::returnItem)
+                ItemStackCodec.CODEC.lenientOptionalFieldOf("returnItem").forGetter(BreederPair::returnItem)
         ).apply(instance, BreederPair::new));
 
 
@@ -83,7 +83,7 @@ public record BreederRecipe(BreederPair parent1, BreederPair parent2, Optional<I
     public record BreederOutput(ItemStack output, Optional<String> displayEntity, double weight, double chance){
         public static final Codec<BreederOutput> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 ItemStackCodec.CODEC.fieldOf("output").forGetter(BreederOutput::output),
-                Codec.STRING.optionalFieldOf("entity").forGetter(BreederOutput::displayEntity),
+                Codec.STRING.lenientOptionalFieldOf("entity").forGetter(BreederOutput::displayEntity),
                 Codec.doubleRange(0.0d, Double.MAX_VALUE).fieldOf("weight").orElse(BeeConstants.DEFAULT_BREED_WEIGHT).forGetter(BreederOutput::weight),
                 Codec.doubleRange(0.0d, 1.0d).fieldOf("chance").orElse(BeeConstants.DEFAULT_BREED_CHANCE).forGetter(BreederOutput::chance)
         ).apply(instance, BreederOutput::new));

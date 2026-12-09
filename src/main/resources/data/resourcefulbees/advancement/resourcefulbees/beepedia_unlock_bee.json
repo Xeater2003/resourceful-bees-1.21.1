@@ -1,0 +1,41 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/beepedia",
+  "criteria": {
+    "has_unlocked_beepedia": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "resourcefulbees:beepedia"
+            ],
+            "predicates": {
+              "minecraft:custom_data": "{Complete:0b}"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.resourcefulbees.beepedia_unlock_bee.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "resourcefulbees:beepedia"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.resourcefulbees.beepedia_unlock_bee.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocked_beepedia"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -7,27 +7,18 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class CentrifugeCrankBlockEntity extends BlockEntity implements GeoBlockEntity {
 
-    private static final RawAnimation ROT_360 = RawAnimation.begin().thenPlay("animation.crank.360");
-    private static final RawAnimation ROT_45 = RawAnimation.begin().thenPlay("animation.crank.45");
-    private static final RawAnimation ROT_90 = RawAnimation.begin().thenPlay("animation.crank.90");
-    private static final RawAnimation ROT_135 = RawAnimation.begin().thenPlay("animation.crank.135");
-    private static final RawAnimation ROT_180 = RawAnimation.begin().thenPlay("animation.crank.180");
-    private static final RawAnimation ROT_225 = RawAnimation.begin().thenPlay("animation.crank.225");
-    private static final RawAnimation ROT_270 = RawAnimation.begin().thenPlay("animation.crank.270");
-    private static final RawAnimation ROT_315 = RawAnimation.begin().thenPlay("animation.crank.315");
-
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
+
+    // Client-only render state: the crank's angle in degrees. It only ever moves forward, so wrapping
+    // from 315° to 360°/0° keeps turning the same way instead of swinging back (the old keyframe blending did).
+    private float displayAngle = Float.NaN;
+    private long lastFrameNanos = 0;
 
     public CentrifugeCrankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -37,28 +28,33 @@ public class CentrifugeCrankBlockEntity extends BlockEntity implements GeoBlockE
         super(ModBlockEntityTypes.CENTRIFUGE_CRANK_ENTITY.get(), pos, state);
     }
 
-    protected  <E extends GeoAnimatable> PlayState predicate(AnimationState<E> event) {
-        if (getLevel() != null) {
-            var state = getLevel().getBlockState(getBlockPos().below());
-            int value = state.hasProperty(CentrifugeBlock.ROTATION) ? state.getValue(CentrifugeBlock.ROTATION) : 1;
-            RawAnimation animation = switch (value) {
-                case 2 -> ROT_45;
-                case 3 -> ROT_90;
-                case 4 -> ROT_135;
-                case 5 -> ROT_180;
-                case 6 -> ROT_225;
-                case 7 -> ROT_270;
-                case 8 -> ROT_315;
-                default -> ROT_360;
-            };
-            event.getController().setAnimation(animation);
+    /** Target angle from the centrifuge below: rotation 1..8 maps to 0°..315°. */
+    private float targetAngle() {
+        if (getLevel() == null) return 0;
+        BlockState state = getLevel().getBlockState(getBlockPos().below());
+        int value = state.hasProperty(CentrifugeBlock.ROTATION) ? state.getValue(CentrifugeBlock.ROTATION) : 1;
+        return (value - 1) * 45f;
+    }
+
+    /** Advances the displayed angle toward the target, always forward. Called once per rendered frame. */
+    public float updateDisplayAngle() {
+        float target = targetAngle();
+        long now = System.nanoTime();
+        if (Float.isNaN(displayAngle)) {
+            displayAngle = target;
+            lastFrameNanos = now;
+            return displayAngle;
         }
-        return PlayState.CONTINUE;
+        float seconds = Math.min((now - lastFrameNanos) / 1_000_000_000f, 0.1f);
+        lastFrameNanos = now;
+        float remaining = ((target - displayAngle) % 360f + 360f) % 360f;
+        displayAngle = (displayAngle + remaining * Math.min(1f, seconds * 10f)) % 360f;
+        return displayAngle;
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController<>(this, "controller", 10, this::predicate));
+        // No keyframe animations: the crank bone is rotated directly by CentrifugeCrankModel.
     }
 
     @Override

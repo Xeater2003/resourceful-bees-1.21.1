@@ -2,6 +2,8 @@ package com.teamresourceful.resourcefulbees.client.rendering.blocks.centrifuge;
 
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.animatable.GeoAnimatable;
+import com.teamresourceful.resourcefulbees.common.blockentities.CentrifugeCrankBlockEntity;
+import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 
 public class CentrifugeCrankModel<T extends GeoAnimatable> extends GeoModel<T> {
@@ -19,5 +21,14 @@ public class CentrifugeCrankModel<T extends GeoAnimatable> extends GeoModel<T> {
     @Override
     public ResourceLocation getAnimationResource(GeoAnimatable animatable) {
         return ResourceLocation.fromNamespaceAndPath("resourcefulbees", "animations/centrifuge_crank.animation.json");
+    }
+
+    @Override
+    public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
+        super.setCustomAnimations(animatable, instanceId, animationState);
+        if (animatable instanceof CentrifugeCrankBlockEntity crank) {
+            var bone = getAnimationProcessor().getBone("Crank");
+            if (bone != null) bone.setRotY((float) Math.toRadians(-crank.updateDisplayAngle()));
+        }
     }
 }

@@ -1,5 +1,9 @@
 package com.teamresourceful.resourcefulbees.client.screen;
 
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHolder;
+import com.teamresourceful.resourcefulbees.common.transfer.fluid.FluidHooks;
+import com.teamresourceful.resourcefulbees.client.util.ClientFluidHooks;
+
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
 import com.teamresourceful.resourcefulbees.client.util.TextUtils;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModConstants;
@@ -30,11 +34,11 @@ public class HoneyGeneratorScreen extends AbstractContainerScreen<HoneyGenerator
     @Override
     protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
         Minecraft client = this.minecraft;
-        /*todo if (client != null) {
+        if (client != null) {
             int i = this.leftPos;
             int j = this.topPos;
             graphics.blit(BACKGROUND, i, j, 0, 0, this.imageWidth, this.imageHeight);
-            EnergyContainer container = this.menu.getEntity().getEnergyStorage();
+            var container = this.menu.getEntity().getEnergyStorage();
             renderEnergy(graphics, i + 136, j + 16, (float) (container.getStoredEnergy() / ((double) container.getMaxCapacity())));
 
             FluidHolder holder = menu.getEntity().getFluid();
@@ -50,7 +54,7 @@ public class HoneyGeneratorScreen extends AbstractContainerScreen<HoneyGenerator
                 graphics.drawString(this.font, "Amount: ", 57, 42, 0xffffff);
                 graphics.drawString(this.font, FluidHooks.toMillibuckets(holder.getFluidAmount()) + "mB", 61, 52, 0xffffff);
             }
-        }*/
+        }
     }
 
     private void renderEnergy(GuiGraphics graphics, int x, int y, float percentage) {
@@ -68,23 +72,23 @@ public class HoneyGeneratorScreen extends AbstractContainerScreen<HoneyGenerator
     }
 
     public void renderEnergyTooltip(int mouseX, int mouseY) {
-        /*TODO if (MathUtils.inRangeInclusive(mouseX, this.leftPos + 136, this.leftPos + 148) && MathUtils.inRangeInclusive(mouseY, this.topPos + 16, this.topPos + 70)) {
+        if (MathUtils.inRangeInclusive(mouseX, this.leftPos + 136, this.leftPos + 148) && MathUtils.inRangeInclusive(mouseY, this.topPos + 16, this.topPos + 70)) {
             if (Screen.hasShiftDown() || this.menu.getEntity().getEnergyStorage().getStoredEnergy() < 500) {
                 setTooltipForNextRenderPass(Component.literal(NumberFormat.getInstance().format(this.menu.getEntity().getEnergyStorage().getStoredEnergy()) + " RF"));
             } else {
                 setTooltipForNextRenderPass(Component.literal(TextUtils.NUMBER_FORMAT.format((double) this.menu.getEntity().getEnergyStorage().getStoredEnergy() / 1000) + " kRF"));
             }
-        }*/
+        }
     }
 
     public void renderFluidTooltip(int mouseX, int mouseY) {
-        /*todo if (MathUtils.inRangeInclusive(mouseX, this.leftPos + 28, this.leftPos + 40) && MathUtils.inRangeInclusive(mouseY, this.topPos + 16, this.topPos + 70)) {
+        if (MathUtils.inRangeInclusive(mouseX, this.leftPos + 28, this.leftPos + 40) && MathUtils.inRangeInclusive(mouseY, this.topPos + 16, this.topPos + 70)) {
             FluidHolder holder = this.menu.getEntity().getFluid();
             if (Screen.hasShiftDown() || holder.getFluidAmount() < 500) {
                 setTooltipForNextRenderPass(Component.literal(FluidHooks.toMillibuckets(holder.getFluidAmount()) + " MB"));
             } else {
                 setTooltipForNextRenderPass(Component.literal(TextUtils.NUMBER_FORMAT.format((double) holder.getFluidAmount() / FluidHooks.getBucketAmount()) + " Buckets"));
             }
-        }*/
+        }
     }
 }

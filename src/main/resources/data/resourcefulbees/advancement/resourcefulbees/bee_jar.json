@@ -1,0 +1,38 @@
+{
+  "parent": "resourcefulbees:resourcefulbees/root",
+  "criteria": {
+    "has_bee_jar": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "resourcefulbees:bee_jar"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.resourcefulbees.bee_jar.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "resourcefulbees:bee_jar"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.resourcefulbees.bee_jar.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_bee_jar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

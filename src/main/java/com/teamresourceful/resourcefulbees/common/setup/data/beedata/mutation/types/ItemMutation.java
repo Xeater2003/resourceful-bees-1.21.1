@@ -65,8 +65,8 @@ public record ItemMutation(RestrictedItemPredicate predicate, double chance, dou
 
         public static final Codec<ItemMutation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 RestrictedItemPredicate.CODEC.fieldOf("item").forGetter(ItemMutation::predicate),
-                CodecExtras.DOUBLE_UNIT_INTERVAL.optionalFieldOf("chance", 1D).forGetter(ItemMutation::chance),
-                CodecExtras.NON_NEGATIVE_DOUBLE.optionalFieldOf("weight", 10D).forGetter(ItemMutation::weight)
+                CodecExtras.DOUBLE_UNIT_INTERVAL.lenientOptionalFieldOf("chance", 1D).forGetter(ItemMutation::chance),
+                CodecExtras.NON_NEGATIVE_DOUBLE.lenientOptionalFieldOf("weight", 10D).forGetter(ItemMutation::weight)
         ).apply(instance, ItemMutation::new));
 
         @Override

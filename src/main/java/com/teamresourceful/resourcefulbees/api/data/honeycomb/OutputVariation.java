@@ -27,8 +27,8 @@ public record OutputVariation(String id,
             Codec.STRING.fieldOf("identifier").orElseGet((Consumer<String>) s -> Constants.LOGGER.error("Identifier is REQUIRED!"), null).forGetter(OutputVariation::id),
             Codec.unboundedMap(BeehiveTier.CODEC, ItemStackCodec.CODEC).fieldOf("hiveCombs").orElseGet(HashMap::new).forGetter(OutputVariation::hiveCombs),
             Codec.unboundedMap(ApiaryTier.CODEC, ItemStackCodec.CODEC).fieldOf("apiaryCombs").orElseGet(HashMap::new).forGetter(OutputVariation::apiaryCombs),
-            ItemStackCodec.CODEC.optionalFieldOf("defaultComb").forGetter(OutputVariation::defaultComb),
-            ItemStackCodec.CODEC.optionalFieldOf("defaultCombBlock").forGetter(OutputVariation::defaultCombBlock)
+            ItemStackCodec.CODEC.lenientOptionalFieldOf("defaultComb").forGetter(OutputVariation::defaultComb),
+            ItemStackCodec.CODEC.lenientOptionalFieldOf("defaultCombBlock").forGetter(OutputVariation::defaultCombBlock)
     ).apply(instance, OutputVariation::of));
 
     private static OutputVariation of(String identifier, Map<BeehiveTier, ItemStack> hiveCombs, Map<ApiaryTier, ItemStack> apiaryCombs, Optional<ItemStack> defaultComb, Optional<ItemStack> defaultCombBlock) {

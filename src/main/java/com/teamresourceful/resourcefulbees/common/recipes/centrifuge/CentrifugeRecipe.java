@@ -44,7 +44,7 @@ public record CentrifugeRecipe(Ingredient ingredient,
                 Output.codec(FluidOutput.CODEC).listOf().fieldOf("fluidOutputs").orElse(new ArrayList<>()).forGetter(CentrifugeRecipe::fluidOutputs),
                 Codec.INT.fieldOf("time").orElse(CentrifugeConfig.defaultCentrifugeRecipeTime).forGetter(CentrifugeRecipe::time),
                 Codec.INT.fieldOf("energyPerTick").orElse(CentrifugeConfig.centrifugeRfPerTick).forGetter(CentrifugeRecipe::energyPerTick),
-                Codec.INT.optionalFieldOf("rotations").forGetter(CentrifugeRecipe::rotations)
+                Codec.INT.lenientOptionalFieldOf("rotations").forGetter(CentrifugeRecipe::rotations)
         ).apply(instance, CentrifugeRecipe::new));
     }
 

@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:obsidian",
+    {
+      "id": "#c:obsidians",
+      "required": false
+    },
+    {
+      "id": "#c:obsidian",
+      "required": false
+    }
+  ]
+}

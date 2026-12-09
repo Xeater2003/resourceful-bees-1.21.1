@@ -100,6 +100,8 @@ public class ResourcefulBees {
         ModConstants.forceInit();
         RegistryHandler.init();
         GameSetup.initEvents();
+        // Ingredient types are DeferredRegister entries, so they must be registered during construction.
+        RegisterIngredientsEvent.EVENT.fire(new RegisterIngredientsEvent(IngredientHelper::registerIngredient));
         DefaultBeehiveTiers.loadDefaults();
         DefaultApiaryTiers.loadDefaults();
         DataSetup.setupInitializers(ResourcefulBeesAPI.getInitializers());
@@ -239,8 +241,5 @@ public class ResourcefulBees {
                     SpawnEggItemAccessor.getById().put(egg.getDefaultType(), egg);
                 });
 
-        SpawnEggItemAccessor.getById().remove(null);
-
-        RegisterIngredientsEvent.EVENT.fire(new RegisterIngredientsEvent(IngredientHelper::registerIngredient));
-    }
+        SpawnEggItemAccessor.getById().remove(null);    }
 }

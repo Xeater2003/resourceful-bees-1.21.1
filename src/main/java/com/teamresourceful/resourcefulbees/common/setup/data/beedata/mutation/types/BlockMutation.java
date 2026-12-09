@@ -88,8 +88,8 @@ public record BlockMutation(RestrictedBlockPredicate predicate, double chance, d
 
         public static final Codec<BlockMutation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 RestrictedBlockPredicate.CODEC.fieldOf("block").forGetter(BlockMutation::predicate),
-                CodecExtras.DOUBLE_UNIT_INTERVAL.optionalFieldOf("chance", 1D).forGetter(BlockMutation::chance),
-                CodecExtras.NON_NEGATIVE_DOUBLE.optionalFieldOf("weight", 10D).forGetter(BlockMutation::weight)
+                CodecExtras.DOUBLE_UNIT_INTERVAL.lenientOptionalFieldOf("chance", 1D).forGetter(BlockMutation::chance),
+                CodecExtras.NON_NEGATIVE_DOUBLE.lenientOptionalFieldOf("weight", 10D).forGetter(BlockMutation::weight)
         ).apply(instance, BlockMutation::new));
 
         @Override

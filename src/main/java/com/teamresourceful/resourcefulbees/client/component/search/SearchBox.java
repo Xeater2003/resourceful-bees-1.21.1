@@ -1,5 +1,7 @@
 package com.teamresourceful.resourcefulbees.client.component.search;
 
+import com.mojang.blaze3d.vertex.BufferUploader;
+import net.minecraft.util.StringUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -90,7 +92,7 @@ public class SearchBox extends AbstractWidget {
         int minPos = Math.min(this.cursorPos, this.highlightPos);
         int maxPos = Math.max(this.cursorPos, this.highlightPos);
         int k = 32 - this.value.length() - (minPos - maxPos);
-        /*String filteredText = SharedConstants.filterText(text);
+        String filteredText = StringUtil.filterText(text);
         int l = filteredText.length();
         if (k < l) {
             filteredText = filteredText.substring(0, k);
@@ -100,7 +102,7 @@ public class SearchBox extends AbstractWidget {
         this.value = new StringBuilder(this.value).replace(minPos, maxPos, filteredText).toString();
         this.setCursorPosition(minPos + l);
         this.setHighlightPos(this.cursorPos);
-        this.onValueChange(this.value);*/
+        this.onValueChange(this.value);
     }
 
     private void onValueChange(String text) {
@@ -252,10 +254,10 @@ public class SearchBox extends AbstractWidget {
     public boolean charTyped(char character, int modifiers) {
         if (this.cantConsumeInput()) return false;
 
-        /*if (SharedConstants.isAllowedChatCharacter(character)) {
+        if (StringUtil.isAllowedChatCharacter(character)) {
             this.insertText(Character.toString(character));
             return true;
-        }*/
+        }
         return false;
     }
 
@@ -351,18 +353,16 @@ public class SearchBox extends AbstractWidget {
         endX += coords.x();
         endY += coords.y();
 
-        /*Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder bufferbuilder = tesselator.getBuilder();
         RenderSystem.setShader(GameRenderer::getPositionShader);
         RenderSystem.setShaderColor(0.0F, 0.0F, 1.0F, 1.0F);
         RenderSystem.enableColorLogicOp();
         RenderSystem.logicOp(GlStateManager.LogicOp.OR_REVERSE);
-        bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        bufferbuilder.vertex(startX, endY, 0.0D).endVertex();
-        bufferbuilder.vertex(endX, endY, 0.0D).endVertex();
-        bufferbuilder.vertex(endX, startY, 0.0D).endVertex();
-        bufferbuilder.vertex(startX, startY, 0.0D).endVertex();
-        tesselator.end();*/
+        BufferBuilder bufferbuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        bufferbuilder.addVertex(startX, endY, 0.0F);
+        bufferbuilder.addVertex(endX, endY, 0.0F);
+        bufferbuilder.addVertex(endX, startY, 0.0F);
+        bufferbuilder.addVertex(startX, startY, 0.0F);
+        BufferUploader.drawWithShader(bufferbuilder.buildOrThrow());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableColorLogicOp();
     }

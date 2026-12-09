@@ -1,6 +1,6 @@
 package com.teamresourceful.resourcefulbees.common.setup.data.beedata;
 
-import net.minecraft.network.chat.ComponentSerialization;
+import com.teamresourceful.resourcefulbees.common.util.LenientComponentCodec;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -31,11 +31,11 @@ public record CoreData(
     private static final HolderSet<Block> DEFAULT_FLOWERS = HolderSet.direct(Block::builtInRegistryHolder, Blocks.POPPY);
     private static final BeeCoreData DEFAULT = new CoreData("", HolderSet.direct(), HolderSet.direct(), BeeConstants.MAX_TIME_IN_HIVE, new ArrayList<>());
     private static final Codec<BeeCoreData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.STRING.optionalFieldOf("honeycombVariation", "").forGetter(BeeCoreData::honeycomb),
-            HolderSetCodec.of(BuiltInRegistries.BLOCK).optionalFieldOf("flower", DEFAULT_FLOWERS).forGetter(BeeCoreData::flowers),
-            HolderSetCodec.of(BuiltInRegistries.ENTITY_TYPE).optionalFieldOf("entityFlower", HolderSet.direct()).forGetter(BeeCoreData::entityFlowers),
-            Codec.intRange(600, Integer.MAX_VALUE).optionalFieldOf("maxTimeInHive", 2400).forGetter(BeeCoreData::maxTimeInHive),
-            ComponentSerialization.CODEC.listOf().optionalFieldOf("lore", Lists.newArrayList()).forGetter(BeeCoreData::lore)
+            Codec.STRING.lenientOptionalFieldOf("honeycombVariation", "").forGetter(BeeCoreData::honeycomb),
+            HolderSetCodec.of(BuiltInRegistries.BLOCK).lenientOptionalFieldOf("flower", DEFAULT_FLOWERS).forGetter(BeeCoreData::flowers),
+            HolderSetCodec.of(BuiltInRegistries.ENTITY_TYPE).lenientOptionalFieldOf("entityFlower", HolderSet.direct()).forGetter(BeeCoreData::entityFlowers),
+            Codec.intRange(600, Integer.MAX_VALUE).lenientOptionalFieldOf("maxTimeInHive", 2400).forGetter(BeeCoreData::maxTimeInHive),
+            LenientComponentCodec.CODEC.listOf().lenientOptionalFieldOf("lore", Lists.newArrayList()).forGetter(BeeCoreData::lore)
     ).apply(instance, CoreData::new));
 
     public static final BeeDataSerializer<BeeCoreData> SERIALIZER = BeeDataSerializer.of(ModResourceLocation.of("core"), 1, id -> CODEC, DEFAULT);
