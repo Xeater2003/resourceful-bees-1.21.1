@@ -87,6 +87,28 @@ config="${mod_id}.mixins.json"
     ordering="NONE"
     side="BOTH"
 
+# Libraries the mod cannot start without: NeoForge shows a "missing mod" screen instead of crashing.
+[[dependencies.${mod_id}]]
+    modId="resourcefullib"
+    type="required"
+    versionRange="[3.0.12,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="resourcefulconfig"
+    type="required"
+    versionRange="[3.0.11,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7.6,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.
