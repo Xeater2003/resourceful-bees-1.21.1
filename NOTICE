@@ -1,0 +1,14 @@
+Resourceful Bees – Unofficial 1.21.1 Port
+
+This is a modified version of Resourceful Bees by Team Resourceful
+(Epic_Oreo, ThatGravyBoat, Dawn Felstar; textures by QBert and Joosh):
+https://github.com/Team-Resourceful/ResourcefulBees
+
+Modified in 2025-2026 by Xeater2003: ported to Minecraft 1.21.1 / NeoForge,
+with the changes and additions listed in README.md and the git history.
+
+This port is not made, supported or endorsed by Team Resourceful.
+
+Code: GNU LGPL v3.0 (LICENSE-CODE).
+Assets (textures, models, sounds): CC BY-NC-SA 4.0 (LICENSE-ASSETS).
+The assets may not be used commercially. Changes to them are shared under the same license.

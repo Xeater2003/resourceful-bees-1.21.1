@@ -1,4 +1,4 @@
-# Resourceful Bees (1.21.1 Port)
+# Resourceful Bees – Unofficial 1.21.1 Port
 
 An **unofficial** port of [Resourceful Bees](https://github.com/Team-Resourceful/ResourcefulBees)
 to **Minecraft 1.21.1 / NeoForge**.
@@ -6,7 +6,13 @@ to **Minecraft 1.21.1 / NeoForge**.
 All credit for the mod goes to the original authors, **Team Resourceful**:
 Epic_Oreo, ThatGravyBoat, Dawn Felstar, and the texture artists QBert and Joosh.
 This fork is based on Epic428's unfinished `1.21.1` branch and is not supported by Team Resourceful,
-so please don't report issues with this port to them.
+so please don't report issues with this port to them, or ask for help with it in their Discord.
+Report problems here instead: [issues](https://github.com/Xeater2003/resourceful-bees-1.21.1/issues).
+
+If Team Resourceful releases an official 1.21.1 version, use theirs instead; this page will link to it.
+
+This port is modified from the original. The changes are listed under **Status** below, and every
+change is in this repository's commit history.
 
 ## Licenses
 
